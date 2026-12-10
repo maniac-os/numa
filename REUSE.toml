@@ -1,0 +1,64 @@
+# Licensing map for Numa, following the REUSE specification 3.x (https://reuse.software).
+# When several annotations match a file, the last one wins, so they go from general to specific.
+# An SPDX header inside a file takes precedence over this map ("closest" precedence).
+# Changing this file changes licenses: it requires maintainer approval (see AGENTS.md).
+version = 1
+
+# Default: server, web, shared core, prompts, tools, tests and everything without a more specific rule.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 The Numa Authors"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# Wear OS app.
+[[annotations]]
+path = "wearos/**"
+SPDX-FileCopyrightText = "2026 The Numa Authors"
+SPDX-License-Identifier = "MPL-2.0"
+
+# Public watch-server contract, conformance vectors and SDKs for clients and integrations.
+[[annotations]]
+path = ["contracts/**", "sdk/**"]
+SPDX-FileCopyrightText = "2026 The Numa Authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Project documentation.
+[[annotations]]
+path = ["docs/**", "**/README.md", "AGENTS.md", "CONTRIBUTING.md", "LICENSING.md", "TRADEMARKS.md", "AUTHORS.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"]
+SPDX-FileCopyrightText = "2026 The Numa Authors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Names, logo, mascot and visual identity are not licensed (see TRADEMARKS.md).
+[[annotations]]
+path = [
+  "brand/**",
+  "wearos/app/src/main/res/drawable-*/numa_launcher_foreground.png",
+  "wearos/core/designsystem/src/main/res/drawable-nodpi/numa_*.png",
+  "wearos/feature/onboarding/src/main/res/drawable-nodpi/intro_*.png",
+]
+SPDX-FileCopyrightText = "2026 The Numa Authors"
+SPDX-License-Identifier = "LicenseRef-Numa-Brand"
+
+# Gradle wrapper, distributed by Gradle.
+[[annotations]]
+path = ["wearos/gradlew", "wearos/gradlew.bat", "wearos/gradle/wrapper/gradle-wrapper.jar"]
+SPDX-FileCopyrightText = "Gradle Inc. and the original Gradle authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Agent skills for Wear OS and Google Play, distributed by Google.
+[[annotations]]
+path = ".claude/skills/**"
+SPDX-FileCopyrightText = "Google LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Code of conduct, adapted from the Contributor Covenant.
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+SPDX-FileCopyrightText = "Contributor Covenant contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Developer Certificate of Origin: copied verbatim.
+[[annotations]]
+path = "DCO"
+SPDX-FileCopyrightText = "2004, 2006 The Linux Foundation and its contributors"
+SPDX-License-Identifier = "LicenseRef-DCO"
