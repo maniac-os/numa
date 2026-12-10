@@ -1,0 +1,112 @@
+{
+  "manifest": {
+    "materialVersion": 1,
+    "effectiveDate": "2026-12-10",
+    "locale": "es-MX",
+    "memoryPolicy": "automatic",
+    "externalPolicy": "recommendations/1",
+    "appVersion": "0.1.0",
+    "draft": true,
+    "receiptRetentionDays": 7,
+    "termsVersion": "dev.1",
+    "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+    "privacyVersion": "dev.1",
+    "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+    "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592"
+  },
+  "privacy": {
+    "version": "dev.1",
+    "title": "Aviso de privacidad de desarrollo",
+    "summary": "Compilación de desarrollo: este servidor no tiene documentos legales configurados.",
+    "sections": [
+      {
+        "heading": "Qué es este documento",
+        "text": "Este texto es un marcador para desarrollo y pruebas. No es un aviso de privacidad y no identifica a ningún responsable."
+      },
+      {
+        "heading": "Antes de usar datos reales",
+        "text": "Usa solo datos de prueba. Quien opere un servidor de Numa debe publicar su propio aviso de privacidad, con su identidad, su contacto y los tratamientos que realiza, y configurarlo en el servidor y en la app."
+      },
+      {
+        "heading": "Contacto",
+        "text": "Esta compilación no tiene un contacto de privacidad configurado."
+      }
+    ]
+  },
+  "terms": {
+    "version": "dev.1",
+    "title": "Términos de desarrollo",
+    "summary": "Compilación de desarrollo: este servidor no tiene documentos legales configurados.",
+    "sections": [
+      {
+        "heading": "Qué es este documento",
+        "text": "Este texto es un marcador para desarrollo y pruebas. No son términos de servicio."
+      },
+      {
+        "heading": "Uso",
+        "text": "Esta compilación es solo para desarrollo y pruebas, sin garantías. No la uses con datos reales ni la ofrezcas al público."
+      },
+      {
+        "heading": "Antes de publicar",
+        "text": "Quien opere un servidor de Numa debe publicar sus propios términos y configurarlos en el servidor y en la app."
+      }
+    ]
+  },
+  "archive": [
+    {
+      "manifest": {
+        "materialVersion": 1,
+        "effectiveDate": "2026-12-10",
+        "locale": "es-MX",
+        "memoryPolicy": "automatic",
+        "externalPolicy": "recommendations/1",
+        "appVersion": "0.1.0",
+        "draft": true,
+        "receiptRetentionDays": 7,
+        "termsVersion": "dev.1",
+        "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+        "privacyVersion": "dev.1",
+        "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+        "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592"
+      },
+      "privacy": {
+        "version": "dev.1",
+        "title": "Aviso de privacidad de desarrollo",
+        "summary": "Compilación de desarrollo: este servidor no tiene documentos legales configurados.",
+        "sections": [
+          {
+            "heading": "Qué es este documento",
+            "text": "Este texto es un marcador para desarrollo y pruebas. No es un aviso de privacidad y no identifica a ningún responsable."
+          },
+          {
+            "heading": "Antes de usar datos reales",
+            "text": "Usa solo datos de prueba. Quien opere un servidor de Numa debe publicar su propio aviso de privacidad, con su identidad, su contacto y los tratamientos que realiza, y configurarlo en el servidor y en la app."
+          },
+          {
+            "heading": "Contacto",
+            "text": "Esta compilación no tiene un contacto de privacidad configurado."
+          }
+        ]
+      },
+      "terms": {
+        "version": "dev.1",
+        "title": "Términos de desarrollo",
+        "summary": "Compilación de desarrollo: este servidor no tiene documentos legales configurados.",
+        "sections": [
+          {
+            "heading": "Qué es este documento",
+            "text": "Este texto es un marcador para desarrollo y pruebas. No son términos de servicio."
+          },
+          {
+            "heading": "Uso",
+            "text": "Esta compilación es solo para desarrollo y pruebas, sin garantías. No la uses con datos reales ni la ofrezcas al público."
+          },
+          {
+            "heading": "Antes de publicar",
+            "text": "Quien opere un servidor de Numa debe publicar sus propios términos y configurarlos en el servidor y en la app."
+          }
+        ]
+      }
+    }
+  ]
+}

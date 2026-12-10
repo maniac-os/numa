@@ -86,5 +86,6 @@ Use Node 24 (`.nvmrc`). Commands are documented here as each component is added.
 | `server` | `npm ci` | `npm test -w server` |
 | `contracts/` | `npm ci` | `node --test 'tests/contracts/*.test.mjs'` |
 | `contracts/conformance` | `npm ci` | `node tools/conformance/run.mjs --check` (without `--check` it regenerates) |
+| `legal/` | `npm ci` | `node tools/legal/generate.mjs --check` (without `--check` it regenerates; `--publication` refuses drafts) |
 
 `npm test` at the root runs the tests of every workspace and everything under `tests/`.

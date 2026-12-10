@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maniac-os/numa/legal/schema.json",
+  "title": "Numa legal documents source",
+  "description": "Source of the privacy notice and terms a Numa server presents. tools/legal/generate.mjs turns it into the bundle the server serves and the manifests the clients cite when the person accepts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["materialVersion", "effectiveDate", "locale", "appVersion", "draft", "legalReviewApproved", "operator", "receiptRetentionDays", "privacy", "terms"],
+  "properties": {
+    "materialVersion": {
+      "description": "Increases when what the person accepts changes in substance (data, purposes, recipients, choices). Accepting another material version always requires a new acceptance.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "memoryPolicy": {
+      "description": "With \"automatic\", AI and evolving memory are part of the service the person accepts.",
+      "enum": ["automatic"]
+    },
+    "externalPolicy": {
+      "description": "Policy of the external tools (weather, places, web search) the recommendation agents may call. The server offers them only under \"recommendations/1\".",
+      "type": "string",
+      "pattern": "^[a-z]+/[0-9]+$"
+    },
+    "effectiveDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "locale": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+    "appVersion": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,40}$" },
+    "draft": {
+      "description": "A draft can never be published; acceptances of a draft never authorize the final documents.",
+      "type": "boolean"
+    },
+    "legalReviewApproved": { "type": "boolean" },
+    "operator": {
+      "description": "Who is responsible for the service. Texts may cite these fields as {{name}}, {{address}}, {{email}} and {{phone}}.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "address", "email", "phone"],
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" }
+      }
+    },
+    "receiptRetentionDays": {
+      "description": "How long a server that records acceptance receipts keeps them. Drafts always use 7.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "privacy": { "$ref": "#/$defs/document" },
+    "terms": { "$ref": "#/$defs/document" }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "title", "sections"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,40}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["heading", "text"],
+            "properties": {
+              "heading": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

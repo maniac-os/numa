@@ -1,0 +1,45 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "LegalManifests",
+  "source": "packages/core/src/legal/LegalManifests.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "manifest",
+      "covers": [
+        "LEGAL_MANIFEST"
+      ],
+      "result": {
+        "materialVersion": 1,
+        "effectiveDate": "2026-12-10",
+        "locale": "es-MX",
+        "memoryPolicy": "automatic",
+        "externalPolicy": "recommendations/1",
+        "appVersion": "0.1.0",
+        "draft": true,
+        "receiptRetentionDays": 7,
+        "termsVersion": "dev.1",
+        "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+        "privacyVersion": "dev.1",
+        "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+        "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592"
+      }
+    },
+    {
+      "id": "known-manifests",
+      "covers": [
+        "LEGAL_KNOWN_MANIFESTS"
+      ],
+      "result": [
+        {
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "draft": true
+        }
+      ]
+    }
+  ]
+}
