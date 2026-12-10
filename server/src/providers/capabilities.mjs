@@ -1,0 +1,14 @@
+// SPDX-FileCopyrightText: 2026 The Numa Authors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Capabilities injected by the hosting process into the request environment. A caller never selects
+// them: the server builds the environment of each request (see src/node/server.mjs).
+
+// Chat completion function (OpenAI-shaped payload in, OpenAI-shaped result out).
+export function modelProvider(env) {
+  return typeof env?.AI_COMPLETION === 'function' ? env.AI_COMPLETION : null;
+}
+// Speech-to-text function: (wavBytes, sampleRate) => Promise<string>.
+export function speechProvider(env) {
+  return typeof env?.AI_TRANSCRIBE === 'function' ? env.AI_TRANSCRIBE : null;
+}
