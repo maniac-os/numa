@@ -1,0 +1,373 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "JsJson",
+  "source": null,
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "stringify.ascii",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"a\":\"hola\",\"b\":1,\"c\":true,\"d\":null}",
+        "utf8Bytes": 36
+      }
+    },
+    {
+      "id": "stringify-indent.ascii",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"a\": \"hola\",\n  \"b\": 1,\n  \"c\": true,\n  \"d\": null\n}"
+    },
+    {
+      "id": "stringify.key-order",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"z\":1,\"a\":2,\"m\":{\"y\":1,\"b\":2}}",
+        "utf8Bytes": 31
+      }
+    },
+    {
+      "id": "stringify-indent.key-order",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"z\": 1,\n  \"a\": 2,\n  \"m\": {\n    \"y\": 1,\n    \"b\": 2\n  }\n}"
+    },
+    {
+      "id": "stringify.integer-keys",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"1\":\"a\",\"2\":\"b\",\"x\":\"c\",\"-1\":\"d\",\"01\":\"e\"}",
+        "utf8Bytes": 43
+      }
+    },
+    {
+      "id": "stringify-indent.integer-keys",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"1\": \"a\",\n  \"2\": \"b\",\n  \"x\": \"c\",\n  \"-1\": \"d\",\n  \"01\": \"e\"\n}"
+    },
+    {
+      "id": "stringify.escapes",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"s\":\"\\\"\\\\/\\b\\f\\n\\r\\t\\u0000\\u001f\"}",
+        "utf8Bytes": 36
+      }
+    },
+    {
+      "id": "stringify-indent.escapes",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"s\": \"\\\"\\\\/\\b\\f\\n\\r\\t\\u0000\\u001f\"\n}"
+    },
+    {
+      "id": "stringify.unicode",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"s\":\"ñáéíóú ¿¡ — “” …\",\"e\":\"✓ ✗ 🙂 👩🏽‍💻\"}",
+        "utf8Bytes": 75
+      }
+    },
+    {
+      "id": "stringify-indent.unicode",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"s\": \"ñáéíóú ¿¡ — “” …\",\n  \"e\": \"✓ ✗ 🙂 👩🏽‍💻\"\n}"
+    },
+    {
+      "id": "stringify.lone-surrogates",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"hi\":\"\\ud83d\",\"lo\":\"\\ude00\",\"pair\":\"😀\"}",
+        "utf8Bytes": 43
+      }
+    },
+    {
+      "id": "stringify-indent.lone-surrogates",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"hi\": \"\\ud83d\",\n  \"lo\": \"\\ude00\",\n  \"pair\": \"😀\"\n}"
+    },
+    {
+      "id": "stringify.line-separators",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"s\":\"a b c\"}",
+        "utf8Bytes": 17
+      }
+    },
+    {
+      "id": "stringify-indent.line-separators",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"s\": \"a b c\"\n}"
+    },
+    {
+      "id": "stringify.numbers",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "[0,0,1,-1,0.1,0.30000000000000004,1e+21,1e-7,123456789012345680000,5e-324,1.7976931348623157e+308,9007199254740992,9007199254740992,0.3333333333333333,100,1.5e+300,-2.5e-8]",
+        "utf8Bytes": 172
+      }
+    },
+    {
+      "id": "stringify-indent.numbers",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "[\n  0,\n  0,\n  1,\n  -1,\n  0.1,\n  0.30000000000000004,\n  1e+21,\n  1e-7,\n  123456789012345680000,\n  5e-324,\n  1.7976931348623157e+308,\n  9007199254740992,\n  9007199254740992,\n  0.3333333333333333,\n  100,\n  1.5e+300,\n  -2.5e-8\n]"
+    },
+    {
+      "id": "stringify.non-finite",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "[null,null,null]",
+        "utf8Bytes": 16
+      }
+    },
+    {
+      "id": "stringify-indent.non-finite",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "[\n  null,\n  null,\n  null\n]"
+    },
+    {
+      "id": "stringify.undefined-members",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"b\":[null,1]}",
+        "utf8Bytes": 14
+      }
+    },
+    {
+      "id": "stringify-indent.undefined-members",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"b\": [\n    null,\n    1\n  ]\n}"
+    },
+    {
+      "id": "stringify.nested-empty",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"a\":{},\"b\":[],\"c\":[[]],\"d\":[{}]}",
+        "utf8Bytes": 33
+      }
+    },
+    {
+      "id": "stringify-indent.nested-empty",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"a\": {},\n  \"b\": [],\n  \"c\": [\n    []\n  ],\n  \"d\": [\n    {}\n  ]\n}"
+    },
+    {
+      "id": "stringify.dates",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"at\":\"2026-12-06T15:30:00.007Z\"}",
+        "utf8Bytes": 33
+      }
+    },
+    {
+      "id": "stringify-indent.dates",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"at\": \"2026-12-06T15:30:00.007Z\"\n}"
+    },
+    {
+      "id": "stringify.profile-shape",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": {
+        "text": "{\"nickname\":\"  Ana \",\"context\":\"\",\"tone\":\"calma\",\"tones\":[\"calma\"],\"customTone\":\"\",\"reminderTopics\":[\"study\",\"work\"],\"reminderDetails\":\"Pagar la luz\",\"currentNeed\":\"\",\"difficulties\":[],\"dayRhythm\":\"regular\",\"suggestionWindows\":[\"morning\",\"afternoon\"],\"currentNeedId\":\"\",\"currentNeedAt\":0}",
+        "utf8Bytes": 288
+      }
+    },
+    {
+      "id": "stringify-indent.profile-shape",
+      "covers": [
+        "JSON.stringify"
+      ],
+      "result": "{\n  \"nickname\": \"  Ana \",\n  \"context\": \"\",\n  \"tone\": \"calma\",\n  \"tones\": [\n    \"calma\"\n  ],\n  \"customTone\": \"\",\n  \"reminderTopics\": [\n    \"study\",\n    \"work\"\n  ],\n  \"reminderDetails\": \"Pagar la luz\",\n  \"currentNeed\": \"\",\n  \"difficulties\": [],\n  \"dayRhythm\": \"regular\",\n  \"suggestionWindows\": [\n    \"morning\",\n    \"afternoon\"\n  ],\n  \"currentNeedId\": \"\",\n  \"currentNeedAt\": 0\n}"
+    },
+    {
+      "id": "string-length.code-points",
+      "covers": [],
+      "result": [
+        {
+          "s": "a",
+          "length": 1,
+          "codePoints": 1
+        },
+        {
+          "s": "ñ",
+          "length": 1,
+          "codePoints": 1
+        },
+        {
+          "s": "🙂",
+          "length": 2,
+          "codePoints": 1
+        },
+        {
+          "s": "👩🏽‍💻",
+          "length": 7,
+          "codePoints": 4
+        },
+        {
+          "s": "\ud83d",
+          "length": 1,
+          "codePoints": 1
+        }
+      ]
+    },
+    {
+      "id": "trim.js-whitespace",
+      "covers": [],
+      "result": [
+        {
+          "s": " a ",
+          "trim": "a"
+        },
+        {
+          "s": "﻿a",
+          "trim": "a"
+        },
+        {
+          "s": " a ",
+          "trim": "a"
+        },
+        {
+          "s": "​a​",
+          "trim": "​a​"
+        },
+        {
+          "s": "　a",
+          "trim": "a"
+        },
+        {
+          "s": "\t\n a \r\u000b\f",
+          "trim": "a"
+        }
+      ]
+    },
+    {
+      "id": "number-to-string",
+      "covers": [],
+      "result": [
+        {
+          "n": 0.000001,
+          "s": "0.000001",
+          "fixed1": "0.0"
+        },
+        {
+          "n": 1e-7,
+          "s": "1e-7",
+          "fixed1": "0.0"
+        },
+        {
+          "n": 100000000000000000000,
+          "s": "100000000000000000000",
+          "fixed1": "100000000000000000000.0"
+        },
+        {
+          "n": 1e+21,
+          "s": "1e+21",
+          "fixed1": "1e+21"
+        },
+        {
+          "n": 123.456,
+          "s": "123.456",
+          "fixed1": "123.5"
+        },
+        {
+          "n": {
+            "$number": "-0"
+          },
+          "s": "0",
+          "fixed1": "0.0"
+        },
+        {
+          "n": 2147483648,
+          "s": "2147483648",
+          "fixed1": "2147483648.0"
+        },
+        {
+          "n": 0.30000000000000004,
+          "s": "0.30000000000000004",
+          "fixed1": "0.3"
+        }
+      ]
+    },
+    {
+      "id": "to-lower-upper",
+      "covers": [],
+      "result": [
+        {
+          "s": "ÁRBOL",
+          "lower": "árbol",
+          "upper": "ÁRBOL"
+        },
+        {
+          "s": "İstanbul",
+          "lower": "i̇stanbul",
+          "upper": "İSTANBUL"
+        },
+        {
+          "s": "straße",
+          "lower": "straße",
+          "upper": "STRASSE"
+        },
+        {
+          "s": "ǅ",
+          "lower": "ǆ",
+          "upper": "Ǆ"
+        }
+      ]
+    },
+    {
+      "id": "slice-utf16",
+      "covers": [],
+      "result": {
+        "s": "\ud83d",
+        "sub": "\ude42a"
+      }
+    }
+  ]
+}

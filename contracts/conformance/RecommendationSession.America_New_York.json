@@ -1,0 +1,438 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "RecommendationSession",
+  "source": "packages/core/src/recommendation/RecommendationSession.ts",
+  "timeZone": "America/New_York",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "constants",
+      "covers": [
+        "RENEW_MIN_GAP_MS",
+        "CACHE_LIMIT_MS",
+        "AUTOMATIC_PER_HOUR",
+        "AUTOMATIC_MIN_GAP_MS",
+        "COLD_START_AFTER_MS",
+        "FAILURE_BACKOFF_MS"
+      ],
+      "result": {
+        "renew": 60000,
+        "cache": 3600000,
+        "perHour": 2,
+        "gap": 1200000,
+        "cold": 3600000,
+        "backoff": 600000
+      }
+    },
+    {
+      "id": "session.script",
+      "covers": [
+        "RecommendationSession"
+      ],
+      "result": [
+        {
+          "name": "auto@0",
+          "value": 1,
+          "pacing": {
+            "attemptedAt": 1796571000000,
+            "cachedKey": "",
+            "cachedUntil": 0,
+            "automatic": [
+              1796571000000
+            ]
+          }
+        },
+        {
+          "name": "auto-busy",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796571000000,
+            "cachedKey": "",
+            "cachedUntil": 0,
+            "automatic": [
+              1796571000000
+            ]
+          }
+        },
+        {
+          "name": "finish",
+          "value": false,
+          "pacing": {
+            "attemptedAt": 1796571000000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000
+            ]
+          }
+        },
+        {
+          "name": "auto-gap<1m",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796571000000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000
+            ]
+          }
+        },
+        {
+          "name": "auto@10m",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796571000000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000
+            ]
+          }
+        },
+        {
+          "name": "cancel",
+          "value": false,
+          "pacing": {
+            "attemptedAt": 1796571000000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000
+            ]
+          }
+        },
+        {
+          "name": "auto@25m",
+          "value": 3,
+          "pacing": {
+            "attemptedAt": 1796572500000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "cancel2",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796572500000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "auto@50m-budget",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796572500000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "explicit@50m",
+          "value": 5,
+          "pacing": {
+            "attemptedAt": 1796574030000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "cancel3",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796574030000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "allowImmediate",
+          "value": 7,
+          "pacing": {
+            "attemptedAt": 1796574060000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "cancel4",
+          "value": 0,
+          "pacing": {
+            "attemptedAt": 1796574060000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "force",
+          "value": 9,
+          "pacing": {
+            "attemptedAt": 1796574072000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ]
+          }
+        },
+        {
+          "name": "remember",
+          "value": {
+            "day": "Sun Dec 06 2026",
+            "cell": "[3887,-19827]",
+            "permissions": "[true,false]"
+          },
+          "pacing": {
+            "attemptedAt": 1796574072000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ],
+            "print": {
+              "day": "Sun Dec 06 2026",
+              "cell": "[3887,-19827]",
+              "permissions": "[true,false]"
+            }
+          }
+        },
+        {
+          "name": "lastAutomaticAt",
+          "value": 1796572500000,
+          "pacing": {
+            "attemptedAt": 1796574072000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796571000000,
+              1796572500000
+            ],
+            "print": {
+              "day": "Sun Dec 06 2026",
+              "cell": "[3887,-19827]",
+              "permissions": "[true,false]"
+            }
+          }
+        },
+        {
+          "name": "allowed@2h",
+          "value": true,
+          "pacing": {
+            "attemptedAt": 1796574072000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [],
+            "print": {
+              "day": "Sun Dec 06 2026",
+              "cell": "[3887,-19827]",
+              "permissions": "[true,false]"
+            }
+          }
+        },
+        {
+          "name": "noteAutomatic",
+          "value": false,
+          "pacing": {
+            "attemptedAt": 1796574072000,
+            "cachedKey": "k",
+            "cachedUntil": 1796574720000,
+            "automatic": [
+              1796578260000
+            ],
+            "print": {
+              "day": "Sun Dec 06 2026",
+              "cell": "[3887,-19827]",
+              "permissions": "[true,false]"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "session.restore",
+      "covers": [],
+      "result": [
+        {
+          "attemptedAt": 1796570940000,
+          "cachedKey": "k",
+          "cachedUntil": 1796574600000,
+          "automatic": [
+            1796570880000,
+            1796570820000
+          ],
+          "print": {
+            "day": "d",
+            "cell": "null",
+            "permissions": "[]"
+          }
+        },
+        {
+          "attemptedAt": 0,
+          "cachedKey": "",
+          "cachedUntil": 0,
+          "automatic": []
+        },
+        {
+          "attemptedAt": 0,
+          "cachedKey": "",
+          "cachedUntil": 0,
+          "automatic": []
+        }
+      ]
+    },
+    {
+      "id": "trigger.matrix",
+      "covers": [
+        "automaticTrigger"
+      ],
+      "result": [
+        "first",
+        "day",
+        "location",
+        "",
+        "permissions",
+        "",
+        "no_cards",
+        "cold_start",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "stored-pacing.matrix",
+      "covers": [
+        "parseStoredPacing"
+      ],
+      "result": [
+        null,
+        null,
+        null,
+        {
+          "session": {},
+          "widgetAt": 1796570999999,
+          "limitUntil": 1796571600000,
+          "limitMessage": "Espera"
+        },
+        {
+          "session": {},
+          "widgetAt": 0,
+          "limitUntil": 0,
+          "limitMessage": ""
+        },
+        {
+          "session": {},
+          "widgetAt": 0,
+          "limitUntil": 1796571001000,
+          "limitMessage": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+        },
+        null
+      ]
+    },
+    {
+      "id": "period.matrix",
+      "covers": [
+        "suggestionPeriod"
+      ],
+      "result": {
+        "local": [
+          "Sun Dec 06 2026:night",
+          "Sun Dec 06 2026:night",
+          "Sun Dec 06 2026:morning",
+          "Sun Dec 06 2026:morning",
+          "Sun Dec 06 2026:afternoon",
+          "Sun Dec 06 2026:afternoon",
+          "Sun Dec 06 2026:evening",
+          "Sun Dec 06 2026:evening",
+          "Sun Dec 06 2026:night",
+          "Sun Dec 06 2026:night"
+        ],
+        "instants": [
+          "Sun Dec 06 2026:morning",
+          "Sun Dec 06 2026:afternoon",
+          "Sun Dec 06 2026:afternoon",
+          "Sun Dec 06 2026:afternoon",
+          "Sun Dec 06 2026:evening",
+          "Sun Dec 06 2026:evening",
+          "Sun Dec 06 2026:night",
+          "Mon Dec 07 2026:night",
+          "Mon Dec 07 2026:night",
+          "Mon Dec 07 2026:night",
+          "Mon Dec 07 2026:morning",
+          "Mon Dec 07 2026:morning"
+        ]
+      }
+    },
+    {
+      "id": "location-cell.matrix",
+      "covers": [
+        "locationCell"
+      ],
+      "result": [
+        [
+          3887,
+          -19827
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          {
+            "$number": "-0"
+          },
+          1
+        ],
+        [
+          1,
+          {
+            "$number": "-0"
+          }
+        ],
+        [
+          8143,
+          -14801
+        ],
+        [
+          5723,
+          15442
+        ],
+        [
+          17998,
+          35998
+        ]
+      ]
+    }
+  ]
+}

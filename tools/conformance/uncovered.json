@@ -1,0 +1,27 @@
+{
+  "schema": "numa-conformance-uncovered/1",
+  "note": "Exports of packages/core without conformance vectors. A key \"Model\" covers every export of that model that has no cases; \"Model.name\" covers only that export. \"excluded\" exports are not behavior that other implementations must reproduce. \"pending\" exports need vectors: add cases under tools/conformance/cases and remove the entry.",
+  "excluded": {
+    "SourceContext.contextScenario": "Synthetic sample readings for development screens; implementations do not need to reproduce them."
+  },
+  "pending": {
+    "Ambient": "Memory and context state transitions; need AmbientState fixtures.",
+    "ContextCapabilities": "Per-source capabilities and the observation validator shared with the server.",
+    "ContextContract": "Validator of the context envelope shared with the server.",
+    "ContextHistory": "Context history retention.",
+    "DayPlan": "Day plan validators and transformations (dayActivityProblem, dayResultProblem, validDayRequest, localDayPlan and others); need DayPlanRequest fixtures.",
+    "EvolvingMemory": "Memory mutation and evidence validators shared with the server.",
+    "InitialAnswers": "Initial USER.md facts derived from the approved summary.",
+    "InitializationEntries": "Persona initialization entries.",
+    "MemoryAuthority": "Write authority over memory documents.",
+    "MemoryRetention": "Evidence retention and forgetting.",
+    "MemoryTools": "Memory tools of the agent; part of the contract with the server.",
+    "OnboardingProfile.onboardingCommit": "Needs AmbientState and PersonaFiles fixtures.",
+    "PersonaGeneration": "Validation of the /v1/persona/initialize result.",
+    "PersonaPreparation": "Persona preparation from the approved profile.",
+    "RecommendationEvaluation": "evaluationProblem, candidateProblem, decisionProblem and RecommendationEvaluator; need evaluation fixtures.",
+    "RecommendationFeed": "Idea feed, decisions and feedback.",
+    "RecommendationPlans": "Saved plans: saving, scheduling, marking and pruning.",
+    "RoutineSuggestions": "Routine rules, feedback and log (ROUTINE_RULES, appendRoutineEvent, seedRoutineLog and others)."
+  }
+}

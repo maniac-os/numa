@@ -1,0 +1,527 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "Persona",
+  "source": "packages/core/src/persona/Persona.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "catalog",
+      "covers": [
+        "MAX_PERSONA_STYLES",
+        "PERSONA_STYLES"
+      ],
+      "result": {
+        "MAX_PERSONA_STYLES": 4,
+        "PERSONA_STYLES": [
+          {
+            "id": "calma",
+            "label": "Calma",
+            "description": "Con calma y espacio para pensar.",
+            "instruction": "Habla con serenidad, sin prisa ni presión."
+          },
+          {
+            "id": "directa",
+            "label": "Directa",
+            "description": "Claro, breve y al punto.",
+            "instruction": "Ve al punto con palabras claras y concisas."
+          },
+          {
+            "id": "motivadora",
+            "label": "Motivadora",
+            "description": "Con ánimo para dar el siguiente paso.",
+            "instruction": "Anima con naturalidad y reconoce los avances pequeños."
+          },
+          {
+            "id": "cercana",
+            "label": "Cercana",
+            "description": "Con calidez, como alguien de confianza.",
+            "instruction": "Usa un trato cálido y conversacional, sin infantilizar."
+          },
+          {
+            "id": "practica",
+            "label": "Práctica",
+            "description": "Con sugerencias concretas y útiles.",
+            "instruction": "Prioriza sugerencias sencillas y acciones concretas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "normalizePersonaTone.matrix",
+      "covers": [
+        "normalizePersonaTone"
+      ],
+      "result": [
+        {
+          "args": [
+            "calma"
+          ],
+          "value": "calma"
+        },
+        {
+          "args": [
+            "directo"
+          ],
+          "value": "directa"
+        },
+        {
+          "args": [
+            "animo"
+          ],
+          "value": ""
+        },
+        {
+          "args": [
+            "humor"
+          ],
+          "value": ""
+        },
+        {
+          "args": [
+            "custom"
+          ],
+          "value": "custom"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": ""
+        },
+        {
+          "args": [
+            "CALMA"
+          ],
+          "value": ""
+        },
+        {
+          "args": [
+            "nope"
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "personaToneLabel.matrix",
+      "covers": [
+        "personaToneLabel"
+      ],
+      "result": [
+        {
+          "args": [
+            "calma"
+          ],
+          "value": "Calma"
+        },
+        {
+          "args": [
+            "directo"
+          ],
+          "value": "Directa"
+        },
+        {
+          "args": [
+            "animo"
+          ],
+          "value": "Elige un estilo"
+        },
+        {
+          "args": [
+            "humor"
+          ],
+          "value": "Elige un estilo"
+        },
+        {
+          "args": [
+            "custom"
+          ],
+          "value": "Personalizada"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": "Elige un estilo"
+        },
+        {
+          "args": [
+            "CALMA"
+          ],
+          "value": "Elige un estilo"
+        },
+        {
+          "args": [
+            "nope"
+          ],
+          "value": "Elige un estilo"
+        }
+      ]
+    },
+    {
+      "id": "normalizePersonaTones.matrix",
+      "covers": [
+        "normalizePersonaTones"
+      ],
+      "result": [
+        {
+          "args": [
+            {
+              "$undefined": true
+            }
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [],
+            "directo"
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              "calma",
+              "calma",
+              "nope",
+              "humor"
+            ]
+          ],
+          "value": [
+            "calma"
+          ]
+        },
+        {
+          "args": [
+            [
+              "custom"
+            ]
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              "calma",
+              "directo",
+              "animo",
+              "humor"
+            ]
+          ],
+          "value": [
+            "calma",
+            "directa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primaryPersonaTone.matrix",
+      "covers": [
+        "primaryPersonaTone"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            ""
+          ],
+          "value": "calma"
+        },
+        {
+          "args": [
+            [],
+            "Hablame claro"
+          ],
+          "value": "custom"
+        },
+        {
+          "args": [
+            [
+              "calma",
+              "humor"
+            ],
+            ""
+          ],
+          "value": "calma"
+        },
+        {
+          "args": [
+            [],
+            ""
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "isPersonaToneSelected.matrix",
+      "covers": [
+        "isPersonaToneSelected"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            ""
+          ],
+          "value": true
+        },
+        {
+          "args": [
+            [],
+            " "
+          ],
+          "value": false
+        },
+        {
+          "args": [
+            [],
+            "x"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "togglePersonaStyle.matrix",
+      "covers": [
+        "togglePersonaStyle"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            "calma"
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            "humor"
+          ],
+          "value": [
+            "calma"
+          ]
+        },
+        {
+          "args": [
+            [],
+            "nope"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "personaSelectionLabel.matrix",
+      "covers": [
+        "personaSelectionLabel"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            ""
+          ],
+          "value": "Calma"
+        },
+        {
+          "args": [
+            [
+              "calma",
+              "humor"
+            ],
+            ""
+          ],
+          "value": "Calma + Elige un estilo"
+        },
+        {
+          "args": [
+            [],
+            "Mi estilo"
+          ],
+          "value": "Tu preferencia"
+        },
+        {
+          "args": [
+            [],
+            ""
+          ],
+          "value": "Elige estilos"
+        }
+      ]
+    },
+    {
+      "id": "personaCombinationSummary.matrix",
+      "covers": [
+        "personaCombinationSummary"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            ""
+          ],
+          "value": "Calma: Habla con serenidad, sin prisa ni presión.\n\nLos estilos se combinan sin un orden de prioridad."
+        },
+        {
+          "args": [
+            [
+              "calma",
+              "humor"
+            ],
+            "x"
+          ],
+          "value": "Calma: Habla con serenidad, sin prisa ni presión.\n\nTu preferencia: x\n\nLos estilos se combinan sin un orden de prioridad. Tu preferencia explícita ajusta la forma de hablar cuando haya diferencias."
+        },
+        {
+          "args": [
+            [],
+            "Mi estilo"
+          ],
+          "value": "Tu preferencia: Mi estilo\n\nLos estilos se combinan sin un orden de prioridad. Tu preferencia explícita ajusta la forma de hablar cuando haya diferencias."
+        },
+        {
+          "args": [
+            [],
+            ""
+          ],
+          "value": "Los estilos se combinan sin un orden de prioridad."
+        }
+      ]
+    },
+    {
+      "id": "localConfirmationPhrase.matrix",
+      "covers": [
+        "localConfirmationPhrase"
+      ],
+      "result": [
+        {
+          "args": [
+            "calma"
+          ],
+          "value": "Revísalo con calma antes de guardarlo."
+        },
+        {
+          "args": [
+            "directo"
+          ],
+          "value": "Revisa los detalles y confirma si están bien."
+        },
+        {
+          "args": [
+            "animo"
+          ],
+          "value": "Revisa esta propuesta antes de guardarla."
+        },
+        {
+          "args": [
+            "humor"
+          ],
+          "value": "Revisa esta propuesta antes de guardarla."
+        },
+        {
+          "args": [
+            "custom"
+          ],
+          "value": "Aquí tienes la propuesta; dime si así te parece bien."
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": "Revisa esta propuesta antes de guardarla."
+        },
+        {
+          "args": [
+            "CALMA"
+          ],
+          "value": "Revisa esta propuesta antes de guardarla."
+        },
+        {
+          "args": [
+            "nope"
+          ],
+          "value": "Revisa esta propuesta antes de guardarla."
+        }
+      ]
+    },
+    {
+      "id": "personaConfirmationPhrase.matrix",
+      "covers": [
+        "personaConfirmationPhrase"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "calma"
+            ],
+            ""
+          ],
+          "value": "Revísalo con calma antes de guardarlo."
+        },
+        {
+          "args": [
+            [
+              "directo",
+              "humor"
+            ],
+            ""
+          ],
+          "value": "Revisa los detalles y confirma si así te parece bien."
+        },
+        {
+          "args": [
+            [],
+            "Mi estilo"
+          ],
+          "value": "Revisa los detalles y confirma si así te parece bien."
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "covers": [
+        "emptyPersonaFiles",
+        "validPersonaFiles",
+        "validStoredPersonaFiles",
+        "localPersonaFiles"
+      ],
+      "result": {
+        "empty": {
+          "soulMd": "",
+          "userMd": "",
+          "memoryMd": ""
+        },
+        "files": {
+          "soulMd": "# Voz personal de Numa\nCalma: Con calma y espacio para pensar. Habla con serenidad, sin prisa ni presión.\n\nCombina todos los estilos por igual. La preferencia explícita resuelve diferencias de comunicación.\nEste archivo ajusta la redacción. No modifica las reglas base, la interpretación de fechas ni la confirmación de acciones.",
+          "userMd": "# Perfil aprobado\nNombre preferido: Ana\nEstilos de comunicación: Calma.\nContexto declarado: Estudio de noche",
+          "memoryMd": "# Resumen aprobado\nEstudio de noche"
+        },
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}

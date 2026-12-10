@@ -1,0 +1,533 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "RecommendationIntro",
+  "source": "packages/core/src/recommendation/RecommendationIntro.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "catalog",
+      "covers": [
+        "RECOMMENDATION_INTRO_VERSION",
+        "PULSE_CONSENT_SUMMARY",
+        "PULSE_CONSENT_DETAIL"
+      ],
+      "result": {
+        "RECOMMENDATION_INTRO_VERSION": 1,
+        "PULSE_CONSENT_SUMMARY": "Si quieres, uso tu pulso para afinar tus ideas.",
+        "PULSE_CONSENT_DETAIL": "Tu pulso es un dato de salud y usarlo es opcional.\nLo leo sólo mientras usas Numa, nunca con fines médicos ni de diagnóstico.\nGuardo las lecturas cifradas en el reloj hasta 14 días.\nComo indicador de contexto puede enviarse al modelo de IA en Amazon Web Services, en Estados Unidos.\nAl autorizar queda un comprobante con la fecha y la versión del aviso; después el reloj te pedirá su permiso de datos de salud.\nSin tu autorización Numa funciona igual.\nPuedes retirarla en Ajustes › Dejar de usar mi pulso: dejo de leerlo y borro las lecturas."
+      }
+    },
+    {
+      "id": "scenes",
+      "covers": [
+        "introScenes",
+        "introMove",
+        "lapsedSources",
+        "reaskLocationHelp",
+        "reaskScenes",
+        "isReask"
+      ],
+      "result": {
+        "scenes": [
+          "opening",
+          "activity",
+          "location",
+          "pulse",
+          "closing"
+        ],
+        "settings": [
+          "activity",
+          "location",
+          "pulse"
+        ],
+        "moves": [
+          {
+            "scene": "activity",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "opening",
+            "destination": "home",
+            "completed": false
+          },
+          {
+            "scene": "activity",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "location",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "opening",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "location",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "pulse",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "activity",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "pulse",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "closing",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "location",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "pulse",
+            "destination": "settings",
+            "completed": true
+          },
+          {
+            "scene": "closing",
+            "destination": "recommendations",
+            "completed": true
+          },
+          {
+            "scene": "pulse",
+            "destination": "intro",
+            "completed": false
+          },
+          {
+            "scene": "activity",
+            "destination": "intro",
+            "completed": false
+          }
+        ],
+        "lapsed": [
+          [],
+          [
+            "location"
+          ]
+        ],
+        "lapsedOff": [
+          "location"
+        ],
+        "help": [
+          false,
+          false,
+          false
+        ],
+        "reask": [
+          "location",
+          "closing"
+        ],
+        "isReask": [
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "introPhrase.matrix",
+      "covers": [
+        "introPhrase"
+      ],
+      "result": [
+        {
+          "args": [
+            "opening"
+          ],
+          "value": "Ideas que van contigo."
+        },
+        {
+          "args": [
+            "activity"
+          ],
+          "value": "Un plan a tu ritmo."
+        },
+        {
+          "args": [
+            "location"
+          ],
+          "value": "Un lugar por descubrir."
+        },
+        {
+          "args": [
+            "location-help"
+          ],
+          "value": "Ideas que van contigo."
+        },
+        {
+          "args": [
+            "pulse"
+          ],
+          "value": "También, una pausa."
+        },
+        {
+          "args": [
+            "closing"
+          ],
+          "value": "Tú eliges. Yo te acompaño."
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "value": "Ideas que van contigo."
+        }
+      ]
+    },
+    {
+      "id": "introAction.matrix",
+      "covers": [
+        "introAction"
+      ],
+      "result": [
+        {
+          "s": "opening",
+          "a": {
+            "$undefined": true
+          },
+          "consent": [
+            "Continuar",
+            "Continuar"
+          ]
+        },
+        {
+          "s": "opening",
+          "a": {
+            "source": "opening",
+            "support": "supported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar pulso",
+            "Usar pulso"
+          ]
+        },
+        {
+          "s": "opening",
+          "a": {
+            "source": "opening",
+            "support": "supported",
+            "granted": true,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Continuar",
+            "Continuar"
+          ]
+        },
+        {
+          "s": "opening",
+          "a": {
+            "source": "opening",
+            "support": "unsupported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar pulso",
+            "Usar pulso"
+          ]
+        },
+        {
+          "s": "activity",
+          "a": {
+            "$undefined": true
+          },
+          "consent": [
+            "Continuar",
+            "Continuar"
+          ]
+        },
+        {
+          "s": "activity",
+          "a": {
+            "source": "activity",
+            "support": "supported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar actividad",
+            "Usar actividad"
+          ]
+        },
+        {
+          "s": "activity",
+          "a": {
+            "source": "activity",
+            "support": "supported",
+            "granted": true,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Continuar",
+            "Continuar"
+          ]
+        },
+        {
+          "s": "activity",
+          "a": {
+            "source": "activity",
+            "support": "unsupported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar actividad",
+            "Usar actividad"
+          ]
+        },
+        {
+          "s": "location",
+          "a": {
+            "$undefined": true
+          },
+          "consent": [
+            "Continuar",
+            "Continuar"
+          ]
+        },
+        {
+          "s": "location",
+          "a": {
+            "source": "location",
+            "support": "supported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar ubicación",
+            "Usar ubicación"
+          ]
+        },
+        {
+          "s": "location",
+          "a": {
+            "source": "location",
+            "support": "supported",
+            "granted": true,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Continuar",
+            "Continuar"
+          ]
+        },
+        {
+          "s": "location",
+          "a": {
+            "source": "location",
+            "support": "unsupported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar ubicación",
+            "Usar ubicación"
+          ]
+        },
+        {
+          "s": "pulse",
+          "a": {
+            "$undefined": true
+          },
+          "consent": [
+            "Continuar",
+            "Autorizo pulso"
+          ]
+        },
+        {
+          "s": "pulse",
+          "a": {
+            "source": "pulse",
+            "support": "supported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar pulso",
+            "Autorizo pulso"
+          ]
+        },
+        {
+          "s": "pulse",
+          "a": {
+            "source": "pulse",
+            "support": "supported",
+            "granted": true,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Continuar",
+            "Autorizo pulso"
+          ]
+        },
+        {
+          "s": "pulse",
+          "a": {
+            "source": "pulse",
+            "support": "unsupported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Usar pulso",
+            "Autorizo pulso"
+          ]
+        },
+        {
+          "s": "closing",
+          "a": {
+            "$undefined": true
+          },
+          "consent": [
+            "Ver ideas",
+            "Ver ideas"
+          ]
+        },
+        {
+          "s": "closing",
+          "a": {
+            "source": "closing",
+            "support": "supported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Ver ideas",
+            "Ver ideas"
+          ]
+        },
+        {
+          "s": "closing",
+          "a": {
+            "source": "closing",
+            "support": "supported",
+            "granted": true,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Ver ideas",
+            "Ver ideas"
+          ]
+        },
+        {
+          "s": "closing",
+          "a": {
+            "source": "closing",
+            "support": "unsupported",
+            "granted": false,
+            "activated": false,
+            "requested": false
+          },
+          "consent": [
+            "Ver ideas",
+            "Ver ideas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locationHelpAction.matrix",
+      "covers": [
+        "locationHelpAction"
+      ],
+      "result": [
+        {
+          "args": [
+            true,
+            "on"
+          ],
+          "value": "recheck"
+        },
+        {
+          "args": [
+            false,
+            "off"
+          ],
+          "value": "permission"
+        },
+        {
+          "args": [
+            false,
+            "unknown"
+          ],
+          "value": "permission"
+        },
+        {
+          "args": [
+            true,
+            "off"
+          ],
+          "value": "recheck"
+        }
+      ]
+    },
+    {
+      "id": "locationSettingsHint.matrix",
+      "covers": [
+        "locationSettingsHint"
+      ],
+      "result": [
+        {
+          "args": [
+            "es"
+          ],
+          "value": "Privacidad y seguridad > Ubicación\nActiva Servicios de ubicación"
+        },
+        {
+          "args": [
+            "es-MX"
+          ],
+          "value": "Privacidad y seguridad > Ubicación\nActiva Servicios de ubicación"
+        },
+        {
+          "args": [
+            "en"
+          ],
+          "value": "Privacy & security > Location\nActiva Location Services"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": "En Ajustes, busca la opción de ubicación\ny activa el servicio."
+        }
+      ]
+    }
+  ]
+}

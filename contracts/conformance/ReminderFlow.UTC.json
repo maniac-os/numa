@@ -1,0 +1,221 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "ReminderFlow",
+  "source": "packages/core/src/reminder/ReminderFlow.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "reminderOrigin.matrix",
+      "covers": [
+        "reminderOrigin"
+      ],
+      "result": [
+        {
+          "args": [
+            "home"
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            "recommendation"
+          ],
+          "value": "recommendation"
+        },
+        {
+          "args": [
+            "reminders"
+          ],
+          "value": "reminders"
+        },
+        {
+          "args": [
+            "suggestions"
+          ],
+          "value": "suggestions"
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "id": "exitStop.matrix",
+      "covers": [
+        "exitStop"
+      ],
+      "result": [
+        {
+          "args": [
+            "home"
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            "recommendation"
+          ],
+          "value": "recommendation"
+        },
+        {
+          "args": [
+            "reminders"
+          ],
+          "value": "reminders"
+        },
+        {
+          "args": [
+            "suggestions"
+          ],
+          "value": "suggestions"
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "id": "successStop.matrix",
+      "covers": [
+        "successStop"
+      ],
+      "result": [
+        {
+          "args": [
+            "home"
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            "recommendation"
+          ],
+          "value": "recommendation"
+        },
+        {
+          "args": [
+            "reminders"
+          ],
+          "value": "reminders"
+        },
+        {
+          "args": [
+            "suggestions"
+          ],
+          "value": "reminders"
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "id": "scheduleBackStop.matrix",
+      "covers": [
+        "scheduleBackStop"
+      ],
+      "result": [
+        {
+          "args": [
+            "home",
+            "voice",
+            true
+          ],
+          "value": "dictation"
+        },
+        {
+          "args": [
+            "home",
+            "voice",
+            false
+          ],
+          "value": "home"
+        },
+        {
+          "args": [
+            "recommendation",
+            "voice",
+            true
+          ],
+          "value": "recommendation"
+        },
+        {
+          "args": [
+            "reminders",
+            "suggestion",
+            true
+          ],
+          "value": "reminders"
+        },
+        {
+          "args": [
+            "suggestions",
+            "voice",
+            true
+          ],
+          "value": "dictation"
+        }
+      ]
+    },
+    {
+      "id": "understoodTitle.matrix",
+      "covers": [
+        "understoodTitle"
+      ],
+      "result": [
+        {
+          "args": [
+            "pagar la luz"
+          ],
+          "value": "pagar la luz"
+        },
+        {
+          "args": [
+            "  Pagar la luz.  "
+          ],
+          "value": "Pagar la luz."
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": ""
+        },
+        {
+          "args": [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    }
+  ]
+}

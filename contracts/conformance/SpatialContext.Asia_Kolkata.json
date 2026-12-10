@@ -1,0 +1,374 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "SpatialContext",
+  "source": "packages/core/src/context/SpatialContext.ts",
+  "timeZone": "Asia/Kolkata",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "constants",
+      "covers": [
+        "STAY_VERSION",
+        "STAY_MIN_MS",
+        "STAY_MAX_GAP_MS",
+        "STAY_MAX_ACCURACY_M",
+        "STAY_RADIUS_M",
+        "STAY_RETENTION_MS"
+      ],
+      "result": {
+        "v": "probable-stay/1",
+        "min": 600000,
+        "gap": 360000,
+        "acc": 100,
+        "radius": 100,
+        "retention": 1209600000
+      }
+    },
+    {
+      "id": "distance.matrix",
+      "covers": [
+        "geographicDistance"
+      ],
+      "result": [
+        0,
+        111.19492664429958,
+        111194.92664455874,
+        22238.985328911924,
+        22238.985328911145
+      ]
+    },
+    {
+      "id": "stay.three-fixes",
+      "covers": [
+        "StayAccumulator"
+      ],
+      "result": {
+        "observed": [
+          null,
+          null,
+          {
+            "id": "device:stay:boot:1796569200000",
+            "version": "probable-stay/1",
+            "origin": "device",
+            "source": "system_location",
+            "precision": "precise",
+            "firstAt": 1796569200000,
+            "lastAt": 1796569800000,
+            "latitude": 19.432599999999997,
+            "longitude": -99.1332,
+            "radiusM": 20,
+            "maxAccuracyM": 20,
+            "samples": 3,
+            "maxGapMs": 300000,
+            "segmentId": "boot",
+            "timeZone": "Asia/Calcutta",
+            "utcOffset": -330,
+            "endReason": "ongoing",
+            "continuous": false
+          }
+        ],
+        "snapshot": {
+          "id": "device:stay:boot:1796569200000",
+          "version": "probable-stay/1",
+          "origin": "device",
+          "source": "system_location",
+          "precision": "precise",
+          "firstAt": 1796569200000,
+          "lastAt": 1796569800000,
+          "latitude": 19.432599999999997,
+          "longitude": -99.1332,
+          "radiusM": 20,
+          "maxAccuracyM": 20,
+          "samples": 3,
+          "maxGapMs": 300000,
+          "segmentId": "boot",
+          "timeZone": "Asia/Calcutta",
+          "utcOffset": -330,
+          "endReason": "ongoing",
+          "continuous": false
+        },
+        "ended": {
+          "id": "device:stay:boot:1796569200000",
+          "version": "probable-stay/1",
+          "origin": "device",
+          "source": "system_location",
+          "precision": "precise",
+          "firstAt": 1796569200000,
+          "lastAt": 1796569800000,
+          "latitude": 19.432599999999997,
+          "longitude": -99.1332,
+          "radiusM": 20,
+          "maxAccuracyM": 20,
+          "samples": 3,
+          "maxGapMs": 300000,
+          "segmentId": "boot",
+          "timeZone": "Asia/Calcutta",
+          "utcOffset": -330,
+          "endReason": "suspended",
+          "continuous": false
+        }
+      }
+    },
+    {
+      "id": "stay.too-short",
+      "covers": [],
+      "result": {
+        "observed": [
+          null,
+          null,
+          null
+        ],
+        "snapshot": null,
+        "ended": null
+      }
+    },
+    {
+      "id": "stay.gap",
+      "covers": [],
+      "result": {
+        "observed": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "snapshot": null,
+        "ended": null
+      }
+    },
+    {
+      "id": "stay.poor-accuracy",
+      "covers": [],
+      "result": {
+        "observed": [
+          null,
+          null,
+          null
+        ],
+        "snapshot": null,
+        "ended": null
+      }
+    },
+    {
+      "id": "stay.exit-uncertain-vs-observed",
+      "covers": [],
+      "result": [
+        {
+          "observed": [
+            null,
+            null,
+            {
+              "id": "device:stay:boot:1796569200000",
+              "version": "probable-stay/1",
+              "origin": "device",
+              "source": "system_location",
+              "precision": "precise",
+              "firstAt": 1796569200000,
+              "lastAt": 1796569800000,
+              "latitude": 19.432599999999997,
+              "longitude": -99.1332,
+              "radiusM": 20,
+              "maxAccuracyM": 20,
+              "samples": 3,
+              "maxGapMs": 300000,
+              "segmentId": "boot",
+              "timeZone": "Asia/Calcutta",
+              "utcOffset": -330,
+              "endReason": "ongoing",
+              "continuous": false
+            },
+            {
+              "id": "device:stay:boot:1796569200000",
+              "version": "probable-stay/1",
+              "origin": "device",
+              "source": "system_location",
+              "precision": "precise",
+              "firstAt": 1796569200000,
+              "lastAt": 1796569800000,
+              "latitude": 19.432599999999997,
+              "longitude": -99.1332,
+              "radiusM": 20,
+              "maxAccuracyM": 20,
+              "samples": 3,
+              "maxGapMs": 300000,
+              "segmentId": "boot",
+              "timeZone": "Asia/Calcutta",
+              "utcOffset": -330,
+              "endReason": "uncertain_change",
+              "continuous": false
+            }
+          ],
+          "snapshot": null,
+          "ended": null
+        },
+        {
+          "observed": [
+            null,
+            null,
+            {
+              "id": "device:stay:boot:1796569200000",
+              "version": "probable-stay/1",
+              "origin": "device",
+              "source": "system_location",
+              "precision": "precise",
+              "firstAt": 1796569200000,
+              "lastAt": 1796569800000,
+              "latitude": 19.432599999999997,
+              "longitude": -99.1332,
+              "radiusM": 20,
+              "maxAccuracyM": 20,
+              "samples": 3,
+              "maxGapMs": 300000,
+              "segmentId": "boot",
+              "timeZone": "Asia/Calcutta",
+              "utcOffset": -330,
+              "endReason": "ongoing",
+              "continuous": false
+            },
+            {
+              "id": "device:stay:boot:1796569200000",
+              "version": "probable-stay/1",
+              "origin": "device",
+              "source": "system_location",
+              "precision": "precise",
+              "firstAt": 1796569200000,
+              "lastAt": 1796569800000,
+              "latitude": 19.432599999999997,
+              "longitude": -99.1332,
+              "radiusM": 20,
+              "maxAccuracyM": 20,
+              "samples": 3,
+              "maxGapMs": 300000,
+              "segmentId": "boot",
+              "timeZone": "Asia/Calcutta",
+              "utcOffset": -330,
+              "endReason": "observed_exit",
+              "continuous": false
+            }
+          ],
+          "snapshot": null,
+          "ended": null
+        }
+      ]
+    },
+    {
+      "id": "stay.segment-zone-offset",
+      "covers": [],
+      "result": [
+        {
+          "observed": [
+            null,
+            null,
+            null
+          ],
+          "snapshot": null,
+          "ended": null
+        },
+        {
+          "observed": [
+            null,
+            null,
+            null
+          ],
+          "snapshot": null,
+          "ended": null
+        },
+        {
+          "observed": [
+            null,
+            null,
+            null
+          ],
+          "snapshot": null,
+          "ended": null
+        }
+      ]
+    },
+    {
+      "id": "stay.duplicates",
+      "covers": [],
+      "result": {
+        "observed": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "id": "device:stay:boot:1796569200000",
+            "version": "probable-stay/1",
+            "origin": "device",
+            "source": "system_location",
+            "precision": "precise",
+            "firstAt": 1796569200000,
+            "lastAt": 1796569800000,
+            "latitude": 19.432599999999997,
+            "longitude": -99.1332,
+            "radiusM": 20,
+            "maxAccuracyM": 20,
+            "samples": 3,
+            "maxGapMs": 300000,
+            "segmentId": "boot",
+            "timeZone": "Asia/Calcutta",
+            "utcOffset": -330,
+            "endReason": "ongoing",
+            "continuous": false
+          }
+        ],
+        "snapshot": {
+          "id": "device:stay:boot:1796569200000",
+          "version": "probable-stay/1",
+          "origin": "device",
+          "source": "system_location",
+          "precision": "precise",
+          "firstAt": 1796569200000,
+          "lastAt": 1796569800000,
+          "latitude": 19.432599999999997,
+          "longitude": -99.1332,
+          "radiusM": 20,
+          "maxAccuracyM": 20,
+          "samples": 3,
+          "maxGapMs": 300000,
+          "segmentId": "boot",
+          "timeZone": "Asia/Calcutta",
+          "utcOffset": -330,
+          "endReason": "ongoing",
+          "continuous": false
+        },
+        "ended": {
+          "id": "device:stay:boot:1796569200000",
+          "version": "probable-stay/1",
+          "origin": "device",
+          "source": "system_location",
+          "precision": "precise",
+          "firstAt": 1796569200000,
+          "lastAt": 1796569800000,
+          "latitude": 19.432599999999997,
+          "longitude": -99.1332,
+          "radiusM": 20,
+          "maxAccuracyM": 20,
+          "samples": 3,
+          "maxGapMs": 300000,
+          "segmentId": "boot",
+          "timeZone": "Asia/Calcutta",
+          "utcOffset": -330,
+          "endReason": "suspended",
+          "continuous": false
+        }
+      }
+    },
+    {
+      "id": "valid-stay.matrix",
+      "covers": [
+        "validStay"
+      ],
+      "result": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "VoiceWav",
+  "source": "packages/core/src/audio/VoiceWav.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "constants",
+      "covers": [
+        "WAV_HEADER_BYTES",
+        "WAV_MIN_RMS"
+      ],
+      "result": {
+        "header": 44,
+        "minRms": 32
+      }
+    },
+    {
+      "id": "wav.16k.tone",
+      "covers": [
+        "encodeWav"
+      ],
+      "result": {
+        "bytes": 24044,
+        "header": "52494646e45d000057415645666d74201000000001000100803e0000007d00000200100064617461c05d0000",
+        "sha256": "809da9fb241cec3c1d78af0d049bc19002cc80a4699415b6e2164eecce1458b3"
+      }
+    },
+    {
+      "id": "wav.48k.tone",
+      "covers": [],
+      "result": {
+        "bytes": 48044,
+        "header": "52494646a4bb000057415645666d7420100000000100010080bb000000770100020010006461746180bb0000",
+        "sha256": "178a8380f65c5eb598e72e4f4bbaf662ae0994cdd412ce38df9422632afe90c2"
+      }
+    },
+    {
+      "id": "wav.16k.too-short",
+      "covers": [],
+      "result": {
+        "error": "No llegó audio suficiente. Habla un momento antes de terminar."
+      }
+    },
+    {
+      "id": "wav.16k.silence",
+      "covers": [],
+      "result": {
+        "error": "No recibí sonido del micrófono. Revisa que el micrófono del reloj esté activo."
+      }
+    },
+    {
+      "id": "wav.16k.too-quiet",
+      "covers": [],
+      "result": {
+        "error": "El sonido llegó muy bajo. Revisa el micrófono seleccionado y vuelve a grabar, o escribe."
+      }
+    },
+    {
+      "id": "wav.16k.threshold",
+      "covers": [],
+      "result": {
+        "bytes": 16044,
+        "header": "52494646a43e000057415645666d74201000000001000100803e0000007d00000200100064617461803e0000",
+        "sha256": "797ea2654e43bc462f31495df70bc5985b0459283d9937bbab014c6e1195d459"
+      }
+    },
+    {
+      "id": "wav.48k.odd-chunks",
+      "covers": [],
+      "result": {
+        "bytes": 28852,
+        "header": "52494646ac70000057415645666d7420100000000100010080bb000000770100020010006461746188700000",
+        "sha256": "de0dbc0e605d5745e27f7511e726990f766adda64d3db31e87d16269a3e99df2"
+      }
+    }
+  ]
+}

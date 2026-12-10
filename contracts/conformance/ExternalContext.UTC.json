@@ -1,0 +1,341 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "ExternalContext",
+  "source": "packages/core/src/recommendation/ExternalContext.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "tools",
+      "covers": [
+        "externalTool",
+        "EXTERNAL_RESULT_VERSION",
+        "EXTERNAL_CLOCK_TOLERANCE_MS"
+      ],
+      "result": {
+        "version": "external-result/1",
+        "tolerance": 300000,
+        "tools": [
+          [
+            "weather_current",
+            true
+          ],
+          [
+            "places_search",
+            true
+          ],
+          [
+            "place_details",
+            true
+          ],
+          [
+            "web_search",
+            true
+          ],
+          [
+            "route_estimate",
+            true
+          ],
+          [
+            "memory_read",
+            false
+          ],
+          [
+            "",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "arguments.matrix",
+      "covers": [
+        "validExternalArguments"
+      ],
+      "result": [
+        {
+          "n": "weather_current",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000
+          },
+          "valid": true
+        },
+        {
+          "n": "weather_current",
+          "a": {
+            "locationEvidenceId": "location:area:1"
+          },
+          "valid": false
+        },
+        {
+          "n": "weather_current",
+          "a": {
+            "locationEvidenceId": "area:1",
+            "targetAt": 1796574600000
+          },
+          "valid": false
+        },
+        {
+          "n": "weather_current",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "extra": 1
+          },
+          "valid": false
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe",
+            "name": "",
+            "radiusM": 800,
+            "limit": 5
+          },
+          "valid": true
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe",
+            "name": "",
+            "radiusM": 5001,
+            "limit": 5
+          },
+          "valid": false
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe",
+            "name": "Museo",
+            "radiusM": 20000,
+            "limit": 5
+          },
+          "valid": true
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe",
+            "name": "Museo",
+            "radiusM": 20001,
+            "limit": 5
+          },
+          "valid": false
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe",
+            "name": "",
+            "radiusM": 99,
+            "limit": 5
+          },
+          "valid": false
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe",
+            "name": "",
+            "radiusM": 800,
+            "limit": 11
+          },
+          "valid": false
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "catering.cafe,leisure.park,sport,tourism",
+            "name": "",
+            "radiusM": 800,
+            "limit": 5
+          },
+          "valid": false
+        },
+        {
+          "n": "places_search",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "targetAt": 1796574600000,
+            "category": "Café",
+            "name": "",
+            "radiusM": 800,
+            "limit": 5
+          },
+          "valid": false
+        },
+        {
+          "n": "place_details",
+          "a": {
+            "placeId": "external:call_1:0",
+            "targetAt": 1796574600000
+          },
+          "valid": true
+        },
+        {
+          "n": "place_details",
+          "a": {
+            "placeId": "external:call 1:0",
+            "targetAt": 1796574600000
+          },
+          "valid": false
+        },
+        {
+          "n": "web_search",
+          "a": {
+            "query": "horario museo",
+            "recency": "week"
+          },
+          "valid": true
+        },
+        {
+          "n": "web_search",
+          "a": {
+            "query": "  "
+          },
+          "valid": false
+        },
+        {
+          "n": "web_search",
+          "a": {
+            "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "valid": false
+        },
+        {
+          "n": "web_search",
+          "a": {
+            "query": "x",
+            "recency": "year"
+          },
+          "valid": false
+        },
+        {
+          "n": "route_estimate",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "placeIds": [
+              "external:c1:0"
+            ],
+            "mode": "walk",
+            "targetAt": 1796574600000
+          },
+          "valid": true
+        },
+        {
+          "n": "route_estimate",
+          "a": {
+            "locationEvidenceId": "",
+            "placeIds": [
+              "external:c1:0"
+            ],
+            "mode": "walk",
+            "targetAt": 1796574600000
+          },
+          "valid": false
+        },
+        {
+          "n": "route_estimate",
+          "a": {
+            "locationEvidenceId": "",
+            "placeIds": [
+              "external:c1:0",
+              "external:c1:1"
+            ],
+            "mode": "transit",
+            "targetAt": 1796574600000
+          },
+          "valid": true
+        },
+        {
+          "n": "route_estimate",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "placeIds": [
+              "external:c1:0",
+              "external:c1:0"
+            ],
+            "mode": "walk",
+            "targetAt": 1796574600000
+          },
+          "valid": false
+        },
+        {
+          "n": "route_estimate",
+          "a": {
+            "locationEvidenceId": "location:area:1",
+            "placeIds": [
+              "external:c1:0"
+            ],
+            "mode": "fly",
+            "targetAt": 1796574600000
+          },
+          "valid": false
+        },
+        {
+          "n": "nope",
+          "a": {},
+          "valid": false
+        },
+        {
+          "n": "web_search",
+          "a": [],
+          "valid": false
+        },
+        {
+          "n": "web_search",
+          "a": null,
+          "valid": false
+        }
+      ]
+    },
+    {
+      "id": "reference.matrix",
+      "covers": [
+        "validExternalReference",
+        "validExternalResult"
+      ],
+      "result": {
+        "refs": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "results": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  ]
+}

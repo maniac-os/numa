@@ -1,0 +1,203 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "UserProfile",
+  "source": "packages/core/src/profile/UserProfile.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "fingerprint.base",
+      "covers": [
+        "UserProfile",
+        "copyProfile"
+      ],
+      "result": {
+        "copy": {
+          "nickname": "Ana",
+          "context": "Estudio de noche",
+          "tone": "calma",
+          "tones": [
+            "calma"
+          ],
+          "customTone": "",
+          "reminderTopics": [
+            "study",
+            "work"
+          ],
+          "reminderDetails": "Pagar la luz",
+          "currentNeed": "Ordenar la semana",
+          "difficulties": [],
+          "dayRhythm": "regular",
+          "suggestionWindows": [
+            "morning",
+            "afternoon"
+          ],
+          "currentNeedId": "need-1",
+          "currentNeedAt": 1765000000000
+        },
+        "text": "{\"nickname\":\"Ana\",\"context\":\"Estudio de noche\",\"tone\":\"calma\",\"tones\":[\"calma\"],\"customTone\":\"\",\"reminderTopics\":[\"study\",\"work\"],\"reminderDetails\":\"Pagar la luz\",\"currentNeed\":\"Ordenar la semana\",\"difficulties\":[],\"dayRhythm\":\"regular\",\"suggestionWindows\":[\"morning\",\"afternoon\"],\"currentNeedId\":\"need-1\",\"currentNeedAt\":1765000000000}",
+        "sha256": "c88db53864c20a76af342494324a23c06dea8b6630b0f4ce073458ad59df2a95"
+      }
+    },
+    {
+      "id": "fingerprint.spaces",
+      "covers": [
+        "UserProfile",
+        "copyProfile"
+      ],
+      "result": {
+        "copy": {
+          "nickname": "  Ana  ",
+          "context": "Estudio de noche",
+          "tone": "custom",
+          "tones": [],
+          "customTone": "directo",
+          "reminderTopics": [
+            "study",
+            "work"
+          ],
+          "reminderDetails": "Pagar la luz",
+          "currentNeed": "Ordenar la semana",
+          "difficulties": [],
+          "dayRhythm": "regular",
+          "suggestionWindows": [
+            "morning",
+            "afternoon"
+          ],
+          "currentNeedId": "need-1",
+          "currentNeedAt": 1765000000000
+        },
+        "text": "{\"nickname\":\"  Ana  \",\"context\":\"Estudio de noche\",\"tone\":\"custom\",\"tones\":[],\"customTone\":\"directo\",\"reminderTopics\":[\"study\",\"work\"],\"reminderDetails\":\"Pagar la luz\",\"currentNeed\":\"Ordenar la semana\",\"difficulties\":[],\"dayRhythm\":\"regular\",\"suggestionWindows\":[\"morning\",\"afternoon\"],\"currentNeedId\":\"need-1\",\"currentNeedAt\":1765000000000}",
+        "sha256": "f8d193ecaff4f0adb8b65cf2d7872aea9bd2cda06003dd50479e9b1f91d180b2"
+      }
+    },
+    {
+      "id": "fingerprint.single-tone",
+      "covers": [
+        "UserProfile",
+        "copyProfile"
+      ],
+      "result": {
+        "copy": {
+          "nickname": "Ana",
+          "context": "Estudio de noche",
+          "tone": "directa",
+          "tones": [
+            "directa"
+          ],
+          "customTone": "",
+          "reminderTopics": [
+            "study",
+            "work"
+          ],
+          "reminderDetails": "Pagar la luz",
+          "currentNeed": "Ordenar la semana",
+          "difficulties": [],
+          "dayRhythm": "regular",
+          "suggestionWindows": [
+            "morning",
+            "afternoon"
+          ],
+          "currentNeedId": "need-1",
+          "currentNeedAt": 1765000000000
+        },
+        "text": "{\"nickname\":\"Ana\",\"context\":\"Estudio de noche\",\"tone\":\"directa\",\"tones\":[\"directa\"],\"customTone\":\"\",\"reminderTopics\":[\"study\",\"work\"],\"reminderDetails\":\"Pagar la luz\",\"currentNeed\":\"Ordenar la semana\",\"difficulties\":[],\"dayRhythm\":\"regular\",\"suggestionWindows\":[\"morning\",\"afternoon\"],\"currentNeedId\":\"need-1\",\"currentNeedAt\":1765000000000}",
+        "sha256": "93ac25643d0d0d90bba087f711f6beb231cb19fe01fd20771e5c7eafb4852dba"
+      }
+    },
+    {
+      "id": "fingerprint.unknown-topics",
+      "covers": [
+        "UserProfile",
+        "copyProfile"
+      ],
+      "result": {
+        "copy": {
+          "nickname": "Ana",
+          "context": "Estudio de noche",
+          "tone": "calma",
+          "tones": [
+            "calma"
+          ],
+          "customTone": "",
+          "reminderTopics": [
+            "study",
+            "leisure"
+          ],
+          "reminderDetails": "Pagar la luz",
+          "currentNeed": "Ordenar la semana",
+          "difficulties": [],
+          "dayRhythm": "regular",
+          "suggestionWindows": [
+            "morning",
+            "afternoon"
+          ],
+          "currentNeedId": "need-1",
+          "currentNeedAt": 1765000000000
+        },
+        "text": "{\"nickname\":\"Ana\",\"context\":\"Estudio de noche\",\"tone\":\"calma\",\"tones\":[\"calma\"],\"customTone\":\"\",\"reminderTopics\":[\"study\",\"leisure\"],\"reminderDetails\":\"Pagar la luz\",\"currentNeed\":\"Ordenar la semana\",\"difficulties\":[],\"dayRhythm\":\"regular\",\"suggestionWindows\":[\"morning\",\"afternoon\"],\"currentNeedId\":\"need-1\",\"currentNeedAt\":1765000000000}",
+        "sha256": "5922be6d439843353d72b0af9869000c69ce194d75f61f154a8899ee41e4aac5"
+      }
+    },
+    {
+      "id": "fingerprint.empty",
+      "covers": [
+        "UserProfile",
+        "copyProfile"
+      ],
+      "result": {
+        "copy": {
+          "nickname": "",
+          "context": "",
+          "tone": "",
+          "tones": [],
+          "customTone": "",
+          "reminderTopics": [],
+          "reminderDetails": "",
+          "currentNeed": "",
+          "difficulties": [],
+          "dayRhythm": "",
+          "suggestionWindows": [],
+          "currentNeedId": "",
+          "currentNeedAt": 0
+        },
+        "text": "{\"nickname\":\"\",\"context\":\"\",\"tone\":\"\",\"tones\":[],\"customTone\":\"\",\"reminderTopics\":[],\"reminderDetails\":\"\",\"currentNeed\":\"\",\"difficulties\":[],\"dayRhythm\":\"\",\"suggestionWindows\":[],\"currentNeedId\":\"\",\"currentNeedAt\":0}",
+        "sha256": "b3e9fd812f3c61a161593c3c66283ed724ea019d6c873cdcd15916c9ff8bf1d5"
+      }
+    },
+    {
+      "id": "fingerprint.emoji",
+      "covers": [
+        "UserProfile",
+        "copyProfile"
+      ],
+      "result": {
+        "copy": {
+          "nickname": "Ána 🙂",
+          "context": "Estudio de noche",
+          "tone": "calma",
+          "tones": [
+            "calma"
+          ],
+          "customTone": "",
+          "reminderTopics": [
+            "study",
+            "work"
+          ],
+          "reminderDetails": "“luz” — 300 $",
+          "currentNeed": "Ordenar la semana",
+          "difficulties": [],
+          "dayRhythm": "regular",
+          "suggestionWindows": [
+            "morning",
+            "afternoon"
+          ],
+          "currentNeedId": "need-1",
+          "currentNeedAt": 1765000000000
+        },
+        "text": "{\"nickname\":\"Ána 🙂\",\"context\":\"Estudio de noche\",\"tone\":\"calma\",\"tones\":[\"calma\"],\"customTone\":\"\",\"reminderTopics\":[\"study\",\"work\"],\"reminderDetails\":\"“luz” — 300 $\",\"currentNeed\":\"Ordenar la semana\",\"difficulties\":[],\"dayRhythm\":\"regular\",\"suggestionWindows\":[\"morning\",\"afternoon\"],\"currentNeedId\":\"need-1\",\"currentNeedAt\":1765000000000}",
+        "sha256": "afb03315a204399982a82d7aa96ad5ea6963a1e185f849ac3624feecfc598abe"
+      }
+    }
+  ]
+}

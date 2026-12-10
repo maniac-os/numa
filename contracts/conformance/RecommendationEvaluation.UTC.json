@@ -1,0 +1,108 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "RecommendationEvaluation",
+  "source": "packages/core/src/recommendation/RecommendationEvaluation.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "catalog",
+      "covers": [
+        "DECISION_VERSION",
+        "EVALUATION_INFERENCES",
+        "EVALUATION_TOOLS",
+        "EVALUATION_INPUT_BYTES",
+        "DAY_PLAN_INPUT_BYTES",
+        "EVALUATION_OUTPUT_TOKENS",
+        "EVALUATION_DURATION_MS",
+        "CANDIDATE_VALIDITY_MS",
+        "CANDIDATE_REASON_CHARS",
+        "CLOCK_TOLERANCE_MS"
+      ],
+      "result": {
+        "DECISION_VERSION": "recommendation-decision/1",
+        "EVALUATION_INFERENCES": 5,
+        "EVALUATION_TOOLS": 12,
+        "EVALUATION_INPUT_BYTES": 140000,
+        "DAY_PLAN_INPUT_BYTES": 220000,
+        "EVALUATION_OUTPUT_TOKENS": 4096,
+        "EVALUATION_DURATION_MS": 600000,
+        "CANDIDATE_VALIDITY_MS": 10800000,
+        "CANDIDATE_REASON_CHARS": 400,
+        "CLOCK_TOLERANCE_MS": 300000
+      }
+    },
+    {
+      "id": "ids-text-bytes",
+      "covers": [
+        "evaluationId",
+        "evaluationText",
+        "evaluationBytes",
+        "EVALUATION_VERSION"
+      ],
+      "result": {
+        "version": "recommendation-evaluation/1",
+        "ids": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "text": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "bytes": [
+          0,
+          1,
+          2,
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "id": "evidence",
+      "covers": [
+        "momentaryEvidence",
+        "limitsIdea",
+        "limitsIdeaReference"
+      ],
+      "result": {
+        "evidence": [
+          {
+            "e": "context:steps",
+            "momentary": false,
+            "limits": true
+          },
+          {
+            "e": "location:area",
+            "momentary": false,
+            "limits": false
+          },
+          {
+            "e": "memory:1",
+            "momentary": false,
+            "limits": true
+          },
+          {
+            "e": "reminder:1",
+            "momentary": false,
+            "limits": true
+          }
+        ],
+        "refs": [
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    }
+  ]
+}

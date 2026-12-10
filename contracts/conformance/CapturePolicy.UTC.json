@@ -1,0 +1,87 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "CapturePolicy",
+  "source": "packages/core/src/context/CapturePolicy.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "coarse-area.matrix",
+      "covers": [
+        "coarseArea"
+      ],
+      "result": [
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": 19.42,
+          "north": 19.44,
+          "west": -99.14812008133197,
+          "east": -99.12691192730388,
+          "accuracy": 20
+        },
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": 19.400000000000002,
+          "north": 19.46,
+          "west": -99.14812008133197,
+          "east": -99.10570377327578,
+          "accuracy": 1500
+        },
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": -0.02,
+          "north": 0.02,
+          "west": -0.02,
+          "east": 0.02,
+          "accuracy": 20
+        },
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": 89.98,
+          "north": 90,
+          "west": -180,
+          "east": 180,
+          "accuracy": 20
+        },
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": -33.88,
+          "north": -33.86,
+          "west": 151.19547068396076,
+          "east": 151.21955790248617,
+          "accuracy": 65
+        },
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": 64.08,
+          "north": 64.12,
+          "west": -180,
+          "east": 180,
+          "accuracy": 300
+        },
+        {
+          "id": "device:area:1796571000000",
+          "origin": "device",
+          "observedAt": 1796571000000,
+          "south": 19.400000000000002,
+          "north": 19.44,
+          "west": -99.14043079433839,
+          "east": -99.11922428507756,
+          "accuracy": 5
+        }
+      ]
+    }
+  ]
+}

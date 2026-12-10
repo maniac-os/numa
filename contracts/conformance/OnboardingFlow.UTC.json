@@ -1,0 +1,299 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "OnboardingFlow",
+  "source": "packages/core/src/onboarding/OnboardingFlow.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "catalog",
+      "covers": [
+        "INTERVIEW_STEPS"
+      ],
+      "result": {
+        "INTERVIEW_STEPS": [
+          "name",
+          "areas",
+          "current_context",
+          "difficulties",
+          "rhythm",
+          "availability",
+          "style"
+        ]
+      }
+    },
+    {
+      "id": "nextInterviewQuestion.matrix",
+      "covers": [
+        "nextInterviewQuestion"
+      ],
+      "result": [
+        {
+          "args": [
+            0
+          ],
+          "value": 1
+        },
+        {
+          "args": [
+            1
+          ],
+          "value": 2
+        },
+        {
+          "args": [
+            2
+          ],
+          "value": 3
+        },
+        {
+          "args": [
+            3
+          ],
+          "value": 4
+        },
+        {
+          "args": [
+            4
+          ],
+          "value": 5
+        },
+        {
+          "args": [
+            5
+          ],
+          "value": 6
+        },
+        {
+          "args": [
+            6
+          ],
+          "value": 7
+        },
+        {
+          "args": [
+            3,
+            true
+          ],
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "resumeQuestion.matrix",
+      "covers": [
+        "resumeQuestion"
+      ],
+      "result": [
+        {
+          "args": [
+            0,
+            {
+              "$undefined": true
+            }
+          ],
+          "value": 0
+        },
+        {
+          "args": [
+            3,
+            1
+          ],
+          "value": 7
+        },
+        {
+          "args": [
+            4,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "args": [
+            5,
+            3,
+            "summary"
+          ],
+          "value": 7
+        },
+        {
+          "args": [
+            2,
+            4,
+            "custom"
+          ],
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "interviewPrompt.matrix",
+      "covers": [
+        "interviewPrompt"
+      ],
+      "result": [
+        {
+          "args": [
+            0
+          ],
+          "value": "¿Cómo te llamo?"
+        },
+        {
+          "args": [
+            1
+          ],
+          "value": "¿En qué te gustaría que te acompañe?"
+        },
+        {
+          "args": [
+            2
+          ],
+          "value": "¿Qué debería tener presente estos días?"
+        },
+        {
+          "args": [
+            3
+          ],
+          "value": "¿Qué suele complicarte el día?"
+        },
+        {
+          "args": [
+            4
+          ],
+          "value": "¿Cómo suelen ser tus días?"
+        },
+        {
+          "args": [
+            5
+          ],
+          "value": "¿Cuándo te vienen bien las sugerencias?"
+        },
+        {
+          "args": [
+            9
+          ],
+          "value": "¿Cómo quieres que sea Numa?"
+        }
+      ]
+    },
+    {
+      "id": "sanitizedHistory.matrix",
+      "covers": [
+        "sanitizedHistory"
+      ],
+      "result": [
+        {
+          "args": [
+            {
+              "$undefined": true
+            }
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            []
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              {
+                "question": 1,
+                "at": 1
+              },
+              {
+                "question": "x"
+              },
+              null
+            ]
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "previousReviewQuestion.matrix",
+      "covers": [
+        "previousReviewQuestion"
+      ],
+      "result": [
+        {
+          "args": [
+            0
+          ],
+          "value": -1
+        },
+        {
+          "args": [
+            1
+          ],
+          "value": 0
+        },
+        {
+          "args": [
+            2
+          ],
+          "value": 1
+        },
+        {
+          "args": [
+            3
+          ],
+          "value": 2
+        },
+        {
+          "args": [
+            4
+          ],
+          "value": 3
+        },
+        {
+          "args": [
+            5
+          ],
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "reviewOrigin.matrix",
+      "covers": [
+        "reviewOrigin"
+      ],
+      "result": [
+        {
+          "args": [
+            "settings",
+            true
+          ],
+          "value": "settings"
+        },
+        {
+          "args": [
+            "settings",
+            false
+          ],
+          "value": "settings"
+        },
+        {
+          "args": [
+            {
+              "$undefined": true
+            },
+            true
+          ],
+          "value": "settings"
+        },
+        {
+          "args": [
+            "onboarding",
+            true
+          ],
+          "value": "onboarding"
+        }
+      ]
+    }
+  ]
+}

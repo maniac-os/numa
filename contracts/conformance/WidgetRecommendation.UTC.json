@@ -1,0 +1,2776 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "WidgetRecommendation",
+  "source": "packages/core/src/recommendation/WidgetRecommendation.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "constants",
+      "covers": [
+        "RECOMMENDATION_NOTIFICATION_ID",
+        "RECOMMENDATION_VALIDITY_MS",
+        "WIDGET_MILD_IGNORE_MIN_AGE_MS",
+        "AUTO_NOTIFICATION_COOLDOWN_MS",
+        "AUTO_NOTIFICATION_MAX_PER_DAY",
+        "AUTO_NOTIFICATION_REPEAT_QUESTION_MS",
+        "NOTIFICATION_REACTION_BUTTONS",
+        "PREPARED_BATCH_SLOT_INTERVAL_MS",
+        "PREPARED_BATCH_SIZE",
+        "NUMA_EMOTIONS",
+        "RECOMMENDATION_ICONS",
+        "EMOTION_OPTIONS",
+        "CHANNEL_FEEDBACK_ACTIONS",
+        "PRESET_RECOMMENDATIONS"
+      ],
+      "result": {
+        "id": 202604,
+        "validity": 7200000,
+        "mildIgnore": 900000,
+        "cooldown": 3600000,
+        "perDay": 3,
+        "repeat": 43200000,
+        "buttons": [
+          {
+            "action": "approved_notification",
+            "label": "✓",
+            "opensApp": false,
+            "requestCodeOffset": 1
+          },
+          {
+            "action": "rejected_notification",
+            "label": "X",
+            "opensApp": false,
+            "requestCodeOffset": 2
+          },
+          {
+            "action": "curious_notification",
+            "label": "?",
+            "opensApp": true,
+            "requestCodeOffset": 3
+          }
+        ],
+        "interval": 3600000,
+        "batch": 3,
+        "emotions": [
+          "neutral",
+          "cold",
+          "happy",
+          "calm",
+          "curious",
+          "sleepy",
+          "warm"
+        ],
+        "icons": [
+          "coffee",
+          "water",
+          "walk",
+          "rest",
+          "food",
+          "coat",
+          "study",
+          "work",
+          "breathe",
+          "general"
+        ],
+        "emotionOptions": [
+          {
+            "id": "cold",
+            "label": "Numa con frío"
+          },
+          {
+            "id": "calm",
+            "label": "En calma"
+          },
+          {
+            "id": "happy",
+            "label": "Alegre"
+          },
+          {
+            "id": "curious",
+            "label": "Curiosa"
+          },
+          {
+            "id": "sleepy",
+            "label": "Con sueño"
+          },
+          {
+            "id": "warm",
+            "label": "Abrigada"
+          },
+          {
+            "id": "neutral",
+            "label": "Serena"
+          }
+        ],
+        "channelActions": [
+          "approved_notification",
+          "rejected_notification",
+          "curious_notification",
+          "opened_notification",
+          "ignored_notification",
+          "opened_widget",
+          "ignored_widget"
+        ],
+        "presets": [
+          {
+            "id": "cold-coffee",
+            "label": "Con frío · Café",
+            "recommendation": {
+              "question": "¿Vamos por un café?",
+              "emotion": "cold",
+              "icon": "coffee",
+              "actionTitle": "Ir por un café",
+              "reason": "Hace frío ahora y una bebida caliente puede reconfortarte.",
+              "shouldNotify": true,
+              "generatedAt": 0
+            },
+            "signals": {
+              "candidate": "Ir por un café caliente",
+              "category": "coffee",
+              "weatherCondition": "frío",
+              "temperatureC": 8
+            }
+          },
+          {
+            "id": "calm-water",
+            "label": "En calma · Agua",
+            "recommendation": {
+              "question": "¿Tomamos un vaso de agua?",
+              "emotion": "calm",
+              "icon": "water",
+              "actionTitle": "Tomar agua",
+              "reason": "Un momento tranquilo para hidratarte sin interrumpir tu ritmo.",
+              "shouldNotify": false,
+              "generatedAt": 0
+            },
+            "signals": {
+              "candidate": "Hidratarse con un vaso de agua",
+              "category": "water",
+              "weatherCondition": "templado",
+              "temperatureC": 21
+            }
+          },
+          {
+            "id": "happy-walk",
+            "label": "Alegre · Paseo",
+            "recommendation": {
+              "question": "¿Damos unos pasos?",
+              "emotion": "happy",
+              "icon": "walk",
+              "actionTitle": "Dar una caminata breve",
+              "reason": "El clima acompaña para estirar las piernas unos minutos.",
+              "shouldNotify": false,
+              "generatedAt": 0
+            },
+            "signals": {
+              "candidate": "Estirar las piernas un momento",
+              "category": "walk",
+              "weatherCondition": "despejado",
+              "temperatureC": 22
+            }
+          },
+          {
+            "id": "curious-study",
+            "label": "Curiosa · Tarea",
+            "recommendation": {
+              "question": "¿Avanzamos un pendiente?",
+              "emotion": "curious",
+              "icon": "study",
+              "actionTitle": "Avanzar un pendiente",
+              "reason": "Un paso corto en tus pendientes puede darte claridad hoy.",
+              "shouldNotify": true,
+              "generatedAt": 0
+            },
+            "signals": {
+              "candidate": "Revisar el siguiente pendiente",
+              "category": "study",
+              "weatherCondition": "",
+              "temperatureC": null
+            }
+          },
+          {
+            "id": "sleepy-rest",
+            "label": "Sueño · Pausa",
+            "recommendation": {
+              "question": "¿Hacemos una pausa breve?",
+              "emotion": "sleepy",
+              "icon": "rest",
+              "actionTitle": "Hacer una pausa breve",
+              "reason": "Ya es tarde; bajar el ritmo unos minutos te ayudará a descansar.",
+              "shouldNotify": false,
+              "generatedAt": 0
+            },
+            "signals": {
+              "candidate": "Descansar unos minutos",
+              "category": "rest",
+              "weatherCondition": "noche fresca",
+              "temperatureC": 14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "windows.matrix",
+      "covers": [
+        "isWithinSuggestionWindows"
+      ],
+      "result": [
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 8,
+          "inside": true
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 11,
+          "inside": true
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 12,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 17,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 18,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 21,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "h": 23,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 8,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 11,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 12,
+          "inside": true
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 17,
+          "inside": true
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 18,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 21,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [
+            "afternoon"
+          ],
+          "h": 23,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 8,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 11,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 12,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 17,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 18,
+          "inside": true
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 21,
+          "inside": true
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [
+            "evening"
+          ],
+          "h": 23,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 8,
+          "inside": true
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 11,
+          "inside": true
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 12,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 17,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 18,
+          "inside": true
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 21,
+          "inside": true
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [
+            "morning",
+            "evening"
+          ],
+          "h": 23,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 8,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 11,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 12,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 17,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 18,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 21,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "h": 23,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 8,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 11,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 12,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 17,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 18,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 21,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [],
+          "h": 23,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 0,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 7,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 8,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 11,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 12,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 17,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 18,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 21,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 22,
+          "inside": false
+        },
+        {
+          "windows": [
+            "night"
+          ],
+          "h": 23,
+          "inside": false
+        }
+      ]
+    },
+    {
+      "id": "deliver.matrix",
+      "covers": [
+        "shouldDeliverAutoNotification"
+      ],
+      "result": [
+        {
+          "name": "ok",
+          "h": 9,
+          "result": true
+        },
+        {
+          "name": "denied",
+          "h": 9,
+          "result": false
+        },
+        {
+          "name": "outside",
+          "h": 13,
+          "result": false
+        },
+        {
+          "name": "cooldown",
+          "h": 12.25,
+          "result": false
+        },
+        {
+          "name": "same-window",
+          "h": 10,
+          "result": false
+        },
+        {
+          "name": "repeat-question",
+          "h": 19,
+          "result": false
+        },
+        {
+          "name": "third-of-day",
+          "h": 19,
+          "result": false
+        },
+        {
+          "name": "yesterday",
+          "h": 9,
+          "result": true
+        },
+        {
+          "name": "open",
+          "h": 9,
+          "result": false
+        },
+        {
+          "name": "not-notify",
+          "h": 9,
+          "result": false
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "covers": [
+        "buildPreparedRecommendationBatch"
+      ],
+      "call": "buildPreparedRecommendationBatch",
+      "args": [
+        {
+          "id": "rec-1",
+          "question": "¿Tomas un vaso de agua?",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "Tomar agua",
+          "reason": "Llevas un rato sin pausa.",
+          "shouldNotify": true,
+          "generatedAt": 1796547600000
+        },
+        1796545800000,
+        [
+          "study",
+          "routines"
+        ],
+        []
+      ],
+      "result": {
+        "version": 1,
+        "preparedAt": 1796545800000,
+        "intervalMs": 3600000,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "scheduledAt": 1796545800000,
+            "expiresAt": 1796553000000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "rec-1",
+              "question": "¿Tomas un vaso de agua?",
+              "emotion": "calm",
+              "icon": "water",
+              "actionTitle": "Tomar agua",
+              "reason": "Llevas un rato sin pausa.",
+              "shouldNotify": true,
+              "generatedAt": 1796545800000
+            }
+          },
+          {
+            "slotIndex": 1,
+            "scheduledAt": 1796549400000,
+            "expiresAt": 1796556600000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-672468100-1796549400000",
+              "question": "¿Vamos por un café?",
+              "emotion": "cold",
+              "icon": "coffee",
+              "actionTitle": "Ir por un café",
+              "reason": "Una idea matutina local para empezar el día a tu ritmo.",
+              "shouldNotify": false,
+              "generatedAt": 1796549400000
+            }
+          },
+          {
+            "slotIndex": 2,
+            "scheduledAt": 1796553000000,
+            "expiresAt": 1796560200000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-137498620-1796553000000",
+              "question": "¿Avanzamos un pendiente?",
+              "emotion": "curious",
+              "icon": "study",
+              "actionTitle": "Avanzar un pendiente",
+              "reason": "Elegiste estudio en tu perfil; un paso corto mantiene el ritmo.",
+              "shouldNotify": false,
+              "generatedAt": 1796553000000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "batch.avoid",
+      "covers": [
+        "buildPreparedRecommendationBatch"
+      ],
+      "call": "buildPreparedRecommendationBatch",
+      "args": [
+        {
+          "id": "rec-1",
+          "question": "¿Tomas un vaso de agua?",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "Tomar agua",
+          "reason": "Llevas un rato sin pausa.",
+          "shouldNotify": true,
+          "generatedAt": 1796547600000
+        },
+        1796583600000,
+        [],
+        [
+          "water",
+          "walk"
+        ]
+      ],
+      "result": {
+        "version": 1,
+        "preparedAt": 1796583600000,
+        "intervalMs": 3600000,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "scheduledAt": 1796583600000,
+            "expiresAt": 1796590800000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "rec-1",
+              "question": "¿Tomas un vaso de agua?",
+              "emotion": "calm",
+              "icon": "water",
+              "actionTitle": "Tomar agua",
+              "reason": "Llevas un rato sin pausa.",
+              "shouldNotify": true,
+              "generatedAt": 1796583600000
+            }
+          },
+          {
+            "slotIndex": 1,
+            "scheduledAt": 1796587200000,
+            "expiresAt": 1796594400000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-1913084278-1796587200000",
+              "question": "¿Respiramos un momento?",
+              "emotion": "calm",
+              "icon": "breathe",
+              "actionTitle": "Tomar un respiro breve",
+              "reason": "Un respiro tranquilo sin interrumpir lo que estás haciendo.",
+              "shouldNotify": false,
+              "generatedAt": 1796587200000
+            }
+          },
+          {
+            "slotIndex": 2,
+            "scheduledAt": 1796590800000,
+            "expiresAt": 1796598000000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-2094620318-1796590800000",
+              "question": "¿Hacemos una pausa breve?",
+              "emotion": "sleepy",
+              "icon": "rest",
+              "actionTitle": "Hacer una pausa breve",
+              "reason": "Por la hora local, bajar el ritmo puede ayudarte a cerrar el día.",
+              "shouldNotify": false,
+              "generatedAt": 1796590800000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "next-at.matrix",
+      "covers": [
+        "nextAutoNotificationAt"
+      ],
+      "result": [
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 0,
+          "h": 7,
+          "at": [
+            1796545800000,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 0,
+          "h": 9,
+          "at": [
+            1796547600000,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 0,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 0,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 0,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 0,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 0,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 0,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 0,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 0,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 0,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 0,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 0,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 0,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 0,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 1,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 1,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 1,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 1,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 1,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 1,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 1,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 1,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 1,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 1,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 1,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 1,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 1,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 1,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 1,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 2,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 2,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 2,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 2,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "morning"
+          ],
+          "sent": 2,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 2,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 2,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 2,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 2,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "afternoon",
+            "evening"
+          ],
+          "sent": 2,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 2,
+          "h": 7,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 2,
+          "h": 9,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 2,
+          "h": 13,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 2,
+          "h": 21,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "windows": [
+            "open"
+          ],
+          "sent": 2,
+          "h": 23,
+          "at": [
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "active-slot.matrix",
+      "covers": [
+        "resolveActivePreparedSlot"
+      ],
+      "result": [
+        {
+          "h": 8,
+          "slot": 0
+        },
+        {
+          "h": 8.5,
+          "slot": 0
+        },
+        {
+          "h": 9,
+          "slot": 0
+        },
+        {
+          "h": 9.75,
+          "slot": 1
+        },
+        {
+          "h": 10.6,
+          "slot": 2
+        },
+        {
+          "h": 12,
+          "slot": 2
+        },
+        {
+          "h": 30,
+          "slot": null
+        }
+      ]
+    },
+    {
+      "id": "advance-after-reject",
+      "covers": [
+        "advancePreparedQueueAfterReject"
+      ],
+      "call": "advancePreparedQueueAfterReject",
+      "args": [
+        {
+          "version": 1,
+          "preparedAt": 1796545800000,
+          "intervalMs": 3600000,
+          "slots": [
+            {
+              "slotIndex": 0,
+              "scheduledAt": 1796545800000,
+              "expiresAt": 1796553000000,
+              "deliveredNotification": false,
+              "recommendation": {
+                "id": "rec-1",
+                "question": "¿Tomas un vaso de agua?",
+                "emotion": "calm",
+                "icon": "water",
+                "actionTitle": "Tomar agua",
+                "reason": "Llevas un rato sin pausa.",
+                "shouldNotify": true,
+                "generatedAt": 1796545800000
+              }
+            },
+            {
+              "slotIndex": 1,
+              "scheduledAt": 1796549400000,
+              "expiresAt": 1796556600000,
+              "deliveredNotification": false,
+              "recommendation": {
+                "id": "received-672468100-1796549400000",
+                "question": "¿Vamos por un café?",
+                "emotion": "cold",
+                "icon": "coffee",
+                "actionTitle": "Ir por un café",
+                "reason": "Una idea matutina local para empezar el día a tu ritmo.",
+                "shouldNotify": false,
+                "generatedAt": 1796549400000
+              }
+            },
+            {
+              "slotIndex": 2,
+              "scheduledAt": 1796553000000,
+              "expiresAt": 1796560200000,
+              "deliveredNotification": false,
+              "recommendation": {
+                "id": "received-137498620-1796553000000",
+                "question": "¿Avanzamos un pendiente?",
+                "emotion": "curious",
+                "icon": "study",
+                "actionTitle": "Avanzar un pendiente",
+                "reason": "Elegiste estudio en tu perfil; un paso corto mantiene el ritmo.",
+                "shouldNotify": false,
+                "generatedAt": 1796553000000
+              }
+            }
+          ]
+        },
+        "rec-1",
+        1796547600000
+      ],
+      "result": {
+        "version": 1,
+        "preparedAt": 1796545800000,
+        "intervalMs": 3600000,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "scheduledAt": 1796545800000,
+            "expiresAt": 1796547600000,
+            "deliveredNotification": true,
+            "recommendation": {
+              "id": "rec-1",
+              "question": "¿Tomas un vaso de agua?",
+              "emotion": "calm",
+              "icon": "water",
+              "actionTitle": "Tomar agua",
+              "reason": "Llevas un rato sin pausa.",
+              "shouldNotify": true,
+              "generatedAt": 1796545800000
+            }
+          },
+          {
+            "slotIndex": 1,
+            "scheduledAt": 1796547600000,
+            "expiresAt": 1796556600000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-672468100-1796549400000",
+              "question": "¿Vamos por un café?",
+              "emotion": "cold",
+              "icon": "coffee",
+              "actionTitle": "Ir por un café",
+              "reason": "Una idea matutina local para empezar el día a tu ritmo.",
+              "shouldNotify": false,
+              "generatedAt": 1796549400000
+            }
+          },
+          {
+            "slotIndex": 2,
+            "scheduledAt": 1796553000000,
+            "expiresAt": 1796560200000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-137498620-1796553000000",
+              "question": "¿Avanzamos un pendiente?",
+              "emotion": "curious",
+              "icon": "study",
+              "actionTitle": "Avanzar un pendiente",
+              "reason": "Elegiste estudio en tu perfil; un paso corto mantiene el ritmo.",
+              "shouldNotify": false,
+              "generatedAt": 1796553000000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "notification-spec",
+      "covers": [
+        "buildRecommendationNotificationSpec"
+      ],
+      "call": "buildRecommendationNotificationSpec",
+      "args": [
+        {
+          "id": "rec-1",
+          "question": "¿Tomas un vaso de agua?",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "Tomar agua",
+          "reason": "Llevas un rato sin pausa.",
+          "shouldNotify": true,
+          "generatedAt": 1796547600000
+        }
+      ],
+      "result": {
+        "notificationId": 202604,
+        "recommendationId": "rec-1",
+        "title": "¿Tomas un vaso de agua?",
+        "text": "Tomar agua",
+        "question": "¿Tomas un vaso de agua?",
+        "emotion": "calm",
+        "icon": "water",
+        "actionTitle": "Tomar agua",
+        "reason": "Llevas un rato sin pausa.",
+        "generatedAt": 1796547600000,
+        "expiresAt": 1796571060000,
+        "reactions": [
+          {
+            "action": "approved_notification",
+            "label": "✓",
+            "opensApp": false,
+            "requestCodeOffset": 1
+          },
+          {
+            "action": "rejected_notification",
+            "label": "X",
+            "opensApp": false,
+            "requestCodeOffset": 2
+          },
+          {
+            "action": "curious_notification",
+            "label": "?",
+            "opensApp": true,
+            "requestCodeOffset": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "notification-spec.long",
+      "covers": [
+        "buildRecommendationNotificationSpec"
+      ],
+      "call": "buildRecommendationNotificationSpec",
+      "args": [
+        {
+          "id": "rec-1",
+          "question": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "",
+          "reason": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "shouldNotify": true,
+          "generatedAt": 1796547600000
+        }
+      ],
+      "result": {
+        "notificationId": 202604,
+        "recommendationId": "received-672468100-1796547600000",
+        "title": "¿Vamos por un café?",
+        "text": "Ir por un café",
+        "question": "¿Vamos por un café?",
+        "emotion": "cold",
+        "icon": "coffee",
+        "actionTitle": "Ir por un café",
+        "reason": "Una pausa breve para recargar energía a tu ritmo.",
+        "generatedAt": 1796547600000,
+        "expiresAt": 1796571060000,
+        "reactions": [
+          {
+            "action": "approved_notification",
+            "label": "✓",
+            "opensApp": false,
+            "requestCodeOffset": 1
+          },
+          {
+            "action": "rejected_notification",
+            "label": "X",
+            "opensApp": false,
+            "requestCodeOffset": 2
+          },
+          {
+            "action": "curious_notification",
+            "label": "?",
+            "opensApp": true,
+            "requestCodeOffset": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "parse-incoming.ok",
+      "covers": [
+        "parseIncomingRecommendation"
+      ],
+      "call": "parseIncomingRecommendation",
+      "args": [
+        {
+          "numaRoute": "recommendation",
+          "question": "¿Caminas?",
+          "emotion": "happy",
+          "icon": "walk",
+          "actionTitle": "Caminar",
+          "reason": "Hace buen clima",
+          "generatedAt": "1796547600000",
+          "recommendationId": "r9",
+          "entryChannel": "notification_curious"
+        },
+        1796551200000
+      ],
+      "result": {
+        "id": "r9",
+        "question": "¿Caminas?",
+        "emotion": "happy",
+        "icon": "walk",
+        "actionTitle": "Caminar",
+        "reason": "Hace buen clima",
+        "shouldNotify": false,
+        "generatedAt": 1796551200000,
+        "entryChannel": "notification_curious"
+      }
+    },
+    {
+      "id": "parse-incoming.other-route",
+      "covers": [
+        "parseIncomingRecommendation"
+      ],
+      "call": "parseIncomingRecommendation",
+      "args": [
+        {
+          "numaRoute": "home"
+        },
+        1796551200000
+      ],
+      "result": null
+    },
+    {
+      "id": "parse-incoming.garbage",
+      "covers": [
+        "parseIncomingRecommendation"
+      ],
+      "call": "parseIncomingRecommendation",
+      "args": [
+        {
+          "numaRoute": "recommendation",
+          "question": "   ",
+          "emotion": "angry",
+          "icon": "rocket",
+          "generatedAt": "x"
+        },
+        1796551200000
+      ],
+      "result": {
+        "id": "received-672468100-1796551200000",
+        "question": "¿Vamos por un café?",
+        "emotion": "cold",
+        "icon": "coffee",
+        "actionTitle": "Ir por un café",
+        "reason": "Una pausa breve para recargar energía a tu ritmo.",
+        "shouldNotify": false,
+        "generatedAt": 1796551200000
+      }
+    },
+    {
+      "id": "normalize.null",
+      "covers": [
+        "normalizeWidgetRecommendation"
+      ],
+      "call": "normalizeWidgetRecommendation",
+      "args": [
+        null,
+        1796551200000
+      ],
+      "result": {
+        "id": "received-672468100-1796551200000",
+        "question": "¿Vamos por un café?",
+        "emotion": "cold",
+        "icon": "coffee",
+        "actionTitle": "Ir por un café",
+        "reason": "Una pausa breve para recargar energía a tu ritmo.",
+        "shouldNotify": false,
+        "generatedAt": 1796551200000
+      }
+    },
+    {
+      "id": "normalize.draft",
+      "covers": [
+        "normalizeWidgetRecommendation"
+      ],
+      "call": "normalizeWidgetRecommendation",
+      "args": [
+        {
+          "question": "  ¿Respiras   un momento ",
+          "emotion": "CALM",
+          "icon": "breathe",
+          "plan": [
+            {
+              "question": "¿Agua?"
+            },
+            {
+              "question": ""
+            }
+          ]
+        },
+        1796551200000
+      ],
+      "result": {
+        "id": "received-3244358821-1796551200000",
+        "question": "¿Respiras un momento?",
+        "emotion": "calm",
+        "icon": "breathe",
+        "actionTitle": "Respiras un momento",
+        "reason": "Sugerencia pensada para este momento según tu contexto y preferencias.",
+        "shouldNotify": false,
+        "generatedAt": 1796551200000,
+        "plan": [
+          {
+            "id": "received-687993919-1796551200000",
+            "question": "¿Agua?",
+            "emotion": "neutral",
+            "icon": "general",
+            "actionTitle": "Agua",
+            "reason": "Sugerencia pensada para este momento según tu contexto y preferencias.",
+            "shouldNotify": false,
+            "generatedAt": 1796551200000
+          }
+        ]
+      }
+    },
+    {
+      "id": "normalize.no-plan",
+      "covers": [
+        "normalizeWidgetRecommendation"
+      ],
+      "call": "normalizeWidgetRecommendation",
+      "args": [
+        {
+          "question": "¿Agua?",
+          "plan": [
+            {
+              "question": "¿Más?"
+            }
+          ]
+        },
+        1796551200000,
+        false
+      ],
+      "result": {
+        "id": "received-687993919-1796551200000",
+        "question": "¿Agua?",
+        "emotion": "neutral",
+        "icon": "general",
+        "actionTitle": "Agua",
+        "reason": "Sugerencia pensada para este momento según tu contexto y preferencias.",
+        "shouldNotify": false,
+        "generatedAt": 1796551200000
+      }
+    },
+    {
+      "id": "default",
+      "covers": [
+        "defaultWidgetRecommendation"
+      ],
+      "call": "defaultWidgetRecommendation",
+      "args": [
+        1796551200000
+      ],
+      "result": {
+        "id": "received-672468100-1796551200000",
+        "question": "¿Vamos por un café?",
+        "emotion": "cold",
+        "icon": "coffee",
+        "actionTitle": "Ir por un café",
+        "reason": "Una pausa breve para recargar energía a tu ritmo.",
+        "shouldNotify": false,
+        "generatedAt": 1796551200000
+      }
+    },
+    {
+      "id": "valid.matrix",
+      "covers": [
+        "validWidgetRecommendation"
+      ],
+      "result": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "binding-payload",
+      "covers": [
+        "buildWidgetBindingPayload"
+      ],
+      "result": [
+        {
+          "recommendationId": "rec-1",
+          "sizeMode": "small",
+          "question": "¿Tomas un vaso de agua?",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "Tomar agua",
+          "reason": "Llevas un rato sin pausa.",
+          "generatedAt": 1796547600000
+        },
+        {
+          "recommendationId": "rec-1",
+          "sizeMode": "medium",
+          "question": "¿Tomas un vaso de agua?",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "Tomar agua",
+          "reason": "Llevas un rato sin pausa.",
+          "generatedAt": 1796547600000
+        },
+        {
+          "recommendationId": "rec-1",
+          "sizeMode": "large",
+          "question": "¿Tomas un vaso de agua?",
+          "emotion": "calm",
+          "icon": "water",
+          "actionTitle": "Tomar agua",
+          "reason": "Llevas un rato sin pausa.",
+          "generatedAt": 1796547600000
+        }
+      ]
+    },
+    {
+      "id": "local-fallback.matrix",
+      "covers": [
+        "localFallbackRecommendation"
+      ],
+      "result": [
+        {
+          "id": "received-672468100-1796536800000",
+          "question": "¿Vamos por un café?",
+          "emotion": "cold",
+          "icon": "coffee",
+          "actionTitle": "Ir por un café",
+          "reason": "Una idea matutina local para empezar el día a tu ritmo.",
+          "shouldNotify": false,
+          "generatedAt": 1796536800000
+        },
+        {
+          "id": "received-672468100-1796547600000",
+          "question": "¿Vamos por un café?",
+          "emotion": "cold",
+          "icon": "coffee",
+          "actionTitle": "Ir por un café",
+          "reason": "Una idea matutina local para empezar el día a tu ritmo.",
+          "shouldNotify": false,
+          "generatedAt": 1796547600000
+        },
+        {
+          "id": "received-137498620-1796562000000",
+          "question": "¿Avanzamos un pendiente?",
+          "emotion": "curious",
+          "icon": "study",
+          "actionTitle": "Avanzar un pendiente",
+          "reason": "Elegiste estudio en tu perfil; un paso corto mantiene el ritmo.",
+          "shouldNotify": false,
+          "generatedAt": 1796562000000
+        },
+        {
+          "id": "received-137498620-1796572800000",
+          "question": "¿Avanzamos un pendiente?",
+          "emotion": "curious",
+          "icon": "study",
+          "actionTitle": "Avanzar un pendiente",
+          "reason": "Elegiste estudio en tu perfil; un paso corto mantiene el ritmo.",
+          "shouldNotify": false,
+          "generatedAt": 1796572800000
+        },
+        {
+          "id": "received-137498620-1796587200000",
+          "question": "¿Avanzamos un pendiente?",
+          "emotion": "curious",
+          "icon": "study",
+          "actionTitle": "Avanzar un pendiente",
+          "reason": "Elegiste estudio en tu perfil; un paso corto mantiene el ritmo.",
+          "shouldNotify": false,
+          "generatedAt": 1796587200000
+        },
+        {
+          "id": "received-2094620318-1796598000000",
+          "question": "¿Hacemos una pausa breve?",
+          "emotion": "sleepy",
+          "icon": "rest",
+          "actionTitle": "Hacer una pausa breve",
+          "reason": "Por la hora local, bajar el ritmo puede ayudarte a cerrar el día.",
+          "shouldNotify": false,
+          "generatedAt": 1796598000000
+        }
+      ]
+    },
+    {
+      "id": "local-fallback.avoid",
+      "covers": [
+        "localFallbackRecommendation"
+      ],
+      "call": "localFallbackRecommendation",
+      "args": [
+        1796562000000,
+        [
+          "work",
+          "leisure"
+        ],
+        {
+          "candidate": "coat",
+          "category": "coat",
+          "weatherCondition": "rain",
+          "temperatureC": 9
+        },
+        [
+          "water",
+          "coffee"
+        ]
+      ],
+      "result": {
+        "id": "received-4141628869-1796562000000",
+        "question": "¿Coat?",
+        "emotion": "happy",
+        "icon": "coat",
+        "actionTitle": "coat",
+        "reason": "Idea preparada con tu contexto local disponible.",
+        "shouldNotify": false,
+        "generatedAt": 1796562000000
+      }
+    },
+    {
+      "id": "text.matrix",
+      "covers": [
+        "formatWidgetQuestion",
+        "deriveActionTitle",
+        "normalizeRecommendationReason"
+      ],
+      "result": [
+        {
+          "q": "",
+          "question": "",
+          "action": "Revisar sugerencia de Numa",
+          "actionFallback": "Otra",
+          "reason": "Sugerencia pensada para este momento según tu contexto y preferencias.",
+          "reasonFallback": "Base"
+        },
+        {
+          "q": "  ¿Agua?  ",
+          "question": "¿Agua?",
+          "action": "Revisar sugerencia de Numa",
+          "actionFallback": "Otra",
+          "reason": "¿Agua?",
+          "reasonFallback": "Base"
+        },
+        {
+          "q": "agua",
+          "question": "¿Agua?",
+          "action": "Revisar sugerencia de Numa",
+          "actionFallback": "Otra",
+          "reason": "agua",
+          "reasonFallback": "Base"
+        },
+        {
+          "q": "Toma agua.",
+          "question": "¿Toma agua?",
+          "action": "Revisar sugerencia de Numa",
+          "actionFallback": "Otra",
+          "reason": "Toma agua.",
+          "reasonFallback": "Base"
+        },
+        {
+          "q": "¿Sales a caminar un rato por el parque cerca de tu casa antes de comer algo ligero hoy?",
+          "question": "",
+          "action": "Revisar sugerencia de Numa",
+          "actionFallback": "Otra",
+          "reason": "¿Sales a caminar un rato por el parque cerca de tu casa antes de comer algo ligero hoy?",
+          "reasonFallback": "Base"
+        },
+        {
+          "q": "\n¿Pausa?\n",
+          "question": "¿Pausa?",
+          "action": "Revisar sugerencia de Numa",
+          "actionFallback": "Otra",
+          "reason": "¿Pausa?",
+          "reasonFallback": "Base"
+        }
+      ]
+    },
+    {
+      "id": "recommendation-id",
+      "covers": [
+        "recommendationIdFor"
+      ],
+      "result": [
+        "received-967882210-1796547600000",
+        "received-967882210-1796547600000",
+        "received-2166136261-1796547600000"
+      ]
+    },
+    {
+      "id": "emotion-icon.matrix",
+      "covers": [
+        "isValidEmotion",
+        "normalizeEmotion",
+        "emotionLabel",
+        "isValidIcon",
+        "normalizeIcon",
+        "mapAgentIconToWidgetIcon",
+        "inferWidgetEmotion"
+      ],
+      "result": [
+        {
+          "v": "neutral",
+          "validEmotion": true,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "cold",
+          "validEmotion": true,
+          "emotion": "cold",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "happy",
+          "validEmotion": true,
+          "emotion": "happy",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "calm",
+          "validEmotion": true,
+          "emotion": "calm",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "curious",
+          "validEmotion": true,
+          "emotion": "curious",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "sleepy",
+          "validEmotion": true,
+          "emotion": "sleepy",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "warm",
+          "validEmotion": true,
+          "emotion": "warm",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "coffee",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "coffee",
+          "agentIcon": "coffee",
+          "inferred": "cold"
+        },
+        {
+          "v": "water",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "water",
+          "agentIcon": "water",
+          "inferred": "cold"
+        },
+        {
+          "v": "walk",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "walk",
+          "agentIcon": "walk",
+          "inferred": "cold"
+        },
+        {
+          "v": "rest",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "rest",
+          "agentIcon": "rest",
+          "inferred": "cold"
+        },
+        {
+          "v": "food",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "food",
+          "agentIcon": "food",
+          "inferred": "cold"
+        },
+        {
+          "v": "coat",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "coat",
+          "agentIcon": "coat",
+          "inferred": "cold"
+        },
+        {
+          "v": "study",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "study",
+          "agentIcon": "study",
+          "inferred": "cold"
+        },
+        {
+          "v": "work",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "work",
+          "agentIcon": "work",
+          "inferred": "cold"
+        },
+        {
+          "v": "breathe",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "breathe",
+          "agentIcon": "breathe",
+          "inferred": "cold"
+        },
+        {
+          "v": "general",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": true,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "CALM",
+          "validEmotion": false,
+          "emotion": "calm",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "x",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "place",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "weather",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "reminder",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "v": "movement",
+          "validEmotion": false,
+          "emotion": "neutral",
+          "validIcon": false,
+          "icon": "general",
+          "agentIcon": "general",
+          "inferred": "cold"
+        },
+        {
+          "e": "neutral",
+          "label": "Serena"
+        },
+        {
+          "e": "cold",
+          "label": "Numa con frío"
+        },
+        {
+          "e": "happy",
+          "label": "Alegre"
+        },
+        {
+          "e": "calm",
+          "label": "En calma"
+        },
+        {
+          "e": "curious",
+          "label": "Curiosa"
+        },
+        {
+          "e": "sleepy",
+          "label": "Con sueño"
+        },
+        {
+          "e": "warm",
+          "label": "Abrigada"
+        }
+      ]
+    },
+    {
+      "id": "channels.matrix",
+      "covers": [
+        "isChannelFeedbackAction",
+        "normalizeEntryChannel",
+        "channelFeedbackActionForEntry",
+        "describeChannelFeedback"
+      ],
+      "result": [
+        {
+          "c": "widget",
+          "entry": "widget",
+          "action": "opened_widget"
+        },
+        {
+          "c": "notification_body",
+          "entry": "notification_body",
+          "action": "opened_notification"
+        },
+        {
+          "c": "notification_curious",
+          "entry": "notification_curious",
+          "action": "curious_notification"
+        },
+        {
+          "c": "app",
+          "entry": "app",
+          "action": null
+        },
+        {
+          "c": "x",
+          "entry": {
+            "$undefined": true
+          },
+          "action": null
+        },
+        {
+          "c": {
+            "$undefined": true
+          },
+          "entry": {
+            "$undefined": true
+          },
+          "action": null
+        },
+        {
+          "a": "approved_notification",
+          "is": true,
+          "describe": {
+            "channel": "notification",
+            "outcome": "approved",
+            "weight": "strong_positive",
+            "note": "✓ Aprobó aviso: la realizará; avisos así aportan valor"
+          }
+        },
+        {
+          "a": "rejected_notification",
+          "is": true,
+          "describe": {
+            "channel": "notification",
+            "outcome": "rejected",
+            "weight": "strong_negative",
+            "note": "✕ Rechazó aviso: evitar tema/horario y no notificar igual"
+          }
+        },
+        {
+          "a": "curious_notification",
+          "is": true,
+          "describe": {
+            "channel": "notification",
+            "outcome": "curious",
+            "weight": "positive_interest",
+            "note": "? Quiso saber más del aviso: tema que despierta interés"
+          }
+        },
+        {
+          "a": "opened_notification",
+          "is": true,
+          "describe": {
+            "channel": "notification",
+            "outcome": "opened",
+            "weight": "positive_interest",
+            "note": "Abrió el aviso: la sugerencia captó su interés"
+          }
+        },
+        {
+          "a": "ignored_notification",
+          "is": true,
+          "describe": {
+            "channel": "notification",
+            "outcome": "ignored",
+            "weight": "moderate_negative",
+            "note": "Ignoró aviso: moderar interrupciones aquí sin vetar tema"
+          }
+        },
+        {
+          "a": "opened_widget",
+          "is": true,
+          "describe": {
+            "channel": "widget",
+            "outcome": "opened",
+            "weight": "positive_interest",
+            "note": "Abrió widget: sugerencia atractiva en vistazo rápido"
+          }
+        },
+        {
+          "a": "ignored_widget",
+          "is": true,
+          "describe": {
+            "channel": "widget",
+            "outcome": "ignored",
+            "weight": "mild_negative",
+            "note": "Vio widget sin abrir (leve): variar idea sin penalizar tema"
+          }
+        },
+        {
+          "a": "nope",
+          "is": false,
+          "describe": null
+        }
+      ]
+    },
+    {
+      "id": "feedback-entry",
+      "covers": [
+        "buildChannelFeedbackEntry",
+        "recentRejectedCategories",
+        "buildLlmFeedbackDigest"
+      ],
+      "result": {
+        "entries": [
+          {
+            "id": "cf-approved_notification-r0",
+            "recommendationId": "r0",
+            "question": "¿Pregunta 0?",
+            "actionTitle": "Acción 0",
+            "category": "coffee",
+            "channel": "notification",
+            "action": "approved_notification",
+            "outcome": "approved",
+            "weight": "strong_positive",
+            "note": "✓ Aprobó aviso: la realizará; avisos así aportan valor («¿Pregunta 0?»)",
+            "occurredAt": 1796547600000,
+            "syncedToStore": false
+          },
+          {
+            "id": "cf-rejected_notification-r1",
+            "recommendationId": "r1",
+            "question": "¿Pregunta 1?",
+            "actionTitle": "Acción 1",
+            "category": "water",
+            "channel": "notification",
+            "action": "rejected_notification",
+            "outcome": "rejected",
+            "weight": "strong_negative",
+            "note": "✕ Rechazó aviso: evitar tema/horario y no notificar igual («¿Pregunta 1?»)",
+            "occurredAt": 1796547660000,
+            "syncedToStore": false,
+            "reason": "motivo"
+          },
+          {
+            "id": "cf-curious_notification-r2",
+            "recommendationId": "r2",
+            "question": "¿Pregunta 2?",
+            "actionTitle": "Acción 2",
+            "category": "walk",
+            "channel": "notification",
+            "action": "curious_notification",
+            "outcome": "curious",
+            "weight": "positive_interest",
+            "note": "? Quiso saber más del aviso: tema que despierta interés («¿Pregunta 2?»)",
+            "occurredAt": 1796547720000,
+            "syncedToStore": false
+          },
+          {
+            "id": "cf-opened_notification-r3",
+            "recommendationId": "r3",
+            "question": "¿Pregunta 3?",
+            "actionTitle": "Acción 3",
+            "category": "rest",
+            "channel": "notification",
+            "action": "opened_notification",
+            "outcome": "opened",
+            "weight": "positive_interest",
+            "note": "Abrió el aviso: la sugerencia captó su interés («¿Pregunta 3?»)",
+            "occurredAt": 1796547780000,
+            "syncedToStore": false,
+            "reason": "motivo"
+          },
+          {
+            "id": "cf-ignored_notification-r4",
+            "recommendationId": "r4",
+            "question": "¿Pregunta 4?",
+            "actionTitle": "Acción 4",
+            "category": "food",
+            "channel": "notification",
+            "action": "ignored_notification",
+            "outcome": "ignored",
+            "weight": "moderate_negative",
+            "note": "Ignoró aviso: moderar interrupciones aquí sin vetar tema («¿Pregunta 4?»)",
+            "occurredAt": 1796547840000,
+            "syncedToStore": false
+          },
+          {
+            "id": "cf-opened_widget-r5",
+            "recommendationId": "r5",
+            "question": "¿Pregunta 5?",
+            "actionTitle": "Acción 5",
+            "category": "coat",
+            "channel": "widget",
+            "action": "opened_widget",
+            "outcome": "opened",
+            "weight": "positive_interest",
+            "note": "Abrió widget: sugerencia atractiva en vistazo rápido («¿Pregunta 5?»)",
+            "occurredAt": 1796547900000,
+            "syncedToStore": false,
+            "reason": "motivo"
+          },
+          {
+            "id": "cf-ignored_widget-r6",
+            "recommendationId": "r6",
+            "question": "¿Pregunta 6?",
+            "actionTitle": "Acción 6",
+            "category": "study",
+            "channel": "widget",
+            "action": "ignored_widget",
+            "outcome": "ignored",
+            "weight": "mild_negative",
+            "note": "Vio widget sin abrir (leve): variar idea sin penalizar tema («¿Pregunta 6?»)",
+            "occurredAt": 1796547960000,
+            "syncedToStore": false
+          }
+        ],
+        "rejected": [
+          "water"
+        ],
+        "digest": {
+          "summary": "notif: 3+ / 1✕ / 1 ign | widget: 1 abr / 1 ign(leve)",
+          "recent": [
+            {
+              "channel": "app",
+              "outcome": "rejected",
+              "weight": "strong_negative",
+              "item": "¿Pregunta 1?",
+              "note": "Descartó la sugerencia en la app; evitar repetirla pronto"
+            },
+            {
+              "channel": "widget",
+              "outcome": "ignored",
+              "weight": "mild_negative",
+              "item": "¿Pregunta 6?",
+              "note": "Vio widget sin abrir (leve): variar idea sin penalizar tema"
+            },
+            {
+              "channel": "widget",
+              "outcome": "opened",
+              "weight": "positive_interest",
+              "item": "¿Pregunta 5?",
+              "note": "Abrió widget: sugerencia atractiva en vistazo rápido"
+            },
+            {
+              "channel": "notification",
+              "outcome": "ignored",
+              "weight": "moderate_negative",
+              "item": "¿Pregunta 4?",
+              "note": "Ignoró aviso: moderar interrupciones aquí sin vetar tema"
+            },
+            {
+              "channel": "notification",
+              "outcome": "opened",
+              "weight": "positive_interest",
+              "item": "¿Pregunta 3?",
+              "note": "Abrió el aviso: la sugerencia captó su interés"
+            },
+            {
+              "channel": "notification",
+              "outcome": "curious",
+              "weight": "positive_interest",
+              "item": "¿Pregunta 2?",
+              "note": "? Quiso saber más del aviso: tema que despierta interés"
+            },
+            {
+              "channel": "notification",
+              "outcome": "rejected",
+              "weight": "strong_negative",
+              "item": "¿Pregunta 1?",
+              "note": "✕ Rechazó aviso: evitar tema/horario y no notificar igual"
+            },
+            {
+              "channel": "notification",
+              "outcome": "approved",
+              "weight": "strong_positive",
+              "item": "¿Pregunta 0?",
+              "note": "✓ Aprobó aviso: la realizará; avisos así aportan valor"
+            }
+          ]
+        },
+        "empty": null
+      }
+    },
+    {
+      "id": "feed-candidates-batch",
+      "covers": [
+        "buildPreparedBatchFromFeedCandidates"
+      ],
+      "result": {
+        "version": 1,
+        "preparedAt": 1796545800000,
+        "intervalMs": 3600000,
+        "slots": [
+          {
+            "slotIndex": 0,
+            "scheduledAt": 1796545800000,
+            "expiresAt": 1796553000000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "c1",
+              "question": "¿Agua?",
+              "emotion": "calm",
+              "icon": "water",
+              "actionTitle": "Tomar agua",
+              "reason": "Calor",
+              "shouldNotify": true,
+              "generatedAt": 1796545800000
+            }
+          },
+          {
+            "slotIndex": 1,
+            "scheduledAt": 1796549400000,
+            "expiresAt": 1796556600000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "c2",
+              "question": "¿Caminas?",
+              "emotion": "happy",
+              "icon": "walk",
+              "actionTitle": "Caminar",
+              "reason": "Sol",
+              "shouldNotify": true,
+              "generatedAt": 1796549400000
+            }
+          },
+          {
+            "slotIndex": 2,
+            "scheduledAt": 1796553000000,
+            "expiresAt": 1796560200000,
+            "deliveredNotification": false,
+            "recommendation": {
+              "id": "received-672468100-1796553000000",
+              "question": "¿Vamos por un café?",
+              "emotion": "cold",
+              "icon": "coffee",
+              "actionTitle": "Ir por un café",
+              "reason": "Una idea matutina local para empezar el día a tu ritmo.",
+              "shouldNotify": false,
+              "generatedAt": 1796553000000
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

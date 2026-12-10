@@ -1,0 +1,46 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "DayPlanReview",
+  "source": "packages/core/src/dayplan/DayPlanReview.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "review",
+      "covers": [
+        "dayReviewPlaces",
+        "dayReviewHours",
+        "dayReviewDate",
+        "dayReviewReplacement"
+      ],
+      "result": {
+        "places": [
+          [
+            {
+              "id": "a1",
+              "title": "Café",
+              "startAt": 1796551200000,
+              "endAt": 1796554800000,
+              "place": {
+                "name": "Café Centro",
+                "latitude": 19.43,
+                "longitude": -99.13
+              }
+            }
+          ],
+          []
+        ],
+        "hours": "Horario no disponible",
+        "date": [
+          "domingo, 6 de diciembre",
+          ""
+        ],
+        "replacement": [
+          "",
+          "Reemplazará el plan del 2026-12-06 y actualizará sus avisos.",
+          ""
+        ]
+      }
+    }
+  ]
+}

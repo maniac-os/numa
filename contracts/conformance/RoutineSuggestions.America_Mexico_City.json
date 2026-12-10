@@ -1,0 +1,132 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "RoutineSuggestions",
+  "source": "packages/core/src/routine/RoutineSuggestions.ts",
+  "timeZone": "America/Mexico_City",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "routineKey.matrix",
+      "covers": [
+        "routineKey"
+      ],
+      "result": [
+        {
+          "args": [
+            "Pagar la luz"
+          ],
+          "value": "pagar luz"
+        },
+        {
+          "args": [
+            "Tomar la Medicina"
+          ],
+          "value": "tomar medicina"
+        },
+        {
+          "args": [
+            "Ir al gimnasio 🙂"
+          ],
+          "value": "ir gimnasio"
+        },
+        {
+          "args": [
+            "Árbol, Ñandú y más"
+          ],
+          "value": "arbol nandu mas"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "moments",
+      "covers": [
+        "formatWindow",
+        "suggestionDay",
+        "suggestionMoment"
+      ],
+      "result": [
+        {
+          "d": 0,
+          "a": 8,
+          "b": 9,
+          "window": "12 – 12 am",
+          "day": "Hoy",
+          "moment": "Hoy · 12 – 12 am"
+        },
+        {
+          "d": 0,
+          "a": 11,
+          "b": 13,
+          "window": "12 – 12 am",
+          "day": "Hoy",
+          "moment": "Hoy · 12 – 12 am"
+        },
+        {
+          "d": 1,
+          "a": 19,
+          "b": 20,
+          "window": "12 – 12 am",
+          "day": "Mañana",
+          "moment": "Mañana · 12 – 12 am"
+        },
+        {
+          "d": 2,
+          "a": 0,
+          "b": 1,
+          "window": "12 – 12 am",
+          "day": "Martes",
+          "moment": "Martes · 12 – 12 am"
+        },
+        {
+          "d": 6,
+          "a": 23,
+          "b": 23,
+          "window": "12 – 12 am",
+          "day": "Sábado",
+          "moment": "Sábado · 12 – 12 am"
+        }
+      ]
+    },
+    {
+      "id": "suggest.sample",
+      "covers": [
+        "sampleRoutine",
+        "suggestRoutineReminders",
+        "sanitizedRoutineLog"
+      ],
+      "result": {
+        "log": 9,
+        "suggestions": [
+          {
+            "key": "tomar medicina",
+            "title": "Tomar medicina",
+            "dueAt": 1796612400000,
+            "windowStart": 1260,
+            "windowEnd": 1320,
+            "weekday": 0,
+            "minute": 1260,
+            "occurrences": 6,
+            "score": 0.745
+          },
+          {
+            "key": "tarea manana",
+            "title": "Tarea para mañana",
+            "dueAt": 1796668200000,
+            "windowStart": 720,
+            "windowEnd": 780,
+            "weekday": 1,
+            "minute": 750,
+            "occurrences": 3,
+            "score": 0.555
+          }
+        ]
+      }
+    }
+  ]
+}

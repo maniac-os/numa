@@ -1,0 +1,96 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "SourceContext",
+  "source": "packages/core/src/context/SourceContext.ts",
+  "timeZone": "America/New_York",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "valid-reading.matrix",
+      "covers": [
+        "validReading"
+      ],
+      "result": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "step-delta.matrix",
+      "covers": [
+        "stepDelta"
+      ],
+      "result": [
+        300,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "valid-fix.matrix",
+      "covers": [
+        "validFix"
+      ],
+      "result": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "retention",
+      "covers": [
+        "retentionMs",
+        "retainedReadings"
+      ],
+      "result": {
+        "kinds": [
+          1209600000,
+          2592000000,
+          2592000000,
+          1209600000
+        ],
+        "kept": [
+          "r1",
+          "sleep"
+        ]
+      }
+    },
+    {
+      "id": "steps-today",
+      "covers": [
+        "observedStepsToday"
+      ],
+      "result": {
+        "n": 6,
+        "steps": 950
+      }
+    },
+    {
+      "id": "steps-today.absolute",
+      "covers": [
+        "observedStepsToday"
+      ],
+      "result": 30000
+    }
+  ]
+}

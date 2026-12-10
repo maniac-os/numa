@@ -1,0 +1,291 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "OnboardingProfile",
+  "source": "packages/core/src/profile/OnboardingProfile.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "catalog",
+      "covers": [
+        "DIFFICULTIES",
+        "RHYTHMS",
+        "NEED_EXAMPLES",
+        "PersonalAnswers"
+      ],
+      "result": {
+        "DIFFICULTIES": [
+          {
+            "id": "time",
+            "label": "Organizar mi tiempo"
+          },
+          {
+            "id": "start",
+            "label": "Empezar lo pendiente"
+          },
+          {
+            "id": "remember",
+            "label": "Recordar a tiempo"
+          },
+          {
+            "id": "changes",
+            "label": "Adaptarme a cambios"
+          }
+        ],
+        "RHYTHMS": [
+          {
+            "id": "regular",
+            "label": "Bastante parecidos"
+          },
+          {
+            "id": "variable",
+            "label": "Cambian según el día"
+          }
+        ],
+        "NEED_EXAMPLES": [
+          {
+            "id": "pending",
+            "label": "Avanzar un pendiente importante"
+          },
+          {
+            "id": "places",
+            "label": "Descubrir lugares nuevos"
+          },
+          {
+            "id": "movement",
+            "label": "Moverme un poco más"
+          },
+          {
+            "id": "rest",
+            "label": "Encontrar momentos de descanso"
+          }
+        ],
+        "PersonalAnswers": {
+          "$function": "PersonalAnswers"
+        }
+      }
+    },
+    {
+      "id": "personalAnswers.matrix",
+      "covers": [
+        "personalAnswers"
+      ],
+      "result": [
+        {
+          "args": [
+            {}
+          ],
+          "value": {
+            "currentNeed": "",
+            "difficulties": [],
+            "dayRhythm": "",
+            "suggestionWindows": [],
+            "currentNeedId": "",
+            "currentNeedAt": 0
+          }
+        },
+        {
+          "args": [
+            {
+              "currentNeed": " Ordenar ",
+              "difficulties": [
+                "olvidos",
+                "x",
+                "olvidos"
+              ],
+              "dayRhythm": "noche",
+              "suggestionWindows": [
+                "evening",
+                "nope",
+                "open"
+              ]
+            }
+          ],
+          "value": {
+            "currentNeed": " Ordenar ",
+            "difficulties": [],
+            "dayRhythm": "",
+            "suggestionWindows": [
+              "open"
+            ],
+            "currentNeedId": "",
+            "currentNeedAt": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "toggleWindow.matrix",
+      "covers": [
+        "toggleWindow"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "morning"
+            ],
+            "morning"
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              "morning"
+            ],
+            "open"
+          ],
+          "value": [
+            "open"
+          ]
+        },
+        {
+          "args": [
+            [
+              "open"
+            ],
+            "evening"
+          ],
+          "value": [
+            "evening"
+          ]
+        },
+        {
+          "args": [
+            [],
+            "nope"
+          ],
+          "value": [
+            "nope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personalLines.matrix",
+      "covers": [
+        "personalLines"
+      ],
+      "result": [
+        {
+          "args": [
+            {
+              "currentNeed": "Ordenar",
+              "difficulties": [
+                "olvidos"
+              ],
+              "dayRhythm": "regular",
+              "suggestionWindows": [
+                "morning"
+              ]
+            }
+          ],
+          "value": [
+            "Ritmo declarado: Bastante parecidos.",
+            "Disponibilidad declarada (hora local del reloj): Mañana · 08–12. Preferencia; no concede permisos."
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "withoutCurrentContext.matrix",
+      "covers": [
+        "withoutCurrentContext"
+      ],
+      "result": [
+        {
+          "args": [
+            "# Usuario\n\n## Contexto actual\nalgo\n\n## Otra\nx"
+          ],
+          "value": "# Usuario\n\n## Contexto actual\nalgo\n\n## Otra\nx"
+        },
+        {
+          "args": [
+            "sin secciones"
+          ],
+          "value": "sin secciones"
+        }
+      ]
+    },
+    {
+      "id": "catalogs",
+      "covers": [
+        "examplesFor",
+        "ideasFor",
+        "SUGGESTION_WINDOWS",
+        "WINDOWS"
+      ],
+      "result": {
+        "examples": [
+          "Avanzar un pendiente importante",
+          "Descubrir lugares nuevos",
+          "Moverme un poco más",
+          "Encontrar momentos de descanso"
+        ],
+        "ideas": [
+          {
+            "title": "Avanzar un pendiente importante",
+            "text": "Avanzar un pendiente importante"
+          },
+          {
+            "title": "Descubrir lugares nuevos",
+            "text": "Descubrir lugares nuevos"
+          },
+          {
+            "title": "Moverme un poco más",
+            "text": "Moverme un poco más"
+          },
+          {
+            "title": "Encontrar momentos de descanso",
+            "text": "Encontrar momentos de descanso"
+          }
+        ],
+        "windows": [
+          {
+            "id": "morning",
+            "label": "Mañana · 08–12",
+            "startHour": 8,
+            "endHour": 12
+          },
+          {
+            "id": "afternoon",
+            "label": "Tarde · 12–18",
+            "startHour": 12,
+            "endHour": 18
+          },
+          {
+            "id": "evening",
+            "label": "Noche · 18–22",
+            "startHour": 18,
+            "endHour": 22
+          }
+        ],
+        "options": [
+          {
+            "id": "morning",
+            "label": "Mañana · 08–12"
+          },
+          {
+            "id": "afternoon",
+            "label": "Tarde · 12–18"
+          },
+          {
+            "id": "evening",
+            "label": "Noche · 18–22"
+          },
+          {
+            "id": "open",
+            "label": "Solo cuando abra Numa"
+          }
+        ]
+      }
+    }
+  ]
+}

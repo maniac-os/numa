@@ -1,0 +1,235 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "ReminderTopics",
+  "source": "packages/core/src/profile/ReminderTopics.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "catalog",
+      "covers": [
+        "REMINDER_TOPICS"
+      ],
+      "result": {
+        "REMINDER_TOPICS": [
+          {
+            "id": "study",
+            "label": "Estudio y aprendizaje",
+            "icon": "topic_study"
+          },
+          {
+            "id": "work",
+            "label": "Trabajo",
+            "icon": "topic_work"
+          },
+          {
+            "id": "appointments",
+            "label": "Citas y compromisos",
+            "icon": "topic_calendar"
+          },
+          {
+            "id": "payments",
+            "label": "Pagos y vencimientos",
+            "icon": "topic_payment"
+          },
+          {
+            "id": "routines",
+            "label": "Rutinas personales",
+            "icon": "topic_routine"
+          },
+          {
+            "id": "projects",
+            "label": "Proyectos personales",
+            "icon": "topic_projects"
+          },
+          {
+            "id": "leisure",
+            "label": "Tiempo libre",
+            "icon": "topic_leisure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "normalizeTopics.matrix",
+      "covers": [
+        "normalizeTopics"
+      ],
+      "result": [
+        {
+          "args": [
+            {
+              "$undefined": true
+            }
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              "study",
+              "nope",
+              "study",
+              "leisure",
+              "work"
+            ]
+          ],
+          "value": [
+            "study",
+            "work",
+            "leisure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toggleTopic.matrix",
+      "covers": [
+        "toggleTopic"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "study"
+            ],
+            "study"
+          ],
+          "value": []
+        },
+        {
+          "args": [
+            [
+              "study"
+            ],
+            "work"
+          ],
+          "value": [
+            "study",
+            "work"
+          ]
+        },
+        {
+          "args": [
+            [],
+            "nope"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "topicCount.matrix",
+      "covers": [
+        "topicCount"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "study"
+            ],
+            ""
+          ],
+          "value": 1
+        },
+        {
+          "args": [
+            [
+              "study"
+            ],
+            "Pagar luz"
+          ],
+          "value": 2
+        },
+        {
+          "args": [
+            [],
+            "  "
+          ],
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "topicsContext.matrix",
+      "covers": [
+        "topicsContext"
+      ],
+      "result": [
+        {
+          "args": [
+            [
+              "study",
+              "payments"
+            ],
+            "Pagar la luz"
+          ],
+          "value": "Quiero ayuda con: Estudio y aprendizaje, Pagos y vencimientos. Otra necesidad: Pagar la luz"
+        },
+        {
+          "args": [
+            [],
+            ""
+          ],
+          "value": ""
+        },
+        {
+          "args": [
+            [
+              "leisure"
+            ],
+            ""
+          ],
+          "value": "Quiero ayuda con: Tiempo libre."
+        }
+      ]
+    },
+    {
+      "id": "validTopics.matrix",
+      "covers": [
+        "validTopics"
+      ],
+      "result": [
+        {
+          "args": [
+            [],
+            ""
+          ],
+          "value": false
+        },
+        {
+          "args": [
+            [
+              "study"
+            ],
+            ""
+          ],
+          "value": true
+        },
+        {
+          "args": [
+            [],
+            "x"
+          ],
+          "value": true
+        },
+        {
+          "args": [
+            [
+              "study",
+              "work",
+              "appointments",
+              "payments",
+              "routines",
+              "projects",
+              "leisure"
+            ],
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "value": true
+        }
+      ]
+    }
+  ]
+}

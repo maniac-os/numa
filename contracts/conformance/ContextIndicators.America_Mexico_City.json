@@ -1,0 +1,1733 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "ContextIndicators",
+  "source": "packages/core/src/context/ContextIndicators.ts",
+  "timeZone": "America/Mexico_City",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "constants",
+      "covers": [
+        "INDICATOR_VERSION",
+        "RECENT_MS",
+        "REFERENCE_MS",
+        "REFERENCE_MIN_WINDOWS",
+        "REFERENCE_MIN_DAYS"
+      ],
+      "result": {
+        "v": "context-indicators/1",
+        "recent": 900000,
+        "reference": 1209600000,
+        "windows": 12,
+        "days": 3
+      }
+    },
+    {
+      "id": "derive.complete",
+      "covers": [
+        "deriveIndicators",
+        "recentActivity",
+        "movementTrend",
+        "wearStatus",
+        "heartRateContext",
+        "referenceCandidates"
+      ],
+      "result": {
+        "all": [
+          {
+            "name": "recentActivity",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 300,
+            "previousValue": null,
+            "unit": "steps",
+            "interpretation": "observed_delta",
+            "from": 1796570100000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "counter_interval",
+              "observedMs": 600000,
+              "expectedMs": 900000,
+              "ratio": 0.6666666666666666,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:steps_total:1796570400000",
+              "fixture:indicators:1:steps_total:1796570700000",
+              "fixture:indicators:1:steps_total:1796571000000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "movementTrend",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 0.3,
+            "previousValue": 0.1,
+            "unit": "m/s2",
+            "interpretation": "increase",
+            "from": 1796569200000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 900000,
+              "expectedMs": 900000,
+              "ratio": 1,
+              "gaps": 0
+            },
+            "previousCoverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 900000,
+              "expectedMs": 900000,
+              "ratio": 1,
+              "gaps": 0
+            },
+            "confidence": "limited",
+            "quality": [
+              "window_aggregate",
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:linear_acceleration_window:1796569260000",
+              "fixture:indicators:1:linear_acceleration_window:1796569320000",
+              "fixture:indicators:1:linear_acceleration_window:1796569380000",
+              "fixture:indicators:1:linear_acceleration_window:1796569440000",
+              "fixture:indicators:1:linear_acceleration_window:1796569500000",
+              "fixture:indicators:1:linear_acceleration_window:1796569560000",
+              "fixture:indicators:1:linear_acceleration_window:1796569620000",
+              "fixture:indicators:1:linear_acceleration_window:1796569680000",
+              "fixture:indicators:1:linear_acceleration_window:1796569740000",
+              "fixture:indicators:1:linear_acceleration_window:1796569800000",
+              "fixture:indicators:1:linear_acceleration_window:1796569860000",
+              "fixture:indicators:1:linear_acceleration_window:1796569920000",
+              "fixture:indicators:1:linear_acceleration_window:1796569980000",
+              "fixture:indicators:1:linear_acceleration_window:1796570040000",
+              "fixture:indicators:1:linear_acceleration_window:1796570100000",
+              "fixture:indicators:1:linear_acceleration_window:1796570160000",
+              "fixture:indicators:1:linear_acceleration_window:1796570220000",
+              "fixture:indicators:1:linear_acceleration_window:1796570280000",
+              "fixture:indicators:1:linear_acceleration_window:1796570340000",
+              "fixture:indicators:1:linear_acceleration_window:1796570400000",
+              "fixture:indicators:1:linear_acceleration_window:1796570460000",
+              "fixture:indicators:1:linear_acceleration_window:1796570520000",
+              "fixture:indicators:1:linear_acceleration_window:1796570580000",
+              "fixture:indicators:1:linear_acceleration_window:1796570640000",
+              "fixture:indicators:1:linear_acceleration_window:1796570700000",
+              "fixture:indicators:1:linear_acceleration_window:1796570760000",
+              "fixture:indicators:1:linear_acceleration_window:1796570820000",
+              "fixture:indicators:1:linear_acceleration_window:1796570880000",
+              "fixture:indicators:1:linear_acceleration_window:1796570940000",
+              "fixture:indicators:1:linear_acceleration_window:1796571000000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "wearStatus",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 1,
+            "previousValue": null,
+            "unit": "boolean",
+            "interpretation": "worn",
+            "from": 1796570880000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796570999000,
+            "validUntil": 1796571119000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 120000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:wear:1796570999000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "heartRateContext",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 80,
+            "previousValue": null,
+            "unit": "bpm",
+            "interpretation": "recent_reading",
+            "from": 1796570700000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 300000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:heart_rate:1796571000000"
+            ],
+            "reference": {
+              "status": "available",
+              "reason": "",
+              "medianBpm": 70,
+              "madBpm": 0,
+              "currentMeanBpm": 80,
+              "differenceBpm": 10,
+              "windows": 12,
+              "days": 3,
+              "evidenceIds": [
+                "fixture:indicators:1:heart_rate:1796472000000",
+                "fixture:indicators:1:heart_rate:1796468400000",
+                "fixture:indicators:1:heart_rate:1796464800000",
+                "fixture:indicators:1:heart_rate:1796461200000",
+                "fixture:indicators:1:heart_rate:1796385600000",
+                "fixture:indicators:1:heart_rate:1796382000000",
+                "fixture:indicators:1:heart_rate:1796378400000",
+                "fixture:indicators:1:heart_rate:1796374800000",
+                "fixture:indicators:1:heart_rate:1796299200000",
+                "fixture:indicators:1:heart_rate:1796295600000",
+                "fixture:indicators:1:heart_rate:1796292000000",
+                "fixture:indicators:1:heart_rate:1796288400000",
+                "fixture:indicators:1:linear_acceleration_window:1796472000000",
+                "fixture:indicators:1:linear_acceleration_window:1796468400000",
+                "fixture:indicators:1:linear_acceleration_window:1796464800000",
+                "fixture:indicators:1:linear_acceleration_window:1796461200000",
+                "fixture:indicators:1:linear_acceleration_window:1796385600000",
+                "fixture:indicators:1:linear_acceleration_window:1796382000000",
+                "fixture:indicators:1:linear_acceleration_window:1796378400000",
+                "fixture:indicators:1:linear_acceleration_window:1796374800000",
+                "fixture:indicators:1:linear_acceleration_window:1796299200000",
+                "fixture:indicators:1:linear_acceleration_window:1796295600000",
+                "fixture:indicators:1:linear_acceleration_window:1796292000000",
+                "fixture:indicators:1:linear_acceleration_window:1796288400000",
+                "fixture:indicators:1:heart_rate:1796571000000",
+                "fixture:indicators:1:linear_acceleration_window:1796571000000",
+                "fixture:indicators:1:wear:1796288399000",
+                "fixture:indicators:1:wear:1796291999000",
+                "fixture:indicators:1:wear:1796295599000",
+                "fixture:indicators:1:wear:1796299199000",
+                "fixture:indicators:1:wear:1796374799000",
+                "fixture:indicators:1:wear:1796378399000",
+                "fixture:indicators:1:wear:1796381999000",
+                "fixture:indicators:1:wear:1796385599000",
+                "fixture:indicators:1:wear:1796461199000",
+                "fixture:indicators:1:wear:1796464799000",
+                "fixture:indicators:1:wear:1796468399000",
+                "fixture:indicators:1:wear:1796471999000",
+                "fixture:indicators:1:wear:1796570999000"
+              ],
+              "from": 1796288380000,
+              "to": 1796472000000,
+              "validUntil": 1796571300000
+            }
+          }
+        ],
+        "recent": {
+          "name": "recentActivity",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 300,
+          "previousValue": null,
+          "unit": "steps",
+          "interpretation": "observed_delta",
+          "from": 1796570100000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "counter_interval",
+            "observedMs": 600000,
+            "expectedMs": 900000,
+            "ratio": 0.6666666666666666,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:steps_total:1796570400000",
+            "fixture:indicators:1:steps_total:1796570700000",
+            "fixture:indicators:1:steps_total:1796571000000"
+          ],
+          "reference": null
+        },
+        "trend": {
+          "name": "movementTrend",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 0.3,
+          "previousValue": 0.1,
+          "unit": "m/s2",
+          "interpretation": "increase",
+          "from": 1796569200000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 900000,
+            "expectedMs": 900000,
+            "ratio": 1,
+            "gaps": 0
+          },
+          "previousCoverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 900000,
+            "expectedMs": 900000,
+            "ratio": 1,
+            "gaps": 0
+          },
+          "confidence": "limited",
+          "quality": [
+            "window_aggregate",
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:linear_acceleration_window:1796569260000",
+            "fixture:indicators:1:linear_acceleration_window:1796569320000",
+            "fixture:indicators:1:linear_acceleration_window:1796569380000",
+            "fixture:indicators:1:linear_acceleration_window:1796569440000",
+            "fixture:indicators:1:linear_acceleration_window:1796569500000",
+            "fixture:indicators:1:linear_acceleration_window:1796569560000",
+            "fixture:indicators:1:linear_acceleration_window:1796569620000",
+            "fixture:indicators:1:linear_acceleration_window:1796569680000",
+            "fixture:indicators:1:linear_acceleration_window:1796569740000",
+            "fixture:indicators:1:linear_acceleration_window:1796569800000",
+            "fixture:indicators:1:linear_acceleration_window:1796569860000",
+            "fixture:indicators:1:linear_acceleration_window:1796569920000",
+            "fixture:indicators:1:linear_acceleration_window:1796569980000",
+            "fixture:indicators:1:linear_acceleration_window:1796570040000",
+            "fixture:indicators:1:linear_acceleration_window:1796570100000",
+            "fixture:indicators:1:linear_acceleration_window:1796570160000",
+            "fixture:indicators:1:linear_acceleration_window:1796570220000",
+            "fixture:indicators:1:linear_acceleration_window:1796570280000",
+            "fixture:indicators:1:linear_acceleration_window:1796570340000",
+            "fixture:indicators:1:linear_acceleration_window:1796570400000",
+            "fixture:indicators:1:linear_acceleration_window:1796570460000",
+            "fixture:indicators:1:linear_acceleration_window:1796570520000",
+            "fixture:indicators:1:linear_acceleration_window:1796570580000",
+            "fixture:indicators:1:linear_acceleration_window:1796570640000",
+            "fixture:indicators:1:linear_acceleration_window:1796570700000",
+            "fixture:indicators:1:linear_acceleration_window:1796570760000",
+            "fixture:indicators:1:linear_acceleration_window:1796570820000",
+            "fixture:indicators:1:linear_acceleration_window:1796570880000",
+            "fixture:indicators:1:linear_acceleration_window:1796570940000",
+            "fixture:indicators:1:linear_acceleration_window:1796571000000"
+          ],
+          "reference": null
+        },
+        "wear": {
+          "name": "wearStatus",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 1,
+          "previousValue": null,
+          "unit": "boolean",
+          "interpretation": "worn",
+          "from": 1796570880000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796570999000,
+          "validUntil": 1796571119000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 120000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:wear:1796570999000"
+          ],
+          "reference": null
+        },
+        "heart": {
+          "name": "heartRateContext",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 80,
+          "previousValue": null,
+          "unit": "bpm",
+          "interpretation": "recent_reading",
+          "from": 1796570700000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 300000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:heart_rate:1796571000000"
+          ],
+          "reference": {
+            "status": "available",
+            "reason": "",
+            "medianBpm": 70,
+            "madBpm": 0,
+            "currentMeanBpm": 80,
+            "differenceBpm": 10,
+            "windows": 12,
+            "days": 3,
+            "evidenceIds": [
+              "fixture:indicators:1:heart_rate:1796472000000",
+              "fixture:indicators:1:heart_rate:1796468400000",
+              "fixture:indicators:1:heart_rate:1796464800000",
+              "fixture:indicators:1:heart_rate:1796461200000",
+              "fixture:indicators:1:heart_rate:1796385600000",
+              "fixture:indicators:1:heart_rate:1796382000000",
+              "fixture:indicators:1:heart_rate:1796378400000",
+              "fixture:indicators:1:heart_rate:1796374800000",
+              "fixture:indicators:1:heart_rate:1796299200000",
+              "fixture:indicators:1:heart_rate:1796295600000",
+              "fixture:indicators:1:heart_rate:1796292000000",
+              "fixture:indicators:1:heart_rate:1796288400000",
+              "fixture:indicators:1:linear_acceleration_window:1796472000000",
+              "fixture:indicators:1:linear_acceleration_window:1796468400000",
+              "fixture:indicators:1:linear_acceleration_window:1796464800000",
+              "fixture:indicators:1:linear_acceleration_window:1796461200000",
+              "fixture:indicators:1:linear_acceleration_window:1796385600000",
+              "fixture:indicators:1:linear_acceleration_window:1796382000000",
+              "fixture:indicators:1:linear_acceleration_window:1796378400000",
+              "fixture:indicators:1:linear_acceleration_window:1796374800000",
+              "fixture:indicators:1:linear_acceleration_window:1796299200000",
+              "fixture:indicators:1:linear_acceleration_window:1796295600000",
+              "fixture:indicators:1:linear_acceleration_window:1796292000000",
+              "fixture:indicators:1:linear_acceleration_window:1796288400000",
+              "fixture:indicators:1:heart_rate:1796571000000",
+              "fixture:indicators:1:linear_acceleration_window:1796571000000",
+              "fixture:indicators:1:wear:1796288399000",
+              "fixture:indicators:1:wear:1796291999000",
+              "fixture:indicators:1:wear:1796295599000",
+              "fixture:indicators:1:wear:1796299199000",
+              "fixture:indicators:1:wear:1796374799000",
+              "fixture:indicators:1:wear:1796378399000",
+              "fixture:indicators:1:wear:1796381999000",
+              "fixture:indicators:1:wear:1796385599000",
+              "fixture:indicators:1:wear:1796461199000",
+              "fixture:indicators:1:wear:1796464799000",
+              "fixture:indicators:1:wear:1796468399000",
+              "fixture:indicators:1:wear:1796471999000",
+              "fixture:indicators:1:wear:1796570999000"
+            ],
+            "from": 1796288380000,
+            "to": 1796472000000,
+            "validUntil": 1796571300000
+          }
+        },
+        "reference": 0
+      }
+    },
+    {
+      "id": "derive.low_coverage",
+      "covers": [
+        "deriveIndicators",
+        "recentActivity",
+        "movementTrend",
+        "wearStatus",
+        "heartRateContext",
+        "referenceCandidates"
+      ],
+      "result": {
+        "all": [
+          {
+            "name": "recentActivity",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "need_two_snapshots",
+            "value": null,
+            "previousValue": null,
+            "unit": "steps",
+            "interpretation": "unknown",
+            "from": 1796570100000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "counter_interval",
+              "observedMs": 0,
+              "expectedMs": 900000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": null
+          },
+          {
+            "name": "movementTrend",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "need_motion_coverage",
+            "value": null,
+            "previousValue": null,
+            "unit": "m/s2",
+            "interpretation": "unknown",
+            "from": 1796569200000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 360000,
+              "expectedMs": 900000,
+              "ratio": 0.4,
+              "gaps": 0
+            },
+            "previousCoverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 360000,
+              "expectedMs": 900000,
+              "ratio": 0.4,
+              "gaps": 0
+            },
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": null
+          },
+          {
+            "name": "wearStatus",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 1,
+            "previousValue": null,
+            "unit": "boolean",
+            "interpretation": "worn",
+            "from": 1796570880000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796570999000,
+            "validUntil": 1796571119000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 120000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:wear:1796570999000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "heartRateContext",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 80,
+            "previousValue": null,
+            "unit": "bpm",
+            "interpretation": "recent_reading",
+            "from": 1796570700000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 300000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:heart_rate:1796571000000"
+            ],
+            "reference": {
+              "status": "insufficient_data",
+              "reason": "need_wear_and_linear_motion",
+              "medianBpm": null,
+              "madBpm": null,
+              "currentMeanBpm": null,
+              "differenceBpm": null,
+              "windows": 0,
+              "days": 0,
+              "evidenceIds": [],
+              "from": 1795361400000,
+              "to": 1796571000000,
+              "validUntil": 0
+            }
+          }
+        ],
+        "recent": {
+          "name": "recentActivity",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "need_two_snapshots",
+          "value": null,
+          "previousValue": null,
+          "unit": "steps",
+          "interpretation": "unknown",
+          "from": 1796570100000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "counter_interval",
+            "observedMs": 0,
+            "expectedMs": 900000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": null
+        },
+        "trend": {
+          "name": "movementTrend",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "need_motion_coverage",
+          "value": null,
+          "previousValue": null,
+          "unit": "m/s2",
+          "interpretation": "unknown",
+          "from": 1796569200000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 360000,
+            "expectedMs": 900000,
+            "ratio": 0.4,
+            "gaps": 0
+          },
+          "previousCoverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 360000,
+            "expectedMs": 900000,
+            "ratio": 0.4,
+            "gaps": 0
+          },
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": null
+        },
+        "wear": {
+          "name": "wearStatus",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 1,
+          "previousValue": null,
+          "unit": "boolean",
+          "interpretation": "worn",
+          "from": 1796570880000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796570999000,
+          "validUntil": 1796571119000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 120000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:wear:1796570999000"
+          ],
+          "reference": null
+        },
+        "heart": {
+          "name": "heartRateContext",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 80,
+          "previousValue": null,
+          "unit": "bpm",
+          "interpretation": "recent_reading",
+          "from": 1796570700000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 300000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:heart_rate:1796571000000"
+          ],
+          "reference": {
+            "status": "insufficient_data",
+            "reason": "need_wear_and_linear_motion",
+            "medianBpm": null,
+            "madBpm": null,
+            "currentMeanBpm": null,
+            "differenceBpm": null,
+            "windows": 0,
+            "days": 0,
+            "evidenceIds": [],
+            "from": 1795361400000,
+            "to": 1796571000000,
+            "validUntil": 0
+          }
+        },
+        "reference": 0
+      }
+    },
+    {
+      "id": "derive.expired",
+      "covers": [
+        "deriveIndicators",
+        "recentActivity",
+        "movementTrend",
+        "wearStatus",
+        "heartRateContext",
+        "referenceCandidates"
+      ],
+      "result": {
+        "all": [
+          {
+            "name": "recentActivity",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "stale",
+            "reason": "expired",
+            "value": null,
+            "previousValue": null,
+            "unit": "steps",
+            "interpretation": "unknown",
+            "from": 1796570100000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796570640000,
+            "validUntil": 1796570940000,
+            "coverage": {
+              "mode": "counter_interval",
+              "observedMs": 300000,
+              "expectedMs": 900000,
+              "ratio": 0.3333333333333333,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:steps_total:1796570340000",
+              "fixture:indicators:1:steps_total:1796570640000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "movementTrend",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "need_motion_coverage",
+            "value": null,
+            "previousValue": null,
+            "unit": "m/s2",
+            "interpretation": "unknown",
+            "from": 1796569200000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 540000,
+              "expectedMs": 900000,
+              "ratio": 0.6,
+              "gaps": 1
+            },
+            "previousCoverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 900000,
+              "expectedMs": 900000,
+              "ratio": 1,
+              "gaps": 0
+            },
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": null
+          },
+          {
+            "name": "wearStatus",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "stale",
+            "reason": "expired",
+            "value": null,
+            "previousValue": null,
+            "unit": "boolean",
+            "interpretation": "unknown",
+            "from": 1796570880000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796570639000,
+            "validUntil": 1796570759000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 120000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:wear:1796570639000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "heartRateContext",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "stale",
+            "reason": "expired",
+            "value": null,
+            "previousValue": null,
+            "unit": "bpm",
+            "interpretation": "unknown",
+            "from": 1796570700000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796570640000,
+            "validUntil": 1796570940000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 300000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:heart_rate:1796570640000"
+            ],
+            "reference": {
+              "status": "insufficient_data",
+              "reason": "expired",
+              "medianBpm": null,
+              "madBpm": null,
+              "currentMeanBpm": null,
+              "differenceBpm": null,
+              "windows": 0,
+              "days": 0,
+              "evidenceIds": [],
+              "from": 1795361400000,
+              "to": 1796571000000,
+              "validUntil": 0
+            }
+          }
+        ],
+        "recent": {
+          "name": "recentActivity",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "stale",
+          "reason": "expired",
+          "value": null,
+          "previousValue": null,
+          "unit": "steps",
+          "interpretation": "unknown",
+          "from": 1796570100000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796570640000,
+          "validUntil": 1796570940000,
+          "coverage": {
+            "mode": "counter_interval",
+            "observedMs": 300000,
+            "expectedMs": 900000,
+            "ratio": 0.3333333333333333,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:steps_total:1796570340000",
+            "fixture:indicators:1:steps_total:1796570640000"
+          ],
+          "reference": null
+        },
+        "trend": {
+          "name": "movementTrend",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "need_motion_coverage",
+          "value": null,
+          "previousValue": null,
+          "unit": "m/s2",
+          "interpretation": "unknown",
+          "from": 1796569200000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 540000,
+            "expectedMs": 900000,
+            "ratio": 0.6,
+            "gaps": 1
+          },
+          "previousCoverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 900000,
+            "expectedMs": 900000,
+            "ratio": 1,
+            "gaps": 0
+          },
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": null
+        },
+        "wear": {
+          "name": "wearStatus",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "stale",
+          "reason": "expired",
+          "value": null,
+          "previousValue": null,
+          "unit": "boolean",
+          "interpretation": "unknown",
+          "from": 1796570880000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796570639000,
+          "validUntil": 1796570759000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 120000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:wear:1796570639000"
+          ],
+          "reference": null
+        },
+        "heart": {
+          "name": "heartRateContext",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "stale",
+          "reason": "expired",
+          "value": null,
+          "previousValue": null,
+          "unit": "bpm",
+          "interpretation": "unknown",
+          "from": 1796570700000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796570640000,
+          "validUntil": 1796570940000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 300000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:heart_rate:1796570640000"
+          ],
+          "reference": {
+            "status": "insufficient_data",
+            "reason": "expired",
+            "medianBpm": null,
+            "madBpm": null,
+            "currentMeanBpm": null,
+            "differenceBpm": null,
+            "windows": 0,
+            "days": 0,
+            "evidenceIds": [],
+            "from": 1795361400000,
+            "to": 1796571000000,
+            "validUntil": 0
+          }
+        },
+        "reference": 0
+      }
+    },
+    {
+      "id": "derive.not_worn",
+      "covers": [
+        "deriveIndicators",
+        "recentActivity",
+        "movementTrend",
+        "wearStatus",
+        "heartRateContext",
+        "referenceCandidates"
+      ],
+      "result": {
+        "all": [
+          {
+            "name": "recentActivity",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 0,
+            "previousValue": null,
+            "unit": "steps",
+            "interpretation": "observed_delta",
+            "from": 1796570100000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "counter_interval",
+              "observedMs": 600000,
+              "expectedMs": 900000,
+              "ratio": 0.6666666666666666,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:steps_total:1796570400000",
+              "fixture:indicators:1:steps_total:1796570700000",
+              "fixture:indicators:1:steps_total:1796571000000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "movementTrend",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 0.1,
+            "previousValue": 0.1,
+            "unit": "m/s2",
+            "interpretation": "stable",
+            "from": 1796569200000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 900000,
+              "expectedMs": 900000,
+              "ratio": 1,
+              "gaps": 0
+            },
+            "previousCoverage": {
+              "mode": "receipt_intervals",
+              "observedMs": 900000,
+              "expectedMs": 900000,
+              "ratio": 1,
+              "gaps": 0
+            },
+            "confidence": "limited",
+            "quality": [
+              "window_aggregate",
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:linear_acceleration_window:1796569260000",
+              "fixture:indicators:1:linear_acceleration_window:1796569320000",
+              "fixture:indicators:1:linear_acceleration_window:1796569380000",
+              "fixture:indicators:1:linear_acceleration_window:1796569440000",
+              "fixture:indicators:1:linear_acceleration_window:1796569500000",
+              "fixture:indicators:1:linear_acceleration_window:1796569560000",
+              "fixture:indicators:1:linear_acceleration_window:1796569620000",
+              "fixture:indicators:1:linear_acceleration_window:1796569680000",
+              "fixture:indicators:1:linear_acceleration_window:1796569740000",
+              "fixture:indicators:1:linear_acceleration_window:1796569800000",
+              "fixture:indicators:1:linear_acceleration_window:1796569860000",
+              "fixture:indicators:1:linear_acceleration_window:1796569920000",
+              "fixture:indicators:1:linear_acceleration_window:1796569980000",
+              "fixture:indicators:1:linear_acceleration_window:1796570040000",
+              "fixture:indicators:1:linear_acceleration_window:1796570100000",
+              "fixture:indicators:1:linear_acceleration_window:1796570160000",
+              "fixture:indicators:1:linear_acceleration_window:1796570220000",
+              "fixture:indicators:1:linear_acceleration_window:1796570280000",
+              "fixture:indicators:1:linear_acceleration_window:1796570340000",
+              "fixture:indicators:1:linear_acceleration_window:1796570400000",
+              "fixture:indicators:1:linear_acceleration_window:1796570460000",
+              "fixture:indicators:1:linear_acceleration_window:1796570520000",
+              "fixture:indicators:1:linear_acceleration_window:1796570580000",
+              "fixture:indicators:1:linear_acceleration_window:1796570640000",
+              "fixture:indicators:1:linear_acceleration_window:1796570700000",
+              "fixture:indicators:1:linear_acceleration_window:1796570760000",
+              "fixture:indicators:1:linear_acceleration_window:1796570820000",
+              "fixture:indicators:1:linear_acceleration_window:1796570880000",
+              "fixture:indicators:1:linear_acceleration_window:1796570940000",
+              "fixture:indicators:1:linear_acceleration_window:1796571000000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "wearStatus",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 0,
+            "previousValue": null,
+            "unit": "boolean",
+            "interpretation": "not_worn",
+            "from": 1796570880000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796570999000,
+            "validUntil": 1796571119000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 120000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:wear:1796570999000"
+            ],
+            "reference": null
+          },
+          {
+            "name": "heartRateContext",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "available",
+            "reason": "",
+            "value": 80,
+            "previousValue": null,
+            "unit": "bpm",
+            "interpretation": "recent_reading",
+            "from": 1796570700000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 1796571000000,
+            "validUntil": 1796571300000,
+            "coverage": {
+              "mode": "point_observation",
+              "observedMs": 0,
+              "expectedMs": 300000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "limited",
+            "quality": [
+              "receipt_time_only"
+            ],
+            "evidenceIds": [
+              "fixture:indicators:1:heart_rate:1796571000000"
+            ],
+            "reference": {
+              "status": "insufficient_data",
+              "reason": "need_wear_and_linear_motion",
+              "medianBpm": null,
+              "madBpm": null,
+              "currentMeanBpm": null,
+              "differenceBpm": null,
+              "windows": 0,
+              "days": 0,
+              "evidenceIds": [],
+              "from": 1795361400000,
+              "to": 1796571000000,
+              "validUntil": 0
+            }
+          }
+        ],
+        "recent": {
+          "name": "recentActivity",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 0,
+          "previousValue": null,
+          "unit": "steps",
+          "interpretation": "observed_delta",
+          "from": 1796570100000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "counter_interval",
+            "observedMs": 600000,
+            "expectedMs": 900000,
+            "ratio": 0.6666666666666666,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:steps_total:1796570400000",
+            "fixture:indicators:1:steps_total:1796570700000",
+            "fixture:indicators:1:steps_total:1796571000000"
+          ],
+          "reference": null
+        },
+        "trend": {
+          "name": "movementTrend",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 0.1,
+          "previousValue": 0.1,
+          "unit": "m/s2",
+          "interpretation": "stable",
+          "from": 1796569200000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 900000,
+            "expectedMs": 900000,
+            "ratio": 1,
+            "gaps": 0
+          },
+          "previousCoverage": {
+            "mode": "receipt_intervals",
+            "observedMs": 900000,
+            "expectedMs": 900000,
+            "ratio": 1,
+            "gaps": 0
+          },
+          "confidence": "limited",
+          "quality": [
+            "window_aggregate",
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:linear_acceleration_window:1796569260000",
+            "fixture:indicators:1:linear_acceleration_window:1796569320000",
+            "fixture:indicators:1:linear_acceleration_window:1796569380000",
+            "fixture:indicators:1:linear_acceleration_window:1796569440000",
+            "fixture:indicators:1:linear_acceleration_window:1796569500000",
+            "fixture:indicators:1:linear_acceleration_window:1796569560000",
+            "fixture:indicators:1:linear_acceleration_window:1796569620000",
+            "fixture:indicators:1:linear_acceleration_window:1796569680000",
+            "fixture:indicators:1:linear_acceleration_window:1796569740000",
+            "fixture:indicators:1:linear_acceleration_window:1796569800000",
+            "fixture:indicators:1:linear_acceleration_window:1796569860000",
+            "fixture:indicators:1:linear_acceleration_window:1796569920000",
+            "fixture:indicators:1:linear_acceleration_window:1796569980000",
+            "fixture:indicators:1:linear_acceleration_window:1796570040000",
+            "fixture:indicators:1:linear_acceleration_window:1796570100000",
+            "fixture:indicators:1:linear_acceleration_window:1796570160000",
+            "fixture:indicators:1:linear_acceleration_window:1796570220000",
+            "fixture:indicators:1:linear_acceleration_window:1796570280000",
+            "fixture:indicators:1:linear_acceleration_window:1796570340000",
+            "fixture:indicators:1:linear_acceleration_window:1796570400000",
+            "fixture:indicators:1:linear_acceleration_window:1796570460000",
+            "fixture:indicators:1:linear_acceleration_window:1796570520000",
+            "fixture:indicators:1:linear_acceleration_window:1796570580000",
+            "fixture:indicators:1:linear_acceleration_window:1796570640000",
+            "fixture:indicators:1:linear_acceleration_window:1796570700000",
+            "fixture:indicators:1:linear_acceleration_window:1796570760000",
+            "fixture:indicators:1:linear_acceleration_window:1796570820000",
+            "fixture:indicators:1:linear_acceleration_window:1796570880000",
+            "fixture:indicators:1:linear_acceleration_window:1796570940000",
+            "fixture:indicators:1:linear_acceleration_window:1796571000000"
+          ],
+          "reference": null
+        },
+        "wear": {
+          "name": "wearStatus",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 0,
+          "previousValue": null,
+          "unit": "boolean",
+          "interpretation": "not_worn",
+          "from": 1796570880000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796570999000,
+          "validUntil": 1796571119000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 120000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:wear:1796570999000"
+          ],
+          "reference": null
+        },
+        "heart": {
+          "name": "heartRateContext",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "available",
+          "reason": "",
+          "value": 80,
+          "previousValue": null,
+          "unit": "bpm",
+          "interpretation": "recent_reading",
+          "from": 1796570700000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 1796571000000,
+          "validUntil": 1796571300000,
+          "coverage": {
+            "mode": "point_observation",
+            "observedMs": 0,
+            "expectedMs": 300000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "limited",
+          "quality": [
+            "receipt_time_only"
+          ],
+          "evidenceIds": [
+            "fixture:indicators:1:heart_rate:1796571000000"
+          ],
+          "reference": {
+            "status": "insufficient_data",
+            "reason": "need_wear_and_linear_motion",
+            "medianBpm": null,
+            "madBpm": null,
+            "currentMeanBpm": null,
+            "differenceBpm": null,
+            "windows": 0,
+            "days": 0,
+            "evidenceIds": [],
+            "from": 1795361400000,
+            "to": 1796571000000,
+            "validUntil": 0
+          }
+        },
+        "reference": 0
+      }
+    },
+    {
+      "id": "derive.empty",
+      "covers": [
+        "deriveIndicators",
+        "recentActivity",
+        "movementTrend",
+        "wearStatus",
+        "heartRateContext",
+        "referenceCandidates"
+      ],
+      "result": {
+        "all": [
+          {
+            "name": "recentActivity",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "need_two_snapshots",
+            "value": null,
+            "previousValue": null,
+            "unit": "steps",
+            "interpretation": "unknown",
+            "from": 1796570100000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "counter_interval",
+              "observedMs": 0,
+              "expectedMs": 900000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": null
+          },
+          {
+            "name": "movementTrend",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "linear_motion_required",
+            "value": null,
+            "previousValue": null,
+            "unit": "m/s2",
+            "interpretation": "unknown",
+            "from": 1796569200000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "unknown",
+              "observedMs": 0,
+              "expectedMs": 1800000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": null
+          },
+          {
+            "name": "wearStatus",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "missing_samples",
+            "value": null,
+            "previousValue": null,
+            "unit": "boolean",
+            "interpretation": "unknown",
+            "from": 1796570880000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "unknown",
+              "observedMs": 0,
+              "expectedMs": 120000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": null
+          },
+          {
+            "name": "heartRateContext",
+            "version": "context-indicators/1",
+            "origin": "fixture",
+            "status": "insufficient_data",
+            "reason": "missing_samples",
+            "value": null,
+            "previousValue": null,
+            "unit": "bpm",
+            "interpretation": "unknown",
+            "from": 1796570700000,
+            "to": 1796571000000,
+            "computedAt": 1796571000000,
+            "observedAt": 0,
+            "validUntil": 0,
+            "coverage": {
+              "mode": "unknown",
+              "observedMs": 0,
+              "expectedMs": 300000,
+              "ratio": 0,
+              "gaps": 0
+            },
+            "previousCoverage": null,
+            "confidence": "unknown",
+            "quality": [],
+            "evidenceIds": [],
+            "reference": {
+              "status": "insufficient_data",
+              "reason": "need_recent_pulse",
+              "medianBpm": null,
+              "madBpm": null,
+              "currentMeanBpm": null,
+              "differenceBpm": null,
+              "windows": 0,
+              "days": 0,
+              "evidenceIds": [],
+              "from": 1795361400000,
+              "to": 1796571000000,
+              "validUntil": 0
+            }
+          }
+        ],
+        "recent": {
+          "name": "recentActivity",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "need_two_snapshots",
+          "value": null,
+          "previousValue": null,
+          "unit": "steps",
+          "interpretation": "unknown",
+          "from": 1796570100000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "counter_interval",
+            "observedMs": 0,
+            "expectedMs": 900000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": null
+        },
+        "trend": {
+          "name": "movementTrend",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "linear_motion_required",
+          "value": null,
+          "previousValue": null,
+          "unit": "m/s2",
+          "interpretation": "unknown",
+          "from": 1796569200000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "unknown",
+            "observedMs": 0,
+            "expectedMs": 1800000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": null
+        },
+        "wear": {
+          "name": "wearStatus",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "missing_samples",
+          "value": null,
+          "previousValue": null,
+          "unit": "boolean",
+          "interpretation": "unknown",
+          "from": 1796570880000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "unknown",
+            "observedMs": 0,
+            "expectedMs": 120000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": null
+        },
+        "heart": {
+          "name": "heartRateContext",
+          "version": "context-indicators/1",
+          "origin": "fixture",
+          "status": "insufficient_data",
+          "reason": "missing_samples",
+          "value": null,
+          "previousValue": null,
+          "unit": "bpm",
+          "interpretation": "unknown",
+          "from": 1796570700000,
+          "to": 1796571000000,
+          "computedAt": 1796571000000,
+          "observedAt": 0,
+          "validUntil": 0,
+          "coverage": {
+            "mode": "unknown",
+            "observedMs": 0,
+            "expectedMs": 300000,
+            "ratio": 0,
+            "gaps": 0
+          },
+          "previousCoverage": null,
+          "confidence": "unknown",
+          "quality": [],
+          "evidenceIds": [],
+          "reference": {
+            "status": "insufficient_data",
+            "reason": "need_recent_pulse",
+            "medianBpm": null,
+            "madBpm": null,
+            "currentMeanBpm": null,
+            "differenceBpm": null,
+            "windows": 0,
+            "days": 0,
+            "evidenceIds": [],
+            "from": 1795361400000,
+            "to": 1796571000000,
+            "validUntil": 0
+          }
+        },
+        "reference": 0
+      }
+    },
+    {
+      "id": "reasons",
+      "covers": [
+        "indicatorReason"
+      ],
+      "result": [
+        "Todavía no hay observaciones suficientes.",
+        "La última evidencia ya caducó.",
+        "Todavía no hay observaciones suficientes.",
+        "Fuente sin activar o permiso no concedido.",
+        "El dispositivo no ofrece esta fuente.",
+        "Todavía no hay observaciones suficientes.",
+        "Todavía no hay observaciones suficientes."
+      ]
+    }
+  ]
+}

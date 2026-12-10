@@ -1,0 +1,166 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "MemoryCapacity",
+  "source": "packages/core/src/memory/MemoryCapacity.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "limits",
+      "covers": [
+        "SOUL_CHAR_LIMIT",
+        "USER_CHAR_LIMIT",
+        "MEMORY_CHAR_LIMIT",
+        "documentLimit",
+        "storedDocumentLimit"
+      ],
+      "result": [
+        {
+          "d": "SOUL.md",
+          "limit": 20000,
+          "stored": 20000
+        },
+        {
+          "d": "USER.md",
+          "limit": 1375,
+          "stored": 1800
+        },
+        {
+          "d": "MEMORY.md",
+          "limit": 2200,
+          "stored": 2200
+        },
+        {
+          "d": "OTHER.md",
+          "limit": 0,
+          "stored": 0
+        },
+        {
+          "d": "",
+          "limit": 0,
+          "stored": 0
+        },
+        {
+          "soul": 20000,
+          "user": 1375,
+          "memory": 2200
+        }
+      ]
+    },
+    {
+      "id": "count.matrix",
+      "covers": [
+        "characterCount"
+      ],
+      "result": [
+        0,
+        3,
+        5,
+        2,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "capacity.matrix",
+      "covers": [
+        "documentCapacity",
+        "validDocumentText"
+      ],
+      "result": [
+        {
+          "d": "USER.md",
+          "n": 1375,
+          "capacity": {
+            "document": "USER.md",
+            "used": 1375,
+            "limit": 1375,
+            "remaining": 0,
+            "overBy": 0
+          },
+          "valid": true,
+          "stored": true
+        },
+        {
+          "d": "USER.md",
+          "n": 1376,
+          "capacity": {
+            "document": "USER.md",
+            "used": 1376,
+            "limit": 1375,
+            "remaining": 0,
+            "overBy": 1
+          },
+          "valid": false,
+          "stored": true
+        },
+        {
+          "d": "USER.md",
+          "n": 2750,
+          "capacity": {
+            "document": "USER.md",
+            "used": 1375,
+            "limit": 1375,
+            "remaining": 0,
+            "overBy": 0
+          },
+          "valid": true,
+          "stored": true
+        },
+        {
+          "d": "MEMORY.md",
+          "n": 2200,
+          "capacity": {
+            "document": "MEMORY.md",
+            "used": 2200,
+            "limit": 2200,
+            "remaining": 0,
+            "overBy": 0
+          },
+          "valid": true,
+          "stored": true
+        },
+        {
+          "d": "MEMORY.md",
+          "n": 2201,
+          "capacity": {
+            "document": "MEMORY.md",
+            "used": 2201,
+            "limit": 2200,
+            "remaining": 0,
+            "overBy": 1
+          },
+          "valid": false,
+          "stored": false
+        },
+        {
+          "d": "SOUL.md",
+          "n": 0,
+          "capacity": {
+            "document": "SOUL.md",
+            "used": 0,
+            "limit": 20000,
+            "remaining": 20000,
+            "overBy": 0
+          },
+          "valid": false,
+          "stored": false
+        },
+        {
+          "d": "OTHER.md",
+          "n": 1,
+          "capacity": {
+            "document": "OTHER.md",
+            "used": 1,
+            "limit": 0,
+            "remaining": 0,
+            "overBy": 1
+          },
+          "valid": false,
+          "stored": false
+        }
+      ]
+    }
+  ]
+}
