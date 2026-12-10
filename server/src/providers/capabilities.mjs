@@ -21,3 +21,7 @@ export function legalBundle(env) {
 export function legalArchive(env) {
   return Array.isArray(env?.LEGAL_ARCHIVE) ? env.LEGAL_ARCHIVE : [];
 }
+// External tools runtime (weather, places, routes, web) with its own quotas and receipts.
+export function externalRuntime(env) {
+  return env?.EXTERNAL_RUNTIME || null;
+}
