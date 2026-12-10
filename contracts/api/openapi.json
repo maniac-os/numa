@@ -78,7 +78,7 @@
         ],
         "summary": "Privacy notice",
         "security": [],
-        "description": "The privacy notice of the operator that runs this server, rendered from its legal bundle. A development server serves a placeholder.",
+        "description": "The privacy notice of the operator that runs this server, rendered from its legal bundle. A server without a legal bundle answers 503.",
         "responses": {
           "200": {
             "description": "HTML document.",
@@ -92,6 +92,9 @@
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         }
       }
@@ -104,7 +107,7 @@
         ],
         "summary": "Terms of service",
         "security": [],
-        "description": "The terms of the operator that runs this server, rendered from its legal bundle. A development server serves a placeholder.",
+        "description": "The terms of the operator that runs this server, rendered from its legal bundle. A server without a legal bundle answers 503.",
         "responses": {
           "200": {
             "description": "HTML document.",
@@ -118,6 +121,9 @@
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         }
       }
