@@ -45,6 +45,17 @@ The client never chooses a provider, model or key: the server injects them per r
 hashes the watch shows when the person accepts; the server only accepts memory requests that cite the
 current bundle or one in the archive. Each operator publishes its own documents.
 
+[`tools/legal/generate.mjs`](../tools/legal/generate.mjs) builds the bundle from a documents source that
+follows [`legal/schema.json`](../legal/schema.json), and writes the manifests the clients cite to
+`packages/core`. Build the server bundle and the clients from the same source, or acceptances will not
+match. [`.env.example`](.env.example) points to the development placeholder in `legal/placeholder/`,
+which names no operator and is always a draft; for a public server, generate your own bundle with
+`--publication`, which refuses drafts, pending operator fields and material versions used by a draft:
+
+```sh
+node tools/legal/generate.mjs --source my-legal/documents.json --out my-legal --publication
+```
+
 ## What the server keeps
 
 - **Nothing personal.** Profiles, memory and context live on the watch and travel with each request.
