@@ -83,6 +83,7 @@ Use Node 24 (`.nvmrc`). Commands are documented here as each component is added.
 | Component | Install | Test |
 | --- | --- | --- |
 | `packages/core` | `npm ci` | `npm test -w packages/core` |
+| `server` | `npm ci` | `npm test -w server` |
 | `contracts/` | `npm ci` | `node --test 'tests/contracts/*.test.mjs'` |
 | `contracts/conformance` | `npm ci` | `node tools/conformance/run.mjs --check` (without `--check` it regenerates) |
 
