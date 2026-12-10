@@ -1,0 +1,1616 @@
+{
+  "schema": "numa-conformance/1",
+  "model": "LegalConsent",
+  "source": "packages/core/src/legal/LegalConsent.ts",
+  "timeZone": "UTC",
+  "now": 1796571000000,
+  "cases": [
+    {
+      "id": "empty.allows",
+      "covers": [
+        "LegalState",
+        "hasLegalAcceptance",
+        "legalAllowsAi",
+        "legalAllowsLearning",
+        "legalAllowsAutomaticMemory",
+        "legalAllowsHealth",
+        "automaticMemoryPolicy"
+      ],
+      "result": {
+        "acceptance": false,
+        "ai": false,
+        "learning": false,
+        "memory": false,
+        "health": false,
+        "policy": true
+      }
+    },
+    {
+      "id": "accept",
+      "covers": [
+        "recordLegalChoice"
+      ],
+      "call": "recordLegalChoice",
+      "args": [
+        {
+          "installationId": "",
+          "writeKey": "",
+          "sequence": 0,
+          "current": null,
+          "pending": [],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        false,
+        false,
+        "evt-1",
+        "inst-1",
+        "key-1",
+        1796569200000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 1,
+        "current": {
+          "id": "evt-1",
+          "installationId": "inst-1",
+          "sequence": 1,
+          "kind": "acceptance",
+          "acceptedAt": 1796569200000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": false
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "accept.requires-confirmation",
+      "covers": [
+        "recordLegalChoice"
+      ],
+      "call": "recordLegalChoice",
+      "args": [
+        {
+          "installationId": "",
+          "writeKey": "",
+          "sequence": 0,
+          "current": null,
+          "pending": [],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        false,
+        true,
+        true,
+        "evt-1",
+        "inst-1",
+        "key-1",
+        1796569200000
+      ],
+      "error": "Confirma tu mayoría de edad y las condiciones para continuar."
+    },
+    {
+      "id": "accept.bad-time",
+      "covers": [
+        "recordLegalChoice"
+      ],
+      "call": "recordLegalChoice",
+      "args": [
+        {
+          "installationId": "",
+          "writeKey": "",
+          "sequence": 0,
+          "current": null,
+          "pending": [],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        true,
+        true,
+        "evt-1",
+        "inst-1",
+        "key-1",
+        0
+      ],
+      "error": "Confirma tu mayoría de edad y las condiciones para continuar."
+    },
+    {
+      "id": "accept.missing-ids",
+      "covers": [
+        "recordLegalChoice"
+      ],
+      "call": "recordLegalChoice",
+      "args": [
+        {
+          "installationId": "",
+          "writeKey": "",
+          "sequence": 0,
+          "current": null,
+          "pending": [],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        true,
+        true,
+        "",
+        "inst-1",
+        "key-1",
+        1796569200000
+      ],
+      "error": "No pude preparar el comprobante de aceptación."
+    },
+    {
+      "id": "accepted.allows",
+      "covers": [],
+      "result": {
+        "acceptance": true,
+        "ai": true,
+        "learning": true,
+        "health": false
+      }
+    },
+    {
+      "id": "preferences",
+      "covers": [
+        "recordLegalChoice"
+      ],
+      "call": "recordLegalChoice",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 1,
+          "current": {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        true,
+        false,
+        "evt-3",
+        "other",
+        "other",
+        1796569205000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-3",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569205000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": false
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-3",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569205000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "withdrawal",
+      "covers": [
+        "recordLegalChoice"
+      ],
+      "call": "recordLegalChoice",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        false,
+        false,
+        false,
+        "evt-4",
+        "inst-1",
+        "key-1",
+        1796569209000,
+        true
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 3,
+        "current": {
+          "id": "evt-4",
+          "installationId": "inst-1",
+          "sequence": 3,
+          "kind": "withdrawal",
+          "acceptedAt": 1796569209000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": false,
+          "ai": false,
+          "learning": false,
+          "health": false
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          {
+            "id": "evt-4",
+            "installationId": "inst-1",
+            "sequence": 3,
+            "kind": "withdrawal",
+            "acceptedAt": 1796569209000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": false,
+            "ai": false,
+            "learning": false,
+            "health": false
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "withdrawn.allows",
+      "covers": [],
+      "result": {
+        "acceptance": false,
+        "ai": false,
+        "health": false
+      }
+    },
+    {
+      "id": "health.grant",
+      "covers": [
+        "recordHealthConsent"
+      ],
+      "call": "recordHealthConsent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 1,
+          "current": {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        "evt-2",
+        1796569201000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-2",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569201000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": true
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "health.same-state",
+      "covers": [
+        "recordHealthConsent"
+      ],
+      "call": "recordHealthConsent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        "evt-5",
+        1796569202000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-2",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569201000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": true
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "health.revoke",
+      "covers": [
+        "recordHealthConsent"
+      ],
+      "call": "recordHealthConsent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        false,
+        "evt-6",
+        1796569203000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 3,
+        "current": {
+          "id": "evt-6",
+          "installationId": "inst-1",
+          "sequence": 3,
+          "kind": "preferences",
+          "acceptedAt": 1796569203000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": false
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          {
+            "id": "evt-6",
+            "installationId": "inst-1",
+            "sequence": 3,
+            "kind": "preferences",
+            "acceptedAt": 1796569203000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "health.without-acceptance",
+      "covers": [
+        "recordHealthConsent"
+      ],
+      "call": "recordHealthConsent",
+      "args": [
+        {
+          "installationId": "",
+          "writeKey": "",
+          "sequence": 0,
+          "current": null,
+          "pending": [],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        "evt-7",
+        1796569200000
+      ],
+      "result": {
+        "installationId": "",
+        "writeKey": "",
+        "sequence": 0,
+        "current": null,
+        "pending": [],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "health.bad-id",
+      "covers": [
+        "recordHealthConsent"
+      ],
+      "call": "recordHealthConsent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 1,
+          "current": {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        true,
+        "",
+        1796569200000
+      ],
+      "error": "No pude preparar el comprobante del pulso."
+    },
+    {
+      "id": "confirm.current",
+      "covers": [
+        "confirmLegalEvent"
+      ],
+      "call": "confirmLegalEvent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        "evt-2",
+        1796569204000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-2",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569201000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": true
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          }
+        ],
+        "confirmedId": "evt-2",
+        "receivedAt": 1796569204000
+      }
+    },
+    {
+      "id": "confirm.older",
+      "covers": [
+        "confirmLegalEvent"
+      ],
+      "call": "confirmLegalEvent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        "evt-1",
+        1796569204000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-2",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569201000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": true
+        },
+        "pending": [
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "confirm.unknown",
+      "covers": [
+        "confirmLegalEvent"
+      ],
+      "call": "confirmLegalEvent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        "nope",
+        1796569204000
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-2",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569201000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": true
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "confirm.bad-time",
+      "covers": [
+        "confirmLegalEvent"
+      ],
+      "call": "confirmLegalEvent",
+      "args": [
+        {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-1",
+              "installationId": "inst-1",
+              "sequence": 1,
+              "kind": "acceptance",
+              "acceptedAt": 1796569200000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": false
+            },
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        },
+        "evt-2",
+        -1
+      ],
+      "result": {
+        "installationId": "inst-1",
+        "writeKey": "key-1",
+        "sequence": 2,
+        "current": {
+          "id": "evt-2",
+          "installationId": "inst-1",
+          "sequence": 2,
+          "kind": "preferences",
+          "acceptedAt": 1796569201000,
+          "appVersion": "0.1.0",
+          "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+          "materialVersion": 1,
+          "termsVersion": "dev.1",
+          "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+          "privacyVersion": "dev.1",
+          "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+          "adultConfirmed": true,
+          "termsAccepted": true,
+          "ai": true,
+          "learning": true,
+          "health": true
+        },
+        "pending": [
+          {
+            "id": "evt-1",
+            "installationId": "inst-1",
+            "sequence": 1,
+            "kind": "acceptance",
+            "acceptedAt": 1796569200000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": false
+          },
+          {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          }
+        ],
+        "confirmedId": "",
+        "receivedAt": 0
+      }
+    },
+    {
+      "id": "outbox.flush",
+      "covers": [
+        "LegalOutbox"
+      ],
+      "result": {
+        "sent": [
+          [
+            "evt-1",
+            "key-1"
+          ],
+          [
+            "evt-2",
+            "key-1"
+          ]
+        ],
+        "state": {
+          "installationId": "inst-1",
+          "writeKey": "key-1",
+          "sequence": 2,
+          "current": {
+            "id": "evt-2",
+            "installationId": "inst-1",
+            "sequence": 2,
+            "kind": "preferences",
+            "acceptedAt": 1796569201000,
+            "appVersion": "0.1.0",
+            "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+            "materialVersion": 1,
+            "termsVersion": "dev.1",
+            "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+            "privacyVersion": "dev.1",
+            "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+            "adultConfirmed": true,
+            "termsAccepted": true,
+            "ai": true,
+            "learning": true,
+            "health": true
+          },
+          "pending": [
+            {
+              "id": "evt-2",
+              "installationId": "inst-1",
+              "sequence": 2,
+              "kind": "preferences",
+              "acceptedAt": 1796569201000,
+              "appVersion": "0.1.0",
+              "bundleId": "228117e9364c28ae24e3c81c472d5f1261f7b5ae8f7c953596a5f96a47bca592",
+              "materialVersion": 1,
+              "termsVersion": "dev.1",
+              "termsHash": "4e4df00b489e7102fbc661bff4f008f69afb4cefc5bc6f3fe1b61c4bbc0cb405",
+              "privacyVersion": "dev.1",
+              "privacyHash": "eb535991bd25d9e54f1dadb6e4e402721c068611969a33710f5d0313570cc4df",
+              "adultConfirmed": true,
+              "termsAccepted": true,
+              "ai": true,
+              "learning": true,
+              "health": true
+            }
+          ],
+          "confirmedId": "",
+          "receivedAt": 0
+        }
+      }
+    }
+  ]
+}
