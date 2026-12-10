@@ -9,6 +9,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "start": "node --env-file-if-exists=.env src/node/server.mjs",
+    "check": "node --check src/node/server.mjs",
     "test": "node --test 'test/**/*.test.mjs'"
   },
   "dependencies": {

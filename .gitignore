@@ -37,3 +37,6 @@ captures/
 CLAUDE.local.md
 AGENTS.local.md
 .claude/settings.local.json
+
+# Self-hosted server data
+server/data/
