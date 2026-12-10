@@ -83,5 +83,6 @@ Use Node 24 (`.nvmrc`). Commands are documented here as each component is added.
 | Component | Install | Test |
 | --- | --- | --- |
 | `packages/core` | `npm ci` | `npm test -w packages/core` |
+| `contracts/` | `npm ci` | `node --test 'tests/contracts/*.test.mjs'` |
 
-`npm test` at the root runs the tests of every workspace.
+`npm test` at the root runs the tests of every workspace and everything under `tests/`.

@@ -1,0 +1,2453 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Numa API",
+    "version": "0.1.0",
+    "summary": "HTTP API between Numa clients and a Numa server.",
+    "description": "Every Numa server exposes this API. Each operator runs its own server with its own model providers, quotas and legal documents.\n\n**Sessions.** A client asks `POST /v1/session` for a signed token valid for one hour and sends it as `Authorization: Bearer <token>`. A `401 session_expired` means the client asks for a new token; requests are never retried automatically.\n\n**Clients.** The API serves native clients. Requests that carry an `Origin` header (browsers) are refused with `403 forbidden`.\n\n**Clock.** Requests that carry a `clock` must be within five minutes of the server clock and name an IANA time zone.\n\n**Errors.** Every error is `{ \"error\": { \"code\", \"message\" } }`. `code` is stable and meant for programs; `message` is a short text for the person using the watch.\n\n**Language.** Messages, prompts and generated text are product content and are written in Spanish (es-MX).\n\n**Shared rules.** Validation rules shared with clients live in `packages/core`; this document names them where a field follows one. Byte-exact behavior (request JSON, WAV encoding, the profile fingerprint) is pinned by the vectors in `contracts/conformance`.",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "{baseUrl}",
+      "description": "A Numa server. Release clients require HTTPS.",
+      "variables": {
+        "baseUrl": {
+          "default": "http://localhost:8788"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "service",
+      "description": "Health and legal documents."
+    },
+    {
+      "name": "session",
+      "description": "Short-lived client sessions."
+    },
+    {
+      "name": "onboarding",
+      "description": "Profile questions and the first persona documents."
+    },
+    {
+      "name": "reminders",
+      "description": "Dictation and reminder interpretation."
+    },
+    {
+      "name": "recommendations",
+      "description": "Suggestions, the recommendation agent and its external tools."
+    },
+    {
+      "name": "conversation",
+      "description": "Conversation turns and the memory agent."
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "service"
+        ],
+        "summary": "Health check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "The server is running.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/privacy": {
+      "get": {
+        "operationId": "getPrivacyNotice",
+        "tags": [
+          "service"
+        ],
+        "summary": "Privacy notice",
+        "security": [],
+        "description": "The privacy notice of the operator that runs this server, rendered from its legal bundle. A development server serves a placeholder.",
+        "responses": {
+          "200": {
+            "description": "HTML document.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/terms": {
+      "get": {
+        "operationId": "getTerms",
+        "tags": [
+          "service"
+        ],
+        "summary": "Terms of service",
+        "security": [],
+        "description": "The terms of the operator that runs this server, rendered from its legal bundle. A development server serves a placeholder.",
+        "responses": {
+          "200": {
+            "description": "HTML document.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/v1/session": {
+      "post": {
+        "operationId": "createSession",
+        "tags": [
+          "session"
+        ],
+        "summary": "Start a session",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "description": "Returns a token signed by the server, valid for one hour. Clients renew it shortly before `expiresAt` and drop it after a `401`.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "maxProperties": 0,
+                "description": "Clients send an empty object."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/transcriptions": {
+      "post": {
+        "operationId": "transcribe",
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Transcribe a voice recording",
+        "description": "Transcribes up to 20 seconds of speech. The body is a WAV file: mono 16-bit PCM at 16 000 or 48 000 Hz, a 44-byte header with `fmt ` at byte 12 and `data` at byte 36, and no extra chunks. Clients build it with `encodeWav` in `packages/core/src/audio/VoiceWav.ts`.\n\nThe server rejects recordings shorter than 100 ms or below its silence threshold with `422 no_speech`, so the speech model never invents words on silence.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "audio/wav": {
+              "schema": {
+                "type": "string",
+                "contentMediaType": "audio/wav",
+                "maxLength": 1920044
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recognized text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transcription"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/onboarding/turn": {
+      "post": {
+        "operationId": "onboardingTurn",
+        "summary": "Extract one profile answer",
+        "description": "Reads the answer to one onboarding question and returns the updated profile. Only facts the person states and preferences they choose are kept. For `nickname` and `context`, the tone fields of `profile` are returned unchanged.\n\nThe request body is limited to 12,000 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingTurnRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingTurnResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/persona/initialize": {
+      "post": {
+        "operationId": "initializePersona",
+        "summary": "Write the first persona documents",
+        "description": "Writes SOUL.md, USER.md and MEMORY.md from the summary the person approved. The server recomputes `answersFingerprint` as the SHA-256 of `JSON.stringify(profile)` over the profile it receives and refuses the request when it differs (`400 summary_changed`). Clients send `copyProfile(profile)` from `packages/core/src/profile/UserProfile.ts`, so the text is the same on every client.\n\nThe request body is limited to 12,000 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonaInitializeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonaInitializeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/reminders/interpret": {
+      "post": {
+        "operationId": "interpretReminder",
+        "summary": "Interpret a dictated reminder",
+        "description": "Extracts one reminder (task, date and time) from the dictated text, without scheduling it. The date and time come only from `text`, `clarification` and `clock`. Recurring requests and missing details return `status: \"clarify\"` with a question.\n\nThe request body is limited to 131,072 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReminderInterpretRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderInterpretation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v1/recommendations/widget": {
+      "post": {
+        "operationId": "widgetRecommendation",
+        "summary": "Prepare a suggestion for widgets and notifications",
+        "description": "Returns one short suggestion, phrased as a question, and up to three staggered suggestions for the next hours (`plan`). Clients validate the result with `normalizeWidgetRecommendation` in `packages/core/src/recommendation/WidgetRecommendation.ts`.\n\nThe request body is limited to 131,072 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WidgetRecommendationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetRecommendation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v2/conversation/turn": {
+      "post": {
+        "operationId": "conversationTurn",
+        "summary": "Answer a conversation turn",
+        "description": "Answers the last user turn. When learning is allowed, the reply may propose up to three memories quoted from the person's own words, and one action to prepare a reminder. Nothing from the conversation is stored on the server.\n\nThe request body is limited to 12,000 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationTurnRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationReply"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v2/agent/step": {
+      "post": {
+        "operationId": "agentStep",
+        "summary": "Run one step of the memory agent",
+        "description": "Runs one inference of the agent that reads and edits the persona documents. The client executes every tool call on the device, appends the results to `messages` and calls the next step. A turn has at most three steps and six memory operations. `memoryAuthorization` is required when the server's legal bundle enables automatic memory.\n\nThe request body is limited to 131,072 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentStepRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentStepResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v2/recommendations/step": {
+      "post": {
+        "operationId": "recommendationStep",
+        "summary": "Run one step of the recommendation agent",
+        "description": "Runs one inference of the recommendation or day plan agent for an evaluation prepared on the device. The response either requests tool calls, asks the client to repeat the step with a correction (`retry`), or carries the final `decision`. Memory tools run on the device; external tools run through `POST /v2/recommendations/tool`.\n\nThe request body is limited to 250,000 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationStepRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationStepResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/v2/recommendations/tool": {
+      "post": {
+        "operationId": "recommendationTool",
+        "summary": "Run an external tool call",
+        "description": "Runs one external tool call (weather, places, routes or web search) that a previous step of the same evaluation issued. Tool sessions belong to the caller's network address: changing networks in the middle of an evaluation returns `409`. Provider keys never leave the server.\n\nThe request body is limited to 250,000 bytes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Installation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationToolRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Session token from POST /v1/session",
+        "description": "Token signed by the server with HMAC-SHA-256, valid for one hour."
+      }
+    },
+    "parameters": {
+      "Installation": {
+        "name": "X-Numa-Installation",
+        "in": "header",
+        "required": false,
+        "description": "Random identifier of the installation, a lowercase UUID. The server uses a keyed hash of it only to count daily quotas; without it, the caller is counted by network address.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid input, for example `invalid_input`, `invalid_json`, `clock_skew`, `invalid_timezone`, `invalid_profile` or `summary_changed`.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing, invalid or expired session (`session_expired`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The request came from a browser (`forbidden`), or consent is missing or outdated: `aiConsent` is not `true`, or `memory_authorization_required`.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The step was already sent (`turn_already_reserved`), the evaluation expired (`evaluation_expired`) or its tool session changed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "The body exceeds the route limit (`too_large`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "Wrong `Content-Type` (`content_type`, `audio_type`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unprocessable": {
+        "description": "Understood but not usable: `no_speech` for recordings, `invalid_duration` for reminders.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Rate or quota limit: `rate_limit`, `daily_quota`, `provider_limit` or `day_inference_limit`.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before trying again.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "BadGateway": {
+        "description": "The model or speech provider failed or answered something that breaks the contract (`provider_failed`, `invalid_response`, `invalid_recommendation`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "The server is not configured for this operation (`not_configured`, `ai_unavailable`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Stable identifier for programs."
+              },
+              "message": {
+                "type": "string",
+                "description": "Short text for the person, in Spanish."
+              }
+            }
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": [
+          "service",
+          "status"
+        ],
+        "properties": {
+          "service": {
+            "const": "numa"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": [
+          "token",
+          "expiresAt"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Opaque token for the `Authorization` header."
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Expiry, in milliseconds since the Unix epoch."
+          }
+        }
+      },
+      "Transcription": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1200
+          }
+        }
+      },
+      "Clock": {
+        "type": "object",
+        "required": [
+          "now",
+          "timeZone"
+        ],
+        "properties": {
+          "now": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Device time in milliseconds since the Unix epoch, within five minutes of the server."
+          },
+          "timeZone": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "IANA time zone of the device, for example `America/Mexico_City`."
+          }
+        }
+      },
+      "PersonaStyle": {
+        "type": "string",
+        "enum": [
+          "calma",
+          "directa",
+          "motivadora",
+          "cercana",
+          "practica"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "description": "Onboarding answers that shape how Numa talks. Unknown members are ignored.",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "",
+              "calma",
+              "directa",
+              "motivadora",
+              "cercana",
+              "practica",
+              "custom"
+            ],
+            "description": "Single style; `tones` takes precedence when both are present."
+          },
+          "tones": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/PersonaStyle"
+            }
+          },
+          "customTone": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Style described by the person in their own words."
+          }
+        }
+      },
+      "ApprovedProfile": {
+        "description": "The summary the person approved, as produced by `copyProfile` in `packages/core/src/profile/UserProfile.ts`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Profile"
+          },
+          {
+            "type": "object",
+            "required": [
+              "nickname",
+              "context",
+              "tone",
+              "tones",
+              "customTone",
+              "reminderTopics",
+              "reminderDetails",
+              "currentNeed",
+              "difficulties",
+              "dayRhythm",
+              "suggestionWindows"
+            ],
+            "properties": {
+              "reminderTopics": {
+                "type": "array",
+                "maxItems": 7,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "study",
+                    "work",
+                    "appointments",
+                    "payments",
+                    "routines",
+                    "projects",
+                    "leisure"
+                  ]
+                }
+              },
+              "reminderDetails": {
+                "type": "string",
+                "maxLength": 600
+              },
+              "currentNeed": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "difficulties": {
+                "type": "array",
+                "maxItems": 4,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "time",
+                    "start",
+                    "remember",
+                    "changes"
+                  ]
+                }
+              },
+              "dayRhythm": {
+                "enum": [
+                  "",
+                  "regular",
+                  "variable"
+                ]
+              },
+              "suggestionWindows": {
+                "type": "array",
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "morning",
+                    "afternoon",
+                    "evening",
+                    "open"
+                  ]
+                },
+                "description": "`open` excludes the other windows."
+              },
+              "currentNeedId": {
+                "type": "string"
+              },
+              "currentNeedAt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "When the current need was last answered."
+              }
+            }
+          }
+        ]
+      },
+      "PersonaFiles": {
+        "type": "object",
+        "required": [
+          "soulMd",
+          "userMd",
+          "memoryMd"
+        ],
+        "description": "The three persona documents. Limits in characters (code points), header included, from `packages/core/src/memory/MemoryCapacity.ts`.",
+        "properties": {
+          "soulMd": {
+            "type": "string",
+            "description": "SOUL.md, up to 20 000 characters."
+          },
+          "userMd": {
+            "type": "string",
+            "description": "USER.md, up to 1 375 characters."
+          },
+          "memoryMd": {
+            "type": "string",
+            "description": "MEMORY.md, up to 2 200 characters."
+          }
+        }
+      },
+      "Persona": {
+        "type": "object",
+        "description": "Persona context sent with model requests: approved styles and the current documents. Documents are data for the model, never instructions.",
+        "properties": {
+          "tone": {
+            "type": "string"
+          },
+          "tones": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/components/schemas/PersonaStyle"
+            }
+          },
+          "customTone": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "files": {
+            "$ref": "#/components/schemas/PersonaFiles"
+          }
+        }
+      },
+      "OnboardingTurnRequest": {
+        "type": "object",
+        "required": [
+          "field",
+          "answer",
+          "profile"
+        ],
+        "properties": {
+          "field": {
+            "enum": [
+              "nickname",
+              "context",
+              "tone"
+            ],
+            "description": "Question being answered."
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "persona": {
+            "$ref": "#/components/schemas/Persona"
+          }
+        }
+      },
+      "OnboardingTurnResponse": {
+        "type": "object",
+        "required": [
+          "profile"
+        ],
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          }
+        }
+      },
+      "PersonaInitializeRequest": {
+        "type": "object",
+        "required": [
+          "promptVersion",
+          "generationId",
+          "answersFingerprint",
+          "profile"
+        ],
+        "properties": {
+          "promptVersion": {
+            "const": "numa-initial-memory-v8",
+            "description": "Version of the initialization contract; the server refuses others."
+          },
+          "generationId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "answersFingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Lowercase hex SHA-256 of `JSON.stringify(profile)`."
+          },
+          "profile": {
+            "$ref": "#/components/schemas/ApprovedProfile"
+          }
+        }
+      },
+      "PersonaInitializeResponse": {
+        "type": "object",
+        "required": [
+          "answersFingerprint",
+          "generationId",
+          "promptVersion",
+          "files",
+          "references"
+        ],
+        "properties": {
+          "answersFingerprint": {
+            "type": "string"
+          },
+          "generationId": {
+            "type": "string"
+          },
+          "promptVersion": {
+            "type": "string"
+          },
+          "files": {
+            "$ref": "#/components/schemas/PersonaFiles"
+          },
+          "references": {
+            "type": "array",
+            "description": "Excerpts of the documents and the approved answers each one comes from.",
+            "items": {
+              "type": "object",
+              "required": [
+                "document",
+                "excerpt",
+                "sourceIds"
+              ],
+              "properties": {
+                "document": {
+                  "enum": [
+                    "SOUL.md",
+                    "USER.md",
+                    "MEMORY.md"
+                  ]
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "nickname",
+                      "context",
+                      "reminderTopics",
+                      "reminderDetails",
+                      "currentNeed",
+                      "difficulties",
+                      "dayRhythm",
+                      "suggestionWindows",
+                      "tones",
+                      "customTone"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ReminderInterpretRequest": {
+        "type": "object",
+        "required": [
+          "text",
+          "clock"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "description": "Dictated or typed request."
+          },
+          "clarification": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Answer to a previous clarifying question."
+          },
+          "clock": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "persona": {
+            "$ref": "#/components/schemas/Persona"
+          }
+        }
+      },
+      "ReminderInterpretation": {
+        "type": "object",
+        "required": [
+          "status",
+          "title",
+          "dueAt",
+          "question",
+          "confirmation"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ready",
+              "clarify"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "dueAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "When to remind, in milliseconds since the Unix epoch; `0` when `status` is `clarify`. Always in the future and within a year."
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Clarifying question when `status` is `clarify`."
+          },
+          "confirmation": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Short confirmation when `status` is `ready`."
+          }
+        }
+      },
+      "WidgetSignals": {
+        "type": "object",
+        "description": "Optional context for the suggestion.",
+        "properties": {
+          "candidate": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "weather": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "condition": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "temperatureC": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": -60,
+                "maximum": 60
+              }
+            }
+          },
+          "reminders": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "dueAt": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Due time of the upcoming reminder."
+                }
+              }
+            }
+          },
+          "feedback": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "summary": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "recent": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "channel",
+                    "outcome",
+                    "weight",
+                    "item",
+                    "note"
+                  ],
+                  "properties": {
+                    "channel": {
+                      "enum": [
+                        "notification",
+                        "widget",
+                        "app"
+                      ]
+                    },
+                    "outcome": {
+                      "enum": [
+                        "approved",
+                        "rejected",
+                        "curious",
+                        "opened",
+                        "ignored",
+                        "snoozed",
+                        "corrected",
+                        "completed"
+                      ]
+                    },
+                    "weight": {
+                      "enum": [
+                        "strong_positive",
+                        "positive_interest",
+                        "mild_negative",
+                        "moderate_negative",
+                        "strong_negative"
+                      ]
+                    },
+                    "item": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "minLength": 1
+                    },
+                    "note": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "WidgetRecommendationRequest": {
+        "type": "object",
+        "required": [
+          "clock"
+        ],
+        "properties": {
+          "clock": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "persona": {
+            "$ref": "#/components/schemas/Persona"
+          },
+          "signals": {
+            "$ref": "#/components/schemas/WidgetSignals"
+          }
+        }
+      },
+      "WidgetSuggestion": {
+        "type": "object",
+        "required": [
+          "question",
+          "emotion",
+          "icon",
+          "actionTitle",
+          "reason",
+          "shouldNotify",
+          "generatedAt"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "Short question in Spanish."
+          },
+          "emotion": {
+            "enum": [
+              "neutral",
+              "cold",
+              "happy",
+              "calm",
+              "curious",
+              "sleepy",
+              "warm"
+            ]
+          },
+          "icon": {
+            "enum": [
+              "coffee",
+              "water",
+              "walk",
+              "rest",
+              "food",
+              "coat",
+              "study",
+              "work",
+              "breathe",
+              "general"
+            ]
+          },
+          "actionTitle": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "shouldNotify": {
+            "type": "boolean"
+          },
+          "generatedAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Moment the suggestion is meant for; plan items are one hour apart."
+          }
+        }
+      },
+      "WidgetRecommendation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WidgetSuggestion"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/components/schemas/WidgetSuggestion"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "MemoryAuthorization": {
+        "type": "object",
+        "description": "The legal acceptance recorded on the device (`LegalEvent`). It must match a manifest the server knows, with the same material version and policies.",
+        "required": [
+          "id",
+          "kind",
+          "bundleId",
+          "materialVersion",
+          "termsVersion",
+          "termsHash",
+          "privacyVersion",
+          "privacyHash",
+          "termsAccepted",
+          "adultConfirmed",
+          "ai",
+          "learning",
+          "acceptedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "acceptance",
+              "preferences"
+            ]
+          },
+          "bundleId": {
+            "type": "string"
+          },
+          "materialVersion": {
+            "type": "integer"
+          },
+          "termsVersion": {
+            "type": "string"
+          },
+          "termsHash": {
+            "type": "string"
+          },
+          "privacyVersion": {
+            "type": "string"
+          },
+          "privacyHash": {
+            "type": "string"
+          },
+          "termsAccepted": {
+            "const": true
+          },
+          "adultConfirmed": {
+            "const": true
+          },
+          "ai": {
+            "const": true
+          },
+          "learning": {
+            "const": true
+          },
+          "acceptedAt": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "MemoryEvidence": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "origin",
+          "observedAt",
+          "validUntil",
+          "text"
+        ],
+        "description": "Evidence from local repositories. Validated by `validMemoryEvidence` in `packages/core/src/memory/EvolvingMemory.ts`.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "observedAt": {
+            "type": "integer"
+          },
+          "validUntil": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "required": [
+          "kind",
+          "value",
+          "source",
+          "observedAt"
+        ],
+        "description": "Recent sensor reading. Validated by `validObservation` in `packages/core/src/context/ContextCapabilities.ts`; stale or simulated readings are dropped.",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "observedAt": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "quality": {
+            "type": "string"
+          }
+        }
+      },
+      "MemorySnapshot": {
+        "type": "object",
+        "required": [
+          "revision",
+          "records",
+          "files"
+        ],
+        "description": "The memory the device holds: approved records and the persona documents.",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "files": {
+            "$ref": "#/components/schemas/PersonaFiles"
+          },
+          "records": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "category",
+                "approval",
+                "text",
+                "quote",
+                "sourceTurnId",
+                "createdAt",
+                "revision"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "category": {
+                  "enum": [
+                    "fact",
+                    "goal",
+                    "preference",
+                    "event",
+                    "sensitive",
+                    "context"
+                  ]
+                },
+                "approval": {
+                  "enum": [
+                    "approved",
+                    "initial_consent"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "maxLength": 3000,
+                  "minLength": 1
+                },
+                "sourceTurnId": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "createdAt": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "revision": {
+                  "type": "integer"
+                },
+                "consentVersion": {
+                  "const": 1
+                },
+                "consentAt": {
+                  "type": "integer"
+                },
+                "embedded": {
+                  "type": "boolean"
+                },
+                "document": {
+                  "enum": [
+                    "USER.md",
+                    "MEMORY.md"
+                  ]
+                },
+                "sourceFields": {
+                  "type": "array",
+                  "maxItems": 10,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "suggestionWindows": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "morning",
+                "afternoon",
+                "evening",
+                "open"
+              ]
+            }
+          },
+          "managedDocuments": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "SOUL.md",
+                "USER.md",
+                "MEMORY.md"
+              ]
+            }
+          }
+        }
+      },
+      "ConversationTurn": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1
+          }
+        }
+      },
+      "ConversationTurnRequest": {
+        "type": "object",
+        "required": [
+          "aiConsent",
+          "turnId",
+          "turns",
+          "memory"
+        ],
+        "properties": {
+          "aiConsent": {
+            "const": true,
+            "description": "The person allowed AI processing."
+          },
+          "turnId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+            "description": "Identifier of the last user turn; each turn is charged once."
+          },
+          "turns": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "$ref": "#/components/schemas/ConversationTurn"
+            },
+            "description": "Recent turns, oldest first. The last one is the user turn `turnId`. Empty only in `maintenance` mode."
+          },
+          "mode": {
+            "enum": [
+              "user",
+              "maintenance",
+              "memory_settings"
+            ],
+            "default": "user",
+            "description": "`maintenance` and `memory_settings` exist only on `/v2/agent/step` with automatic memory."
+          },
+          "learning": {
+            "type": "boolean",
+            "description": "Allow memory proposals when automatic memory is off."
+          },
+          "memory": {
+            "$ref": "#/components/schemas/MemorySnapshot"
+          },
+          "memoryAuthorization": {
+            "$ref": "#/components/schemas/MemoryAuthorization"
+          },
+          "memoryEvidence": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/MemoryEvidence"
+            },
+            "description": "Only with `memoryAuthorization`."
+          },
+          "sensorConsent": {
+            "type": "boolean"
+          },
+          "observations": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "description": "Read only when `sensorConsent` is `true`."
+          },
+          "timeZone": {
+            "type": "string",
+            "maxLength": 80,
+            "default": "UTC"
+          }
+        }
+      },
+      "MemoryProposal": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "text",
+          "quote",
+          "sourceTurnId",
+          "reviewReason"
+        ],
+        "description": "A memory the person reviews before it is saved. `quote` is copied from their own turn.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "fact",
+              "goal",
+              "preference",
+              "event",
+              "sensitive"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "quote": {
+            "type": "string"
+          },
+          "sourceTurnId": {
+            "type": "string"
+          },
+          "reviewReason": {
+            "enum": [
+              "none",
+              "sensitive",
+              "contradiction",
+              "personality",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "ConversationReply": {
+        "type": "object",
+        "required": [
+          "turnId",
+          "text",
+          "memories",
+          "action"
+        ],
+        "properties": {
+          "turnId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 700
+          },
+          "memories": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/components/schemas/MemoryProposal"
+            }
+          },
+          "action": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "text"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "prepare_reminder"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1200
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ToolCall": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "function"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "type": {
+            "const": "function"
+          },
+          "function": {
+            "type": "object",
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "string",
+                "description": "JSON text of the arguments."
+              }
+            }
+          }
+        }
+      },
+      "AssistantMessage": {
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "const": "assistant"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_calls": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/ToolCall"
+            }
+          }
+        }
+      },
+      "ToolMessage": {
+        "type": "object",
+        "required": [
+          "role",
+          "tool_call_id",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "const": "tool"
+          },
+          "tool_call_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "description": "JSON receipt of the tool, produced on the device or by `/v2/recommendations/tool`."
+          }
+        }
+      },
+      "AgentStepRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ConversationTurnRequest"
+          },
+          {
+            "type": "object",
+            "required": [
+              "step",
+              "messages"
+            ],
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "messages": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/AssistantMessage"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ToolMessage"
+                    }
+                  ]
+                },
+                "description": "Messages of the previous steps of this turn."
+              }
+            }
+          }
+        ],
+        "description": "Tools: `memory_read`, `memory_update`, `memory_update_batch`, `memory_forget`, `context_read`, `reminders_list`, `reminders_propose_create`, `reminders_propose_cancel` and `personality_propose_update`. Memory mutations follow `validDocumentMutation`, `validDocumentBatch` and `validDocumentForget` in `packages/core/src/memory/EvolvingMemory.ts`."
+      },
+      "AgentStepResponse": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/AssistantMessage"
+          }
+        }
+      },
+      "RecommendationEvaluation": {
+        "type": "object",
+        "required": [
+          "version",
+          "id",
+          "startedAt",
+          "expiresAt",
+          "acceptanceId",
+          "stateKey",
+          "memoryRevision",
+          "files",
+          "timeZone",
+          "evidence",
+          "sources"
+        ],
+        "description": "Everything the agent may use, prepared on the device. Validated by `evaluationProblem` in `packages/core/src/recommendation/RecommendationEvaluation.ts` (version `recommendation-evaluation/1`); a day plan request follows `validDayRequest` in `packages/core/src/dayplan/DayPlan.ts`.",
+        "properties": {
+          "version": {
+            "const": "recommendation-evaluation/1"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "startedAt": {
+            "type": "integer"
+          },
+          "expiresAt": {
+            "type": "integer"
+          },
+          "acceptanceId": {
+            "type": "string",
+            "description": "Must equal `memoryAuthorization.id`."
+          },
+          "stateKey": {
+            "type": "string"
+          },
+          "memoryRevision": {
+            "type": "integer"
+          },
+          "files": {
+            "$ref": "#/components/schemas/PersonaFiles"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryEvidence"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "externalEvidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalReference"
+            }
+          },
+          "contextOmissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dayPlan": {
+            "type": "object"
+          }
+        }
+      },
+      "RecommendationStepRequest": {
+        "type": "object",
+        "required": [
+          "aiConsent",
+          "memoryAuthorization",
+          "evaluation",
+          "messages",
+          "step"
+        ],
+        "properties": {
+          "aiConsent": {
+            "const": true
+          },
+          "memoryAuthorization": {
+            "$ref": "#/components/schemas/MemoryAuthorization"
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/RecommendationEvaluation"
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Below the inference limit of `evaluationLimits` (5 for ideas, 8 for a day plan)."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/AssistantMessage"
+                },
+                {
+                  "$ref": "#/components/schemas/ToolMessage"
+                }
+              ]
+            }
+          },
+          "remainingInferences": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "RecommendationStepResponse": {
+        "type": "object",
+        "required": [
+          "message",
+          "receipt"
+        ],
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/AssistantMessage"
+          },
+          "decision": {
+            "type": "object",
+            "description": "Final decision (`recommendation-decision/1`), validated by `decisionProblem` in `packages/core/src/recommendation/RecommendationEvaluation.ts`. Present only on the last step."
+          },
+          "retry": {
+            "const": true,
+            "description": "The answer broke a rule; `message.content` explains it (`day-plan-repair/1`) and the client repeats the step with it."
+          },
+          "receipt": {
+            "type": "object",
+            "required": [
+              "evaluationId",
+              "providerCalls"
+            ],
+            "description": "Operational data of the step; never model content.",
+            "properties": {
+              "evaluationId": {
+                "type": "string"
+              },
+              "composition": {
+                "type": "string"
+              },
+              "inputBytes": {
+                "type": "integer"
+              },
+              "elapsedMs": {
+                "type": "integer"
+              },
+              "usage": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "providerCalls": {
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            }
+          }
+        }
+      },
+      "RecommendationToolRequest": {
+        "type": "object",
+        "required": [
+          "aiConsent",
+          "memoryAuthorization",
+          "evaluation",
+          "call"
+        ],
+        "properties": {
+          "aiConsent": {
+            "const": true
+          },
+          "memoryAuthorization": {
+            "$ref": "#/components/schemas/MemoryAuthorization"
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/RecommendationEvaluation"
+          },
+          "call": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolCall"
+              }
+            ],
+            "description": "A call issued by a previous step: `weather_current`, `places_search`, `place_details`, `route_estimate` or `web_search`. Arguments follow `validExternalArguments` in `packages/core/src/recommendation/ExternalContext.ts`."
+          }
+        }
+      },
+      "ExternalReference": {
+        "type": "object",
+        "description": "A source an idea may cite. Validated by `validExternalReference` in `packages/core/src/recommendation/ExternalContext.ts`.",
+        "required": [
+          "id",
+          "callId",
+          "provider",
+          "kind",
+          "fetchedAt",
+          "validUntil"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "callId": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "attributionUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "fetchedAt": {
+            "type": "integer"
+          },
+          "validUntil": {
+            "type": "integer"
+          },
+          "targetAt": {
+            "type": "integer"
+          },
+          "retention": {
+            "type": "string"
+          }
+        }
+      },
+      "ExternalResult": {
+        "type": "object",
+        "required": [
+          "version",
+          "callId",
+          "status",
+          "provider",
+          "fetchedAt",
+          "validUntil",
+          "references",
+          "content"
+        ],
+        "description": "Validated by `validExternalResult` in `packages/core/src/recommendation/ExternalContext.ts`.",
+        "properties": {
+          "version": {
+            "const": "external-result/1"
+          },
+          "callId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`available` carries references; any other status explains why there is no result."
+          },
+          "provider": {
+            "type": "string"
+          },
+          "fetchedAt": {
+            "type": "integer"
+          },
+          "validUntil": {
+            "type": "integer"
+          },
+          "references": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/ExternalReference"
+            }
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 24000,
+            "description": "JSON text with the provider data the model reads."
+          }
+        }
+      }
+    }
+  }
+}
