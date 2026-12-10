@@ -78,4 +78,10 @@ The licenses cover the **code**. The **official service** (the Numa cloud, the d
 
 ## 10. Build and test
 
-Commands are documented here as each component is added.
+Use Node 24 (`.nvmrc`). Commands are documented here as each component is added.
+
+| Component | Install | Test |
+| --- | --- | --- |
+| `packages/core` | `npm ci` | `npm test -w packages/core` |
+
+`npm test` at the root runs the tests of every workspace.
