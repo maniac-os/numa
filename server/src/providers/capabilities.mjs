@@ -12,3 +12,12 @@ export function modelProvider(env) {
 export function speechProvider(env) {
   return typeof env?.AI_TRANSCRIBE === 'function' ? env.AI_TRANSCRIBE : null;
 }
+// Legal bundle served by this process: { manifest, privacy, terms }. Without one, automatic memory
+// and recommendations stay closed and the legal pages are unavailable.
+export function legalBundle(env) {
+  return env?.LEGAL_BUNDLE || null;
+}
+// Earlier bundles of the same documents, used to keep editorial receipts valid.
+export function legalArchive(env) {
+  return Array.isArray(env?.LEGAL_ARCHIVE) ? env.LEGAL_ARCHIVE : [];
+}
