@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 The Numa Authors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Maintainer review required for quality rules, CI workflows, licensing, legal machinery, and brand assets.
+
+# Wear OS quality gate, rules, lock, ratchet, standards, and module graph
+/tests/wearos/                        @maniac-os/maintainers
+/tools/check-wearos.mjs               @maniac-os/maintainers
+/tools/check-wearos-guard.mjs         @maniac-os/maintainers
+/docs/wear-os-quality-standards.md    @maniac-os/maintainers
+/docs/permissions.md                  @maniac-os/maintainers
+/wearos/architecture/modules.json     @maniac-os/maintainers
+
+# CI workflows and code ownership
+/.github/workflows/                   @maniac-os/maintainers
+/.github/CODEOWNERS                   @maniac-os/maintainers
+
+# Licensing, governance, trademarks, legal machinery, and brand masters
+/LICENSE                              @maniac-os/maintainers
+/LICENSES/                            @maniac-os/maintainers
+/REUSE.toml                           @maniac-os/maintainers
+/LICENSING.md                         @maniac-os/maintainers
+/TRADEMARKS.md                        @maniac-os/maintainers
+/CONTRIBUTING.md                      @maniac-os/maintainers
+/DCO                                  @maniac-os/maintainers
+/legal/                               @maniac-os/maintainers
+/brand/                               @maniac-os/maintainers
