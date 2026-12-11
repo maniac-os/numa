@@ -116,7 +116,7 @@ All UI builds on `androidx.wear.compose:compose-material3` (`UI-03`). Legacy Wea
 
 ## 7. Mascot and Brand Identity
 
-The Numa mascot and launcher icon masters live in [`brand/`](../brand/README.md) and are trademarked assets (see [TRADEMARKS.md](../TRADEMARKS.md)).
+The Numa mascot and launcher icon masters live in [`brand/`](../brand/README.md) and are trademarked assets (see the [trademark policy](../brand/TRADEMARKS.md)).
 
 ### Visual Character
 

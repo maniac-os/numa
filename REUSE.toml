@@ -24,11 +24,12 @@ SPDX-License-Identifier = "Apache-2.0"
 
 # Project documentation.
 [[annotations]]
-path = ["docs/**", "**/README.md", "AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "LICENSING.md", "TRADEMARKS.md", "AUTHORS.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"]
+path = ["docs/**", "**/README.md", "AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "LICENSING.md", "AUTHORS.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"]
 SPDX-FileCopyrightText = "2026 The Numa Authors"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Names, logo, mascot and visual identity are not licensed (see TRADEMARKS.md).
+# Names, logo, mascot and visual identity are not licensed (see brand/TRADEMARKS.md).
+# Markdown files in brand/ carry their own SPDX header (CC-BY-4.0).
 [[annotations]]
 path = [
   "brand/**",

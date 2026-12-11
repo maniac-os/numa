@@ -15,7 +15,7 @@ This directory holds the canonical visual masters for Numa's mascot and applicat
 ## Licensing and Trademarks
 
 - The image files in `brand/` are marked `LicenseRef-Numa-Brand` in [`REUSE.toml`](../REUSE.toml) and are **not** licensed under AGPL-3.0-only, MPL-2.0, Apache-2.0, or CC-BY-4.0.
-- The names "Numa" and "maniacOS", the mascot, and the launcher icon are trademarks. Third-party builds must not present themselves as official builds; see [`TRADEMARKS.md`](../TRADEMARKS.md).
+- The names "Numa" and "maniacOS", the mascot, and the launcher icon are trademarks. Third-party builds must not present themselves as official builds; see the [trademark policy](TRADEMARKS.md).
 
 ## Creation Notes
 

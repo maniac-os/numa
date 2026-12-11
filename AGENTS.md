@@ -29,7 +29,7 @@ The map is in [LICENSING.md](LICENSING.md); the per-file source of truth is [REU
 - **Do not move code between locations with different licenses** without maintainer approval. Moving AGPL code into `contracts/`, `sdk/` or `wearos/` relicenses it.
 - **Third-party code** must have a license compatible with its destination ([table](LICENSING.md#third-party-components)); `wearos/` **never** accepts GPL or AGPL. Every third-party component keeps its notices and is listed in `THIRD_PARTY_NOTICES.md`.
 - **A license text enters `LICENSES/` with the first file that uses it**, so `reuse lint` never reports unused licenses.
-- **Changes that need explicit maintainer approval, in a separate commit without app code:** `LICENSE`, `LICENSES/`, `REUSE.toml`, `LICENSING.md`, `TRADEMARKS.md`, `CONTRIBUTING.md`, the DCO rule or any license. The texts in `LICENSE`, `LICENSES/*.txt` and `DCO` are official and copied verbatim.
+- **Changes that need explicit maintainer approval, in a separate commit without app code:** `LICENSE`, `LICENSES/`, `REUSE.toml`, `LICENSING.md`, `brand/TRADEMARKS.md`, `CONTRIBUTING.md`, the DCO rule or any license. The texts in `LICENSE`, `LICENSES/*.txt` and `DCO` are official and copied verbatim.
 - **AGPL section 13:** every networked instance with changes, the official service included, offers the source code it runs. Never deploy unpublished code.
 
 ## 4. Commits, sign-off and authorship
@@ -62,7 +62,7 @@ The licenses cover the **code**. The **official service** (the Numa cloud, the d
 
 ## 7. Brand
 
-"Numa", "maniacOS", the logo and the mascot are not licensed ([TRADEMARKS.md](TRADEMARKS.md)). Brand assets live in `brand/` or in the paths `REUSE.toml` marks as `LicenseRef-Numa-Brand`. Third-party builds must not present themselves as official.
+"Numa", "maniacOS", the logo and the mascot are not licensed ([trademark policy](brand/TRADEMARKS.md)). Brand assets live in `brand/` or in the paths `REUSE.toml` marks as `LicenseRef-Numa-Brand`. Third-party builds must not present themselves as official.
 
 ## 8. Secrets and personal data
 
