@@ -31,7 +31,7 @@
 
 Server, web app and shared core: AGPL-3.0-only · Wear OS app: MPL-2.0 · Contracts and SDKs: Apache-2.0 · Documentation: CC-BY-4.0. See [LICENSING.md](LICENSING.md).
 
-The Numa name, logo and mascot are not licensed; see [TRADEMARKS.md](TRADEMARKS.md).
+The Numa name, logo and mascot are not licensed; see the [trademark policy](brand/TRADEMARKS.md).
 
 ## Contributing
 

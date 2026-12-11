@@ -10,7 +10,7 @@ Numa is free and open source software. Each part of the repository uses the lice
 | Wear OS app | `wearos/` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | Changes to Numa's files stay open, while the app can ship through app stores and use platform SDKs |
 | Watch-server contract, conformance vectors and SDKs | `contracts/`, `sdk/` | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) | Anyone can build compatible clients, servers and integrations |
 | Documentation | `docs/` and the project's Markdown files | [CC-BY-4.0](https://spdx.org/licenses/CC-BY-4.0.html) | Reusable with attribution |
-| Names, logo, mascot and visual identity | `brand/` and the brand images inside `wearos/` | Not licensed | See [TRADEMARKS.md](TRADEMARKS.md) |
+| Names, logo, mascot and visual identity | `brand/` and the brand images inside `wearos/` | Not licensed | See the [trademark policy](brand/TRADEMARKS.md) |
 
 [`LICENSE`](LICENSE) contains the AGPL-3.0, the default license. The full text of every license in use lives in the `LICENSES/` folder. The exact per-file map is [`REUSE.toml`](REUSE.toml), following the [REUSE](https://reuse.software) specification. An SPDX header inside a file takes precedence over the map.
 

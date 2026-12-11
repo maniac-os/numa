@@ -31,4 +31,4 @@ git commit -s -m "feat(server): describe the change"
 
 ## Brand
 
-Contributions grant or change no rights over Numa's name or identity ([TRADEMARKS.md](TRADEMARKS.md)).
+Contributions grant or change no rights over Numa's name or identity ([trademark policy](brand/TRADEMARKS.md)).

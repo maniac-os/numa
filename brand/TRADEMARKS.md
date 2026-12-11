@@ -1,6 +1,11 @@
+<!--
+SPDX-FileCopyrightText: 2026 The Numa Authors
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
 # Trademark policy
 
-Numa's code is free software ([LICENSING.md](LICENSING.md)). **Its name and identity are not.** This policy exists so that nobody mistakes a modified version, or a third-party service, for the project or the official service run by the maniacOS team.
+Numa's code is free software ([LICENSING.md](../LICENSING.md)). **Its name and identity are not.** This policy exists so that nobody mistakes a modified version, or a third-party service, for the project or the official service run by the maniacOS team.
 
 ## What it covers
 
