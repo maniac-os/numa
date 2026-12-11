@@ -24,7 +24,7 @@ SPDX-License-Identifier = "Apache-2.0"
 
 # Project documentation.
 [[annotations]]
-path = ["docs/**", "**/README.md", "AGENTS.md", "CONTRIBUTING.md", "LICENSING.md", "TRADEMARKS.md", "AUTHORS.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"]
+path = ["docs/**", "**/README.md", "AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "LICENSING.md", "TRADEMARKS.md", "AUTHORS.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"]
 SPDX-FileCopyrightText = "2026 The Numa Authors"
 SPDX-License-Identifier = "CC-BY-4.0"
 
@@ -50,12 +50,6 @@ SPDX-License-Identifier = "Apache-2.0"
 path = ".claude/skills/**"
 SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
-
-# Code of conduct, adapted from the Contributor Covenant.
-[[annotations]]
-path = "CODE_OF_CONDUCT.md"
-SPDX-FileCopyrightText = "Contributor Covenant contributors"
-SPDX-License-Identifier = "CC-BY-4.0"
 
 # Developer Certificate of Origin: copied verbatim.
 [[annotations]]
