@@ -7,8 +7,8 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Design language, tokens, typography, motion, Wear Compose Material 3 components, and mascot guidelines for Numa on Wear OS.
 
-- **Source of truth for tokens:** [`wearos/core/designsystem`](../wearos/core/designsystem/README.md) (`NumaColors.kt`, `NumaTypography.kt`, `NumaDimens.kt`, `NumaMotion.kt`, `NumaTheme.kt`). When this document and code diverge, the code is authoritative and this document must be updated.
-- **Automated enforcement:** [Wear OS Quality Standards](wear-os-quality-standards.md#2-wear-compose-material-3-ui) checks color contrast, minimum sizes, pure black OLED background, motion tokens, and component usage automatically.
+- **Source of truth for tokens:** [`wearos/core/designsystem`](../../wearos/core/designsystem/README.md) (`NumaColors.kt`, `NumaTypography.kt`, `NumaDimens.kt`, `NumaMotion.kt`, `NumaTheme.kt`). When this document and code diverge, the code is authoritative and this document must be updated.
+- **Automated enforcement:** [Wear OS Quality Standards](../wear-os-quality-standards.md#2-wear-compose-material-3-ui) checks color contrast, minimum sizes, pure black OLED background, motion tokens, and component usage automatically.
 
 ## 1. Design Principles
 
@@ -38,7 +38,7 @@ Circular clipping at the top and bottom edges is the most common layout failure 
 
 ## 3. Color Palette
 
-Numa uses a single dark OLED theme defined in [`NumaColors.kt`](../wearos/core/designsystem/src/main/kotlin/net/maniacos/numa/core/designsystem/theme/NumaColors.kt). Pure black (`#000000`) is mandatory for watch screens to conserve OLED battery and blend into the watch bezel; `#101715` is reserved for the launcher icon background.
+Numa uses a single dark OLED theme defined in [`NumaColors.kt`](../../wearos/core/designsystem/src/main/kotlin/net/maniacos/numa/core/designsystem/theme/NumaColors.kt). Pure black (`#000000`) is mandatory for watch screens to conserve OLED battery and blend into the watch bezel; `#101715` is reserved for the launcher icon background.
 
 | Token | Hex | Usage |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Every foreground-on-background pair meets WCAG AA contrast (>= 4.5:1 for text, >
 
 ## 4. Typography and Font Scaling
 
-Typography tokens live in [`NumaTypography.kt`](../wearos/core/designsystem/src/main/kotlin/net/maniacos/numa/core/designsystem/theme/NumaTypography.kt) and use the system font (`FontFamily.Default`) exclusively in `sp` units so the watch respects user font-scale preferences (`A11Y-02`, `UI-08`).
+Typography tokens live in [`NumaTypography.kt`](../../wearos/core/designsystem/src/main/kotlin/net/maniacos/numa/core/designsystem/theme/NumaTypography.kt) and use the system font (`FontFamily.Default`) exclusively in `sp` units so the watch respects user font-scale preferences (`A11Y-02`, `UI-08`).
 
 | Token | Size / Line Height | Weight | Usage |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Typography tokens live in [`NumaTypography.kt`](../wearos/core/designsystem/src/
 
 ## 5. Motion and Reduced Motion
 
-Animation timings live in [`NumaMotion.kt`](../wearos/core/designsystem/src/main/kotlin/net/maniacos/numa/core/designsystem/theme/NumaMotion.kt). Feature modules must not hardcode `tween(...)` durations (`UI-13`).
+Animation timings live in [`NumaMotion.kt`](../../wearos/core/designsystem/src/main/kotlin/net/maniacos/numa/core/designsystem/theme/NumaMotion.kt). Feature modules must not hardcode `tween(...)` durations (`UI-13`).
 
 | Token | Duration | Usage |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ All UI builds on `androidx.wear.compose:compose-material3` (`UI-03`). Legacy Wea
 
 ## 7. Mascot and Brand Identity
 
-The Numa mascot and launcher icon masters live in [`brand/`](../brand/README.md) and are trademarked assets (see the [trademark policy](../brand/TRADEMARKS.md)).
+The Numa mascot and launcher icon masters live in [`brand/`](../../brand/README.md) and are trademarked assets (see the [trademark policy](../../brand/TRADEMARKS.md)).
 
 ### Visual Character
 

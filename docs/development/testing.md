@@ -27,7 +27,7 @@ Run from the repository root with Node 24:
 
 ## 2. Cross-Language Conformance Vectors
 
-Domain rules authored in [`packages/core`](../packages/core/README.md) are compiled into deterministic JSON test vectors under [`contracts/conformance/`](../contracts/conformance/README.md):
+Domain rules authored in [`packages/core`](../../packages/core/README.md) are compiled into deterministic JSON test vectors under [`contracts/conformance/`](../../contracts/conformance/README.md):
 
 1. `node tools/conformance/run.mjs` runs `packages/core` against canonical inputs and writes expected outputs under `contracts/conformance/` (use `--check` in CI to verify zero drift).
 2. `wearos/core/testing` (`ConformanceRunner.kt`) reads `../contracts/conformance/` during `./gradlew :core:testing:test` and asserts byte-exact equivalence in Kotlin — covering JSON serialization (`JsJson`), WAV headers, profile answer fingerprints, spatial bounds, legal consent state machines, memory limits, day plan schedules, and recommendation feeds.
@@ -36,7 +36,7 @@ When modifying shared domain behavior, update `packages/core`, regenerate vector
 
 ## 3. Wear OS Quality Engine, Lock, Ratchet, and Guard
 
-The static quality engine in [`tests/wearos/`](../tests/wearos/) enforces [Wear OS Quality Standards](wear-os-quality-standards.md) automatically on every change:
+The static quality engine in [`tests/wearos/`](../../tests/wearos/) enforces [Wear OS Quality Standards](../wear-os-quality-standards.md) automatically on every change:
 
 - **Rules (`tests/wearos/rules/`):** 76 automated checks across 12 areas (`UI`, `NAV`, `A11Y`, `MAN`, `PERM`, `PRIV`, `ALARM`, `NOTIF`, `SEC`, `NET`, `ARCH`, `AI`) powered by dedicated Kotlin, XML, and TOML lexers (`tests/wearos/lib/`).
 - **Self-test mutations (`tests/wearos/rules.selftest.test.mjs`):** Runs every rule against a minimal compliant fixture project (`tests/wearos/fixtures/project/`) and applies targeted mutations (`tests/wearos/fixtures/mutations.mjs`) to prove each rule catches regressions.

@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Numa Functional Specification
 
-This document specifies Numa's user-facing behavior across the smartwatch experience and shared domain logic in [`packages/core`](../packages/core/README.md). Capabilities described here reflect the product design; most Wear OS features are not implemented yet. See [Implementation status](architecture.md#implementation-status) for what the app contains today.
+This document specifies Numa's user-facing behavior across the smartwatch experience and shared domain logic in [`packages/core`](../../packages/core/README.md). Capabilities described here reflect the product design; most Wear OS features are not implemented yet. See [Implementation status](../architecture.md#implementation-status) for what the app contains today.
 
 ## 1. Core Experience
 

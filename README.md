@@ -16,15 +16,17 @@
 
 ## Documentation
 
+Start at the [documentation index](docs/README.md). The most used documents:
+
 | Topic | Document |
 |---|---|
-| Set up, run the server and the watch app | [Development guide](docs/development.md) |
-| Test suites, conformance vectors and quality checks | [Testing guide](docs/testing.md) |
+| Set up, run the server and the watch app | [Development guide](docs/development/development.md) |
+| Test suites, conformance vectors and quality checks | [Testing guide](docs/development/testing.md) |
 | Repository and module structure | [Architecture](docs/architecture.md) |
-| What Numa does | [Functional specification](docs/functional-spec.md) |
-| Agents, memory and external tools | [Agent and memory architecture](docs/agent-and-memory.md) |
-| Watch-server HTTP API | [API](docs/api.md) |
-| Visual design and tokens | [Design system](docs/design-system.md) |
+| What Numa does | [Functional specification](docs/product/functional-spec.md) |
+| Agents, memory and external tools | [Agent and memory architecture](docs/engineering/agent-and-memory.md) |
+| Watch-server HTTP API | [API](docs/engineering/api.md) |
+| Visual design and tokens | [Design system](docs/design/design-system.md) |
 | Wear OS standards and permissions | [Quality standards](docs/wear-os-quality-standards.md) · [Permissions](docs/permissions.md) |
 
 ## License
