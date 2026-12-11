@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 The Numa Authors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: DCO
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dco-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    name: Developer Certificate of Origin sign-off
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+      - name: Verify Signed-off-by trailer on every commit
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
+          QUEUE_HEAD: ${{ github.event.merge_group.head_sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+
+          const { EVENT, PR_BASE, PR_HEAD, QUEUE_BASE, QUEUE_HEAD, PUSH_BEFORE, PUSH_AFTER } = process.env;
+          const zero = /^0+$/;
+          let range = 'HEAD';
+          if (EVENT === 'pull_request' && PR_BASE && PR_HEAD) range = `${PR_BASE}..${PR_HEAD}`;
+          else if (EVENT === 'merge_group' && QUEUE_BASE && QUEUE_HEAD) range = `${QUEUE_BASE}..${QUEUE_HEAD}`;
+          else if (EVENT === 'push' && PUSH_BEFORE && !zero.test(PUSH_BEFORE) && PUSH_AFTER) range = `${PUSH_BEFORE}..${PUSH_AFTER}`;
+
+          const raw = execFileSync('git', ['log', '--no-merges', '--format=%H%x1f%s%x1f%B%x1e', range], { encoding: 'utf8' });
+          const commits = raw.split('\x1e').map(s => s.trim()).filter(Boolean);
+          const signoff = /^Signed-off-by:\s+.+\s+<[^>\s]+@[^>\s]+>\s*$/m;
+          const missing = [];
+          for (const entry of commits) {
+            const [sha, subject, body] = entry.split('\x1f');
+            if (!signoff.test(body || '')) missing.push(`${sha.slice(0, 8)} ${subject}`);
+          }
+          if (missing.length) {
+            console.error('Commits missing a valid Signed-off-by trailer (use git commit -s):\n' + missing.join('\n'));
+            process.exit(1);
+          }
+          console.log(`DCO verified on ${commits.length} commit(s).`);
+          NODE
