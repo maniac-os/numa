@@ -1,0 +1,248 @@
+{
+  "schema": "numa-modules/1",
+  "basePackage": "net.maniacos.numa",
+  "applicationId": "net.maniacos.numa",
+  "sdk": {
+    "min": 33,
+    "target": 36,
+    "compile": 37,
+    "compileMinor": 2
+  },
+  "testOnly": [
+    ":core:testing"
+  ],
+  "modules": {
+    ":app": {
+      "path": "app",
+      "type": "application",
+      "plugin": "numa.android.application",
+      "package": "net.maniacos.numa.app",
+      "namespace": "net.maniacos.numa",
+      "dependsOn": [
+        ":core:data",
+        ":core:designsystem",
+        ":core:domain",
+        ":core:model",
+        ":core:navigation",
+        ":core:network",
+        ":core:platform",
+        ":feature:dayplan",
+        ":feature:home",
+        ":feature:legal",
+        ":feature:memory",
+        ":feature:onboarding",
+        ":feature:recommendations",
+        ":feature:reminders",
+        ":surface:tile"
+      ],
+      "responsibility": "MainActivity, AppGraph, NumaApp (single AppScaffold and NavDisplay), IntentRouter, and dev/prod flavors."
+    },
+    ":core:model": {
+      "path": "core/model",
+      "type": "kotlin",
+      "plugin": "numa.kotlin.library",
+      "package": "net.maniacos.numa.core.model",
+      "namespace": "net.maniacos.numa.core.model",
+      "dependsOn": [],
+      "responsibility": "Pure Kotlin types, validators and domain logic matching packages/core; JsJson and JavaScript semantics."
+    },
+    ":core:domain": {
+      "path": "core/domain",
+      "type": "kotlin",
+      "plugin": "numa.kotlin.library",
+      "package": "net.maniacos.numa.core.domain",
+      "namespace": "net.maniacos.numa.core.domain",
+      "dependsOn": [
+        ":core:model"
+      ],
+      "responsibility": "Use cases, time policies, legal gate, and repository and platform interfaces with injected clock and time zone."
+    },
+    ":core:designsystem": {
+      "path": "core/designsystem",
+      "type": "android-library",
+      "plugin": "numa.android.library.compose",
+      "package": "net.maniacos.numa.core.designsystem",
+      "namespace": "net.maniacos.numa.core.designsystem",
+      "dependsOn": [],
+      "responsibility": "Wear Compose Material 3 theme, design tokens, typography, motion and Numa UI components."
+    },
+    ":core:navigation": {
+      "path": "core/navigation",
+      "type": "android-library",
+      "plugin": "numa.android.library.compose",
+      "package": "net.maniacos.numa.core.navigation",
+      "namespace": "net.maniacos.numa.core.navigation",
+      "dependsOn": [
+        ":core:model"
+      ],
+      "responsibility": "Navigation3 NavKey route definitions and NumaNavHost."
+    },
+    ":core:data": {
+      "path": "core/data",
+      "type": "android-library",
+      "plugin": "numa.android.library",
+      "package": "net.maniacos.numa.core.data",
+      "namespace": "net.maniacos.numa.core.data",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain"
+      ],
+      "responsibility": "Encrypted local database, DataStore, persona and widget files, local data erasure and repository implementations."
+    },
+    ":core:network": {
+      "path": "core/network",
+      "type": "android-library",
+      "plugin": "numa.android.library",
+      "package": "net.maniacos.numa.core.network",
+      "namespace": "net.maniacos.numa.core.network",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain"
+      ],
+      "responsibility": "HTTP client, request headers, HMAC session, WAV upload and server error mapping."
+    },
+    ":core:platform": {
+      "path": "core/platform",
+      "type": "android-library",
+      "plugin": "numa.android.library.compose",
+      "package": "net.maniacos.numa.core.platform",
+      "namespace": "net.maniacos.numa.core.platform",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem"
+      ],
+      "responsibility": "Permissions, sensors, location, heart rate, audio, haptics, alarms, notifications, maps and development log."
+    },
+    ":core:testing": {
+      "path": "core/testing",
+      "type": "android-library",
+      "plugin": "numa.android.library",
+      "package": "net.maniacos.numa.core.testing",
+      "namespace": "net.maniacos.numa.core.testing",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain"
+      ],
+      "responsibility": "ConformanceRunner, fake clocks and test doubles (used only in tests)."
+    },
+    ":feature:legal": {
+      "path": "feature/legal",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.legal",
+      "namespace": "net.maniacos.numa.feature.legal",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Privacy notice and terms: acceptance flow, document reader and consent summary."
+    },
+    ":feature:onboarding": {
+      "path": "feature/onboarding",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.onboarding",
+      "namespace": "net.maniacos.numa.feature.onboarding",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Boot, welcome, presentation, interview, persona and summary."
+    },
+    ":feature:home": {
+      "path": "feature/home",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.home",
+      "namespace": "net.maniacos.numa.feature.home",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Home and Settings pager, settings panels and confirmation dialogs."
+    },
+    ":feature:reminders": {
+      "path": "feature/reminders",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.reminders",
+      "namespace": "net.maniacos.numa.feature.reminders",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Reminders hub, voice or text input, date and time, confirmation, success and routine suggestions."
+    },
+    ":feature:recommendations": {
+      "path": "feature/recommendations",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.recommendations",
+      "namespace": "net.maniacos.numa.feature.recommendations",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Context intro and permissions, preparation, carousel, detail, plans and AI report."
+    },
+    ":feature:dayplan": {
+      "path": "feature/dayplan",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.dayplan",
+      "namespace": "net.maniacos.numa.feature.dayplan",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Day plan creation, review and editing."
+    },
+    ":feature:memory": {
+      "path": "feature/memory",
+      "type": "android-feature",
+      "plugin": "numa.android.feature",
+      "package": "net.maniacos.numa.feature.memory",
+      "namespace": "net.maniacos.numa.feature.memory",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem",
+        ":core:navigation",
+        ":core:platform"
+      ],
+      "responsibility": "Memory overview and change requests."
+    },
+    ":surface:tile": {
+      "path": "surface/tile",
+      "type": "android-library",
+      "plugin": "numa.android.library",
+      "package": "net.maniacos.numa.surface.tile",
+      "namespace": "net.maniacos.numa.surface.tile",
+      "dependsOn": [
+        ":core:model",
+        ":core:domain",
+        ":core:designsystem"
+      ],
+      "responsibility": "TileService (ProtoLayout) and Wear Glance widget."
+    }
+  }
+}
