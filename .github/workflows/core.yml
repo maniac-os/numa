@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 The Numa Authors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Core and contracts
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core, conformance and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Core unit tests
+        run: npm test -w packages/core
+      - name: Contract and conformance tests
+        run: node --test 'tests/contracts/*.test.mjs' 'tests/conformance/*.test.mjs'
+      - name: Verify conformance vectors
+        run: node tools/conformance/run.mjs --check
+      - name: Verify documentation links
+        run: node tools/check-docs.mjs
