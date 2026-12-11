@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 The Numa Authors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Wear OS quality
+
+# Automated enforcement of docs/wear-os-quality-standards.md.
+# Changes to protected gate files require maintainer review via .github/CODEOWNERS.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wearos-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: Wear OS gate integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+      - name: Check Wear OS gate integrity
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          case "$EVENT" in
+            pull_request) base="$PR_BASE"; mode="" ;;
+            merge_group) base="$QUEUE_BASE"; mode="--report" ;;
+            push) base="$PUSH_BEFORE"; mode="--report" ;;
+            *) echo "No base commit in $EVENT." >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+          esac
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            if [ "$EVENT" = "pull_request" ]; then echo "::error::Base commit $base not found."; exit 1; fi
+            echo "No comparable base commit (new branch or force-push)." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          node tools/check-wearos-guard.mjs --base "$base" $mode
+
+  standards:
+    name: Wear OS standards
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+      - name: Wear OS quality engine tests
+        run: node --test 'tests/wearos/**/*.test.mjs'
+      - name: Standards over wearos/ with ratchet
+        run: node tools/check-wearos.mjs --ratchet
+      - name: Conformance vectors
+        run: node tools/conformance/run.mjs --check
+      - name: Release readiness (informative)
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { check } from './tools/check-wearos.mjs';
+          const out = check({ root: path.resolve('wearos'), strict: true, ratchet: true, merged: null });
+          const s = out.summary, by = {};
+          for (const g of out.gate) by[g.check] = (by[g.check] || 0) + 1;
+          const rows = Object.entries(by).map(([k, n]) => `| ${k} | ${n} |`).join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `# Wear OS release readiness\n\n${s.rules} rules under --strict: ${s.pass} pass, ${s.fail} fail.\n\n| Check | Remaining |\n| --- | --- |\n${rows}\n\nInformative summary: does not block merge.\n`);
+          NODE
+
+  build:
+    name: Wear OS build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Install Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+      - name: Build, unit tests, lint and prodRelease with strict dependency verification
+        working-directory: wearos
+        run: ./gradlew --no-daemon --stacktrace -Dorg.gradle.dependency.verification=strict test lint assembleProdRelease -Pnuma.apiUrl=https://api.example.invalid
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+      - name: Standards over merged release manifest
+        run: |
+          manifest=$(find wearos/app/build/intermediates/merged_manifest* -path '*prodRelease*' -name AndroidManifest.xml -print -quit 2>/dev/null)
+          if [ -z "$manifest" ]; then echo "::error::Merged prodRelease AndroidManifest.xml not found."; exit 1; fi
+          node tools/check-wearos.mjs --ratchet --merged "$manifest"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wearos-reports
+          path: wearos/**/build/reports/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  quality:
+    name: Wear OS quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    needs: [guard, standards, build]
+    if: ${{ always() }}
+    steps:
+      - name: Require every Wear OS job to succeed
+        env:
+          QUALITY_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const jobs = JSON.parse(process.env.QUALITY_RESULTS);
+          const rows = Object.entries(jobs).map(([name, job]) => `| ${name} | ${job.result} |`);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '# Wear OS quality\n\n| Check | Result |\n| --- | --- |\n' + rows.join('\n') +
+            '\n\nAutomated checks. Emulator, physical watch and Play Console checks remain separate.\n');
+          if (Object.keys(jobs).length !== 3 || Object.values(jobs).some(job => job.result !== 'success')) {
+            console.error('Gate integrity, standards and build must succeed; skipped/cancelled jobs do not pass.');
+            process.exitCode = 1;
+          }
+          NODE
