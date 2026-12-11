@@ -1,10 +1,16 @@
 // SPDX-FileCopyrightText: 2026 The Numa Authors
 // SPDX-License-Identifier: MPL-2.0
 
-// Application module skeleton; flavors and build-time server configuration are added with the app entry point.
+import com.android.build.api.variant.BuildConfigField
+import org.gradle.api.GradleException
+
+// Application entry point, dependency graph, navigation host and server flavor configuration.
 plugins {
     id("numa.android.application")
 }
+
+val devApiUrl = providers.gradleProperty("numa.devApiUrl").orElse("http://10.0.2.2:8788")
+val prodApiUrl = providers.gradleProperty("numa.apiUrl")
 
 android {
     namespace = "net.maniacos.numa"
@@ -14,12 +20,51 @@ android {
         versionCode = 1000
         versionName = "0.1.0"
     }
+    buildFeatures {
+        buildConfig = true
+    }
+    flavorDimensions += "server"
+    productFlavors {
+        create("dev") {
+            dimension = "server"
+            applicationIdSuffix = ".dev"
+        }
+        create("prod") {
+            dimension = "server"
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val apiUrlField = when (variant.flavorName) {
+            "dev" -> devApiUrl.map { url ->
+                BuildConfigField("String", "\"${url.trim()}\"", "Development server base URL")
+            }
+            "prod" -> prodApiUrl.orElse("").map { url ->
+                val trimmed = url.trim()
+                if (trimmed.isEmpty()) {
+                    throw GradleException(
+                        "Missing required Gradle property 'numa.apiUrl' for prod variants (e.g. -Pnuma.apiUrl=https://api.example.invalid).",
+                    )
+                }
+                if (!trimmed.startsWith("https://") || trimmed.length <= "https://".length) {
+                    throw GradleException(
+                        "Gradle property 'numa.apiUrl' must start with https:// for prod variants (got '$trimmed').",
+                    )
+                }
+                BuildConfigField("String", "\"$trimmed\"", "Production server base URL")
+            }
+            else -> error("Unexpected flavor: ${variant.flavorName}")
+        }
+        variant.buildConfigFields?.put("NUMA_API_URL", apiUrlField)
     }
 }
 

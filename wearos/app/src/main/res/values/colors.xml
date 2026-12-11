@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The Numa Authors
+SPDX-License-Identifier: MPL-2.0
+-->
+<resources>
+    <!-- Launcher icon background; the app window background itself is black. -->
+    <color name="numa_launcher_background">#101715</color>
+</resources>
