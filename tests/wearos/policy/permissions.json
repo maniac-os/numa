@@ -1,0 +1,41 @@
+{
+  "schema": "numa-permissions-policy/1",
+  "note": "Approved permission list for PERM-01 through PERM-06. Adding or removing a permission requires updating docs/permissions.md and docs/wear-os-quality-standards.md in the same commit with maintainer review.",
+  "approved": [
+    { "name": "android.permission.INTERNET", "runtime": false, "id": "PERM-system" },
+    { "name": "android.permission.ACCESS_NETWORK_STATE", "runtime": false, "id": "PERM-system" },
+    { "name": "android.permission.VIBRATE", "runtime": false, "id": "PERM-system" },
+    { "name": "android.permission.ACTIVITY_RECOGNITION", "runtime": true, "id": "PERM-activity" },
+    { "name": "android.permission.BODY_SENSORS", "runtime": true, "maxSdkVersion": "35", "id": "PERM-pulse" },
+    { "name": "android.permission.health.READ_HEART_RATE", "runtime": true, "id": "PERM-pulse" },
+    { "name": "android.permission.ACCESS_COARSE_LOCATION", "runtime": true, "id": "PERM-location" },
+    { "name": "android.permission.ACCESS_FINE_LOCATION", "runtime": true, "id": "PERM-location" },
+    { "name": "android.permission.RECORD_AUDIO", "runtime": true, "id": "PERM-microphone" },
+    { "name": "android.permission.POST_NOTIFICATIONS", "runtime": true, "id": "PERM-notifications" },
+    { "name": "android.permission.SCHEDULE_EXACT_ALARM", "runtime": false, "id": "PERM-reminder" },
+    { "name": "android.permission.RECEIVE_BOOT_COMPLETED", "runtime": false, "id": "PERM-reminder" }
+  ],
+  "forbidden": [
+    "android.permission.ACCESS_BACKGROUND_LOCATION",
+    "android.permission.USE_EXACT_ALARM",
+    "android.permission.FOREGROUND_SERVICE*",
+    "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND",
+    "android.permission.BODY_SENSORS_BACKGROUND",
+    "android.permission.USE_FULL_SCREEN_INTENT",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.QUERY_ALL_PACKAGES",
+    "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+    "android.permission.WAKE_LOCK",
+    "android.permission.HIGH_SAMPLING_RATE_SENSORS",
+    "android.permission.GET_ACCOUNTS",
+    "android.permission.READ_CONTACTS",
+    "android.permission.WRITE_CONTACTS",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.READ_PHONE_NUMBERS",
+    "android.permission.CALL_PHONE",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.MANAGE_EXTERNAL_STORAGE",
+    "android.permission.READ_MEDIA_*"
+  ]
+}

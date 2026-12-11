@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_generated_label">Generado con IA. Numa puede equivocarse.</string>
+    <string name="ai_memory_label">Respuesta de Numa generada con IA.</string>
+    <string name="ai_report_action">Reportar respuesta</string>
+    <string name="ai_short_label">Generado con IA</string>
+</resources>
