@@ -2,17 +2,30 @@
 
 **An open source AI agent for your wrist that suggests and helps, without competing for your attention.**
 
-> **Status: early development.** The repository is being set up; components are added progressively.
+> **Status: early development.** The server, the shared core and the Wear OS onboarding run today; most watch features are still being built (see [implementation status](docs/architecture.md#implementation-status)).
 
 ## Components
 
 | Component | Location | Description |
 |---|---|---|
-| Wear OS app | `wearos/` | Kotlin and Wear Compose Material 3 |
-| Server | `server/` | HTTP API, agents and providers; self-hostable with Node.js and SQLite |
-| Shared core | `packages/core/` | Domain logic in TypeScript shared by the server and the web app |
-| Web app | `web/` | Planned |
+| Wear OS app | [`wearos/`](wearos/README.md) | Kotlin and Wear Compose Material 3 |
+| Server | [`server/`](server/README.md) | HTTP API, agents and providers; self-hostable with Node.js and SQLite |
+| Shared core | [`packages/core/`](packages/core/README.md) | Domain logic in TypeScript shared by the server and the web app |
+| Web app | [`web/`](web/README.md) | Planned |
 | Contracts | `contracts/` | Public watch-server API and conformance vectors |
+
+## Documentation
+
+| Topic | Document |
+|---|---|
+| Set up, run the server and the watch app | [Development guide](docs/development.md) |
+| Test suites, conformance vectors and quality checks | [Testing guide](docs/testing.md) |
+| Repository and module structure | [Architecture](docs/architecture.md) |
+| What Numa does | [Functional specification](docs/functional-spec.md) |
+| Agents, memory and external tools | [Agent and memory architecture](docs/agent-and-memory.md) |
+| Watch-server HTTP API | [API](docs/api.md) |
+| Visual design and tokens | [Design system](docs/design-system.md) |
+| Wear OS standards and permissions | [Quality standards](docs/wear-os-quality-standards.md) · [Permissions](docs/permissions.md) |
 
 ## License
 
