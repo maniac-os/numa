@@ -33,7 +33,7 @@ Documentation for the people and AI agents who work on Numa. [`AGENTS.md`](../AG
 | `release/` | Versions, store publication and release checklists | Created with its first document |
 | `decisions/` | Architecture decision records, one decision per file | Created with its first document |
 | `plans/` | Proposals and roadmaps for work that is not built yet | Created with its first document |
-| `research/` | Dated investigations with their sources | Created with its first document |
+| `research/` | Dated investigations with their sources | [Repository layout and community files](research/2026-12-11-repository-layout.md) (2026-12-11) |
 | `archive/` | Superseded documents kept for context | Created with its first document |
 
 Each component's README (`server/`, `packages/core/`, `wearos/`, `contracts/`, `web/`) covers its own commands and structure; this folder covers what spans components.
