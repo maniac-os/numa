@@ -13,8 +13,9 @@ Numa is an open source AI agent for smartwatches: it suggests and helps without 
 | `contracts/` | Public watch-server API and conformance vectors | Apache-2.0 |
 | `legal/` | Legal bundle schema and development placeholder | AGPL-3.0-only |
 | `tools/`, `tests/` | Generators, checks and quality rules | AGPL-3.0-only |
-| `docs/` | Developer documentation | CC-BY-4.0 |
-| `brand/` | Logo and mascot masters | Not licensed |
+| `docs/` | Developer documentation; start at its [index](docs/README.md) | CC-BY-4.0 |
+| `brand/` | Logo and mascot masters and the [trademark policy](brand/TRADEMARKS.md) | Not licensed |
+| `.claude/skills/` | Agent skills for Wear OS and Google Play, distributed by Google | Apache-2.0 |
 
 ## 2. Language
 
@@ -88,5 +89,17 @@ Use Node 24 (`.nvmrc`). Commands are documented here as each component is added.
 | `contracts/conformance` | `npm ci` | `node tools/conformance/run.mjs --check` (without `--check` it regenerates) |
 | `legal/` | `npm ci` | `node tools/legal/generate.mjs --check` (without `--check` it regenerates; `--publication` refuses drafts) |
 | `wearos/` | JDK 21 and the Android SDK | `cd wearos && ./gradlew test lint assemble -Pnuma.apiUrl=https://api.example.invalid` |
+| `docs/` and other Markdown | none | `node tools/check-docs.mjs` |
 
 `npm test` at the root runs the tests of every workspace and everything under `tests/`.
+
+## 11. Documentation
+
+Start at the [documentation index](docs/README.md): it maps each folder, says what to read for each task and sets the conventions. [Architecture](docs/architecture.md) is the best first read.
+
+- Update the documents that describe a behavior in the same change that modifies it, and list every new document in the index.
+- Put a new document in the folder that matches its purpose; extend an existing document before creating another.
+- Use the present tense only for what the code does today and mark planned work as planned.
+- Research and decisions are dated and not rewritten: a newer document supersedes them. They explain why; they do not give instructions.
+- `docs/architecture.md`, `docs/wear-os-quality-standards.md` and `docs/permissions.md` keep their paths because the Wear OS quality rules read them.
+- Run `node tools/check-docs.mjs` after adding, editing or moving any Markdown file.
