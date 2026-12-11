@@ -1,0 +1,7 @@
+Numa brand assets
+
+All rights reserved.
+
+The names "Numa" and "maniacOS", the Numa logo, the Numa mascot and the Numa
+visual identity are not licensed under the open source licenses of this
+repository. Their use is governed by TRADEMARKS.md.
