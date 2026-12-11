@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 The Numa Authors
+SPDX-License-Identifier: MPL-2.0
+-->
+<resources>
+    <string name="boot_icon_content_description" formatted="false">Numa</string>
+    <string name="boot_slow_message" formatted="false">Un momento…</string>
+
+    <string name="welcome_greeting" formatted="false">Hola, soy Numa.</string>
+    <string name="welcome_subtitle" formatted="false">¡Vamos a conocernos!</string>
+    <string name="welcome_start" formatted="false">Empezar</string>
+    <string name="welcome_tagline" formatted="false">TU DÍA, UN POCO MÁS LIGERO</string>
+    <string name="welcome_privacy" formatted="false">Privacidad</string>
+
+    <string name="presentation_skip" formatted="false">Omitir presentación</string>
+    <string name="presentation_hint_change" formatted="false">Toca los lados para cambiar</string>
+    <string name="presentation_hint_pause" formatted="false">Mantén el centro para pausar</string>
+    <string name="presentation_progress_prefix" formatted="false">Parte </string>
+    <string name="presentation_progress_suffix" formatted="false"> de 3</string>
+    <string name="presentation_previous_scene" formatted="false">Escena anterior</string>
+    <string name="presentation_next_scene" formatted="false">Escena siguiente</string>
+    <string name="presentation_hold_to_pause" formatted="false">Mantener pulsado para pausar; soltar para continuar</string>
+    <string name="presentation_summary_message" formatted="false">Aprende de ti.\nRecuerda lo importante.\nTe recomienda.</string>
+    <string name="presentation_replay_content_description" formatted="false">Volver a ver la presentación</string>
+    <string name="presentation_continue" formatted="false">Continuar</string>
+    <string name="presentation_replay" formatted="false">Volver a ver</string>
+
+    <string name="presentation_scene_learns" formatted="false">Numa aprende de ti</string>
+    <string name="presentation_scene_habits" formatted="false">De tus hábitos</string>
+    <string name="presentation_scene_wellbeing" formatted="false">De tu bienestar</string>
+    <string name="presentation_scene_memory" formatted="false">Recuerda lo importante</string>
+    <string name="presentation_scene_preferences" formatted="false">Tus gustos y pendientes</string>
+    <string name="presentation_scene_recommends" formatted="false">Te recomienda…</string>
+    <string name="presentation_scene_plan" formatted="false">Un plan para ti</string>
+    <string name="presentation_scene_task" formatted="false">Un paso para avanzar</string>
+    <string name="presentation_scene_rest" formatted="false">O una pausa</string>
+</resources>
