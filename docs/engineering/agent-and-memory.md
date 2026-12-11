@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Agent and Memory Architecture
 
-Numa splits responsibilities cleanly between the watch (which owns local state, user memory, permissions, and native actions) and the stateless HTTP server (which orchestrates bounded model calls and external data lookups). Domain rules live in [`packages/core`](../packages/core/README.md) and are shared by the server and mirrored in [`wearos/core/model`](../wearos/core/model/README.md).
+Numa splits responsibilities cleanly between the watch (which owns local state, user memory, permissions, and native actions) and the stateless HTTP server (which orchestrates bounded model calls and external data lookups). Domain rules live in [`packages/core`](../../packages/core/README.md) and are shared by the server and mirrored in [`wearos/core/model`](../../wearos/core/model/README.md).
 
 ## 1. Evolving Markdown Memory
 
@@ -69,7 +69,7 @@ All server-side agents operate as stateless, step-by-step bounded loops. The wat
 
 ## 3. Local Context Capture, Indicators, and Patterns
 
-Context processing runs locally using pure domain modules in [`packages/core/src/context/`](../packages/core/src/context/):
+Context processing runs locally using pure domain modules in [`packages/core/src/context/`](../../packages/core/src/context/):
 
 - **Capture policy (`CapturePolicy.ts`, `ContextCapabilities.ts`):** Enforces that no sensors, health records, or location signals are sampled before legal acceptance and runtime permission grants. Unavailable capabilities remain `unknown`.
 - **Spatial context (`SpatialContext.ts`):** Converts device fixes into coarse bounding regions that explicitly include horizontal accuracy uncertainty (handling polar latitudes and the anti-meridian safely) rather than exposing raw pinpoint coordinates to prompts.
@@ -78,7 +78,7 @@ Context processing runs locally using pure domain modules in [`packages/core/src
 
 ## 4. External Context Tools
 
-External tools live in [`server/src/external/`](../server/src/external/) (`config.mjs`, `tools.mjs`, `runtime.mjs`, `place-hours.mjs`, `routes.mjs`, `quota.mjs`). Each provider is enabled only when the server operator configures its environment variable; keys stay strictly on the server.
+External tools live in [`server/src/external/`](../../server/src/external/) (`config.mjs`, `tools.mjs`, `runtime.mjs`, `place-hours.mjs`, `routes.mjs`, `quota.mjs`). Each provider is enabled only when the server operator configures its environment variable; keys stay strictly on the server.
 
 | Tool | Provider | Purpose & Limits |
 | --- | --- | --- |

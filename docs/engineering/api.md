@@ -7,9 +7,9 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Every Numa server exposes the same public HTTP contract so official and self-hosted deployments interoperate with the watch app.
 
-- **Machine-readable specification:** [`contracts/api/openapi.json`](../contracts/api/openapi.json) (OpenAPI 3.1.0, Apache-2.0)
-- **Byte-exact test vectors:** [`contracts/conformance/`](../contracts/conformance/README.md) (JSON serialization, WAV framing, profile fingerprint, domain calculations)
-- **Server router implementation:** [`server/src/router.mjs`](../server/src/router.mjs)
+- **Machine-readable specification:** [`contracts/api/openapi.json`](../../contracts/api/openapi.json) (OpenAPI 3.1.0, Apache-2.0)
+- **Byte-exact test vectors:** [`contracts/conformance/`](../../contracts/conformance/README.md) (JSON serialization, WAV framing, profile fingerprint, domain calculations)
+- **Server router implementation:** [`server/src/router.mjs`](../../server/src/router.mjs)
 
 ## 1. Base URL and Transport Security
 
@@ -53,13 +53,13 @@ Any route outside this table returns `404 not_found`.
 | `POST` | `/v2/recommendations/step` | Bearer | One step of the bounded recommendation or Day Plan agent loop |
 | `POST` | `/v2/recommendations/tool` | Bearer | Executes an authorized server-side external context tool (`weather_current`, `places_search`, `place_details`, `route_estimate`, `web_search`) |
 
-Every Wear OS endpoint string is verified against [`contracts/api/openapi.json`](../contracts/api/openapi.json) by rule `NET-04`.
+Every Wear OS endpoint string is verified against [`contracts/api/openapi.json`](../../contracts/api/openapi.json) by rule `NET-04`.
 
 ## 4. Payload Constraints, Clock, and Fingerprints
 
 - **Body limits:** The server reads streams with hard byte caps instead of trusting `Content-Length`: `12,000` bytes for standard v1 JSON bodies, bounded larger envelopes for v2 agent transcripts, and `1,920,044` bytes (`20 s` at `48 kHz`, 16-bit mono WAV + 44-byte header) for `/v1/transcriptions`. Oversized payloads receive `413 too_large`.
 - **Clock skew:** Requests carrying a `clock` object must stay within five minutes of server time and supply a valid IANA time zone name.
-- **Deterministic fingerprinting:** Onboarding answer fingerprints use canonical `JsJson.stringify` formatting (`NET-05`), pinned byte-for-byte by [`contracts/conformance/`](../contracts/conformance/README.md).
+- **Deterministic fingerprinting:** Onboarding answer fingerprints use canonical `JsJson.stringify` formatting (`NET-05`), pinned byte-for-byte by [`contracts/conformance/`](../../contracts/conformance/README.md).
 
 ## 5. Error Format and Status Codes
 

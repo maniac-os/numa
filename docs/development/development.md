@@ -11,9 +11,9 @@ How to set up a local development environment, run the Numa server alongside the
 
 | Component | Requirement | Notes |
 | --- | --- | --- |
-| JavaScript / TypeScript (`packages/core`, `server`, `tools`) | **Node.js 24** (see [`.nvmrc`](../.nvmrc)) | Uses native TypeScript stripping and `node --test` |
+| JavaScript / TypeScript (`packages/core`, `server`, `tools`) | **Node.js 24** (see [`.nvmrc`](../../.nvmrc)) | Uses native TypeScript stripping and `node --test` |
 | Wear OS (`wearos/`) | **JDK 21** + **Android SDK** (`android-37.2`) | Managed through the checked-in Gradle wrapper (`./gradlew`) |
-| License compliance (recommended) | `reuse` CLI | Checks SPDX headers and [`REUSE.toml`](../REUSE.toml) |
+| License compliance (recommended) | `reuse` CLI | Checks SPDX headers and [`REUSE.toml`](../../REUSE.toml) |
 | Secret scanning (recommended) | `gitleaks` CLI | Scans working tree and git history for secrets |
 
 ## 2. Repository Setup
@@ -43,7 +43,7 @@ curl http://127.0.0.1:8788/health
 ```
 
 - Without `MODEL_PROVIDER`, health, sessions, and legal endpoints work while AI routes return `503 not_configured` so the watch gracefully falls back to manual input.
-- [`server/.env.example`](../server/.env.example) configures `LEGAL_BUNDLE_PATH=../legal/placeholder/bundle.json` for local development. Never publish a server with the development placeholder; see [`server/README.md`](../server/README.md) for `--publication` bundle generation.
+- [`server/.env.example`](../../server/.env.example) configures `LEGAL_BUNDLE_PATH=../legal/placeholder/bundle.json` for local development. Never publish a server with the development placeholder; see [`server/README.md`](../../server/README.md) for `--publication` bundle generation.
 - Never commit `server/.env` or any API keys.
 
 ## 4. Building and Installing the Wear OS App
@@ -65,7 +65,7 @@ cd wearos
 
 ### Dependency Verification and Offline Builds
 
-Gradle verifies SHA-256 checksums for every resolved artifact against [`wearos/gradle/verification-metadata.xml`](../wearos/gradle/verification-metadata.xml) (`SEC-04`). Once dependencies are cached in `~/.gradle`, builds and tests run completely offline with `--offline`:
+Gradle verifies SHA-256 checksums for every resolved artifact against [`wearos/gradle/verification-metadata.xml`](../../wearos/gradle/verification-metadata.xml) (`SEC-04`). Once dependencies are cached in `~/.gradle`, builds and tests run completely offline with `--offline`:
 
 ```sh
 ./gradlew --offline test lint assemble -Pnuma.apiUrl=https://api.example.invalid
@@ -99,10 +99,10 @@ Run from the repository root with Node 24:
 
 ## 6. Agent Skills for Wear OS Work
 
-The repository includes Apache-2.0 Wear OS and Play policy guidance under `.claude/skills/` (`wear-compose-m3`, `wear-widgets`, and `play-policy-insights`; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)). Contributors and coding assistants working on Wear Compose Material 3 screens, Wear tiles/widgets, or Play policy compliance can consult these skills directly alongside [Wear OS Quality Standards](wear-os-quality-standards.md).
+The repository includes Apache-2.0 Wear OS and Play policy guidance under `.claude/skills/` (`wear-compose-m3`, `wear-widgets`, and `play-policy-insights`; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)). Contributors and coding assistants working on Wear Compose Material 3 screens, Wear tiles/widgets, or Play policy compliance can consult these skills directly alongside [Wear OS Quality Standards](../wear-os-quality-standards.md).
 
 ## 7. Licensing and Commit Hygiene
 
-- Every new file must include an SPDX header matching its directory license (`AGPL-3.0-only` for `packages/core`, `server`, `tools`, `tests`; `MPL-2.0` for `wearos`; `Apache-2.0` for `contracts`; `CC-BY-4.0` for `docs`). See [LICENSING.md](../LICENSING.md).
+- Every new file must include an SPDX header matching its directory license (`AGPL-3.0-only` for `packages/core`, `server`, `tools`, `tests`; `MPL-2.0` for `wearos`; `Apache-2.0` for `contracts`; `CC-BY-4.0` for `docs`). See [LICENSING.md](../../LICENSING.md).
 - Do not copy code across incompatible license boundaries without maintainer review.
-- Use Conventional Commits in English and sign off every commit with `git commit -s` (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
+- Use Conventional Commits in English and sign off every commit with `git commit -s` (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).

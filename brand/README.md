@@ -19,5 +19,5 @@ This directory holds the canonical visual masters for Numa's mascot and applicat
 
 ## Creation Notes
 
-- Visual guidelines for color palette, silhouette, and expressive variants are documented in [`docs/design-system.md`](../docs/design-system.md#7-mascot-and-brand-identity).
+- Visual guidelines for color palette, silhouette, and expressive variants are documented in [`docs/design/design-system.md`](../docs/design/design-system.md#7-mascot-and-brand-identity).
 - The mascot artwork was produced with AI assistance and refined as a flat 2D asset; non-essential PNG metadata chunks were stripped before committing.
