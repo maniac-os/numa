@@ -47,4 +47,4 @@ Each component's README (`server/`, `packages/core/`, `wearos/`, `contracts/`, `
 - **Plans** start with a status line and track their steps as checkboxes, ticked in the pull request that delivers each step, with a link to its evidence.
 - **Names and links.** Lowercase kebab-case file names and relative links. When a file moves, fix every link and anchor that points to it.
 - **Language and license.** English, quoting product content in Spanish (Mexico) where needed. Every document starts with the CC-BY-4.0 SPDX header shown at the top of this file.
-- **Check before committing:** `node tools/check-docs.mjs` verifies every local link and anchor.
+- **Check before committing:** `node tools/check-docs.mjs` verifies every local link and anchor, and that every document in `docs/` is listed in this index.

@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 The Numa Authors
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// Verify local Markdown links, images, and GitHub-style heading anchors with no external dependencies.
+// Verify local Markdown links, images, and GitHub-style heading anchors with no external dependencies,
+// and that every document under docs/ is linked from the docs index.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'build', '.gradle', '.idea', 'data']);
 const DOC_ROOTS = ['docs', 'brand', 'contracts', 'legal', 'packages', 'server', 'web', 'wearos'];
 const posix = value => value.split(path.sep).join('/');
+const INDEX = path.join(root, 'docs', 'README.md');
+const indexed = new Set();
 
 function markdownFiles(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -83,6 +86,7 @@ function inspect(file, target, index, text) {
     if (fragment && resolved.endsWith('.md') && !anchors(resolved).has(decodeURIComponent(fragment))) {
       throw new Error('missing heading anchor');
     }
+    if (file === INDEX) indexed.add(resolved);
   } catch (error) {
     issues.push({ file: location, line, target, problem: error.message });
   }
@@ -115,6 +119,13 @@ for (const file of files) {
   }
   for (const match of text.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)) {
     inspect(file, match[1], match.index, text);
+  }
+}
+
+for (const file of files) {
+  if (file === INDEX || !posix(path.relative(root, file)).startsWith('docs/')) continue;
+  if (!indexed.has(file)) {
+    issues.push({ file: posix(path.relative(root, file)), line: 1, target: 'docs/README.md', problem: 'not listed in the docs index' });
   }
 }
 
