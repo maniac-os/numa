@@ -13,7 +13,6 @@ This repository includes or depends on third-party software, documentation, and 
 | --- | --- | --- | --- |
 | Gradle Wrapper | `wearos/gradlew`, `wearos/gradlew.bat`, `wearos/gradle/wrapper/gradle-wrapper.jar` | Gradle Inc. and the original Gradle authors | Apache-2.0 |
 | Wear OS and Google Play Agent Skills (`wear-compose-m3`, `wear-widgets`, `play-policy-insights`) | `.claude/skills/` (each skill preserves its `LICENSE.txt`) | Google LLC | Apache-2.0 |
-| Code of Conduct (adapted from Contributor Covenant) | `CODE_OF_CONDUCT.md` | Contributor Covenant contributors | CC-BY-4.0 |
 | Developer Certificate of Origin 1.1 | `DCO` | 2004, 2006 The Linux Foundation and its contributors | `LicenseRef-DCO` |
 
 ## 2. Optional External Data Attributions
